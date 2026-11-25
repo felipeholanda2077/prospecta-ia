@@ -1,0 +1,372 @@
+[
+  {
+    "id": "cortina",
+    "foto": "cortina.jpg",
+    "nome": "Cortina Blackout 2 metros",
+    "preco": "151,90",
+    "cor": "#8a6a4f",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "O sol te acorda\nàs 6 da manhã?",
+        "fala": "O sol entra no quarto e te acorda às seis da manhã?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Cortina Blackout",
+        "fala": "Essa cortina blackout de dois metros corta a luz e deixa o quarto escurinho."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Corta a luz",
+          "Ilhós cromado",
+          "Duas partes",
+          "Vai na máquina"
+        ],
+        "fala": "Vem em duas partes, com ilhós cromado, e pode lavar na máquina no modo delicado."
+      },
+      {
+        "tipo": "preco",
+        "fala": "Tudo isso por cento e cinquenta e um e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e garante a sua."
+      }
+    ]
+  },
+  {
+    "id": "cobreleito",
+    "foto": "cobreleito.jpg",
+    "nome": "Cobre Leito Casal 3 peças",
+    "preco": "153,90",
+    "cor": "#6b3a2a",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Cama arrumada\nem 10 segundos",
+        "fala": "Quer a cama com cara de hotel em dez segundos?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Cobre Leito Clara",
+        "fala": "Esse cobre leito casal vem com três peças: a colcha e dois porta-travesseiros."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Dupla face",
+          "Matelado",
+          "Acabamento com viés",
+          "Vai na máquina"
+        ],
+        "fala": "É dupla face, matelado, com acabamento em viés, e pode lavar na máquina."
+      },
+      {
+        "tipo": "preco",
+        "fala": "O kit completo sai por cento e cinquenta e três e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e deixa o quarto novo hoje."
+      }
+    ]
+  },
+  {
+    "id": "lencol",
+    "foto": "lencol.jpg",
+    "nome": "Jogo de Lençol Casal 4 peças",
+    "preco": "136,90",
+    "cor": "#7a5c8e",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Lençol que sai\ndo canto à noite?",
+        "fala": "Cansou do lençol que escapa do canto do colchão no meio da noite?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Bordado Libélula",
+        "fala": "Esse jogo de lençol casal tem elástico em toda a volta e não sai do lugar."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "4 peças",
+          "Elástico em toda a volta",
+          "Bordado de libélula",
+          "Vai na máquina"
+        ],
+        "fala": "São quatro peças, com o lençol de cima e a fronha bordados com libélula."
+      },
+      {
+        "tipo": "preco",
+        "fala": "O jogo completo custa cento e trinta e seis e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e garante o seu."
+      }
+    ]
+  },
+  {
+    "id": "sofa",
+    "foto": "sofa.jpg",
+    "nome": "Protetor de Sofá 4 Lugares",
+    "preco": "158,90",
+    "cor": "#9a7b4f",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Café, pet\ne criança no sofá?",
+        "fala": "Café derramado, pet e criança no sofá? Calma."
+      },
+      {
+        "tipo": "foto",
+        "texto": "Protetor Impermeável",
+        "fala": "Esse protetor de sofá de quatro lugares é impermeável e segura a sujeira antes de chegar no estofado."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Impermeável",
+          "4 lugares",
+          "Matelado",
+          "Tira e lava"
+        ],
+        "fala": "É matelado, cobre o sofá inteiro e, quando sujar, é só tirar e lavar."
+      },
+      {
+        "tipo": "preco",
+        "fala": "Sai por cento e cinquenta e oito e noventa. Bem menos que reformar o sofá."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e protege o seu."
+      }
+    ]
+  },
+  {
+    "id": "travesseiro",
+    "foto": "travesseiro.jpg",
+    "nome": "Travesseiro Ortobom Percal 200 fios",
+    "preco": "95,90",
+    "cor": "#5b4fc4",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Acorda com dor\nno pescoço?",
+        "fala": "Acorda com dor no pescoço e parece que nem dormiu?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Travesseiro Ortobom",
+        "fala": "Esse é o travesseiro Fascínio da Ortobom, setenta por cinquenta, com capa de percal duzentos fios."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Ortobom",
+          "Anatômico",
+          "Antialérgico",
+          "Percal 200 fios"
+        ],
+        "fala": "É anatômico, antialérgico e acompanha o formato da sua cabeça a noite toda."
+      },
+      {
+        "tipo": "preco",
+        "fala": "Sai por noventa e cinco e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e dorme melhor hoje mesmo."
+      }
+    ]
+  },
+  {
+    "id": "assento",
+    "foto": "assento.jpg",
+    "nome": "Protetor de Sofá Retrátil 2,20m",
+    "preco": "172,90",
+    "cor": "#5f6368",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Sofá retrátil\nsempre sujo?",
+        "fala": "Tem sofá retrátil e o assento vive manchado?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Protetor Retrátil",
+        "fala": "Esse protetor cobre o assento de até dois metros e vinte, até quando o sofá está aberto."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Até 2,20 m",
+          "Dupla face",
+          "Bolso lateral",
+          "Vai na máquina"
+        ],
+        "fala": "É dupla face, tem bolso para o controle e pode lavar na máquina no modo delicado."
+      },
+      {
+        "tipo": "preco",
+        "fala": "Tudo isso por cento e setenta e dois e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e salva o seu sofá."
+      }
+    ]
+  },
+  {
+    "id": "cadeiras",
+    "foto": "cadeiras.jpg",
+    "nome": "Kit 6 Capas para Cadeira",
+    "preco": "128,90",
+    "cor": "#a0785a",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Mesa nova\nsem trocar nada",
+        "fala": "Quer uma sala de jantar com cara de nova sem trocar nenhuma cadeira?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Capas Malha Gel",
+        "fala": "Esse kit vem com seis capas de malha gel que se ajustam no encosto e no assento."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "6 capas",
+          "Malha gel elástica",
+          "Veste fácil",
+          "Cor avelã"
+        ],
+        "fala": "A malha estica e veste a cadeira em segundos, e ainda esconde rasgos e manchas."
+      },
+      {
+        "tipo": "preco",
+        "fala": "As seis capas saem por cento e vinte e oito e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e renova sua mesa."
+      }
+    ]
+  },
+  {
+    "id": "renove",
+    "foto": "renove.jpg",
+    "nome": "Cobre Leito Queen Renove",
+    "preco": "259,90",
+    "cor": "#1f2a44",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Quarto com\ncara de hotel",
+        "fala": "Sabe aquele quarto de hotel cinco estrelas? Dá pra ter em casa."
+      },
+      {
+        "tipo": "foto",
+        "texto": "Kit Renove Queen",
+        "fala": "Esse kit cobre leito Renove é para cama queen, com tecido hipercal de quatrocentos fios."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Cama queen",
+          "Dupla face",
+          "Bordado",
+          "Hipercal 400 fios"
+        ],
+        "fala": "É dupla face, bordado, e você troca o visual do quarto só virando a colcha."
+      },
+      {
+        "tipo": "preco",
+        "fala": "O kit sai por duzentos e cinquenta e nove e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e transforma o seu quarto."
+      }
+    ]
+  },
+  {
+    "id": "edredom",
+    "foto": "edredom.jpg",
+    "nome": "Kit Edredom Linho Colorful Solteiro",
+    "preco": "223,90",
+    "cor": "#4a4f57",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Quarto de\nsolteiro sem graça?",
+        "fala": "O quarto de solteiro está sem graça?"
+      },
+      {
+        "tipo": "foto",
+        "texto": "Edredom Colorful",
+        "fala": "Esse kit edredom Colorful de linho deixa a cama de solteiro bonita e quentinha."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "Cama de solteiro",
+          "Toque de linho",
+          "Cor cinza",
+          "Combina com tudo"
+        ],
+        "fala": "O cinza combina com qualquer decoração, do quarto do adolescente ao de visitas."
+      },
+      {
+        "tipo": "preco",
+        "fala": "O kit sai por duzentos e vinte e três e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e garante o seu."
+      }
+    ]
+  },
+  {
+    "id": "coberdrom",
+    "foto": "coberdrom.png",
+    "nome": "Kit Coberdrom Soft Solteiro 3 peças",
+    "preco": "192,90",
+    "cor": "#6e7b8b",
+    "cenas": [
+      {
+        "tipo": "gancho",
+        "texto": "Edredom ou\ncobertor? Os dois",
+        "fala": "Não sabe se compra edredom ou cobertor? Leva os dois em um."
+      },
+      {
+        "tipo": "foto",
+        "texto": "Coberdrom Soft",
+        "fala": "O coberdrom é macio de um lado e tem sherpa, aquele toque de pelo de carneiro, do outro."
+      },
+      {
+        "tipo": "lista",
+        "itens": [
+          "3 peças",
+          "Soft + sherpa",
+          "Cama de solteiro",
+          "Quentinho no frio"
+        ],
+        "fala": "O kit tem três peças para cama de solteiro e esquenta de verdade nas noites frias."
+      },
+      {
+        "tipo": "preco",
+        "fala": "Sai por cento e noventa e dois e noventa."
+      },
+      {
+        "tipo": "cta",
+        "fala": "Toca no produto aqui embaixo e garante o seu."
+      }
+    ]
+  }
+]
