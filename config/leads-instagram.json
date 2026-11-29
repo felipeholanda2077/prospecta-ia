@@ -244,9 +244,9 @@
       "cidade": "Câmara de Lobos, Madeira",
       "pais": "PT",
       "previa": "candyatelier",
-      "status": "respondeu",
-      "temperatura": "quente",
-      "proximo_passo": "Pediu o valor do site oficial; tabela e benefícios enviados. Fechar a implementação.",
+      "status": "sem_interesse",
+      "temperatura": "fria",
+      "proximo_passo": "Recusou por agora (época festiva). Retomar em janeiro.",
       "eventos": [
         {
           "id": 1,
@@ -287,6 +287,26 @@
           "quando": "2026-11-27T18:25:00Z",
           "autor": "nos",
           "texto": "Tabela enviada: implementação 150€ (à vista, entrada ou cartão) e 25€/mês a partir de janeiro de 2027, com benefícios do pacote e prazo para o Natal."
+        },
+        {
+          "id": 7,
+          "quando": "2026-11-27T20:00:00Z",
+          "autor": "lead",
+          "classificacao": "sem_interesse",
+          "texto": "Agradeço a informação, mas de momento não irei avançar."
+        },
+        {
+          "id": 8,
+          "quando": "2026-11-27T20:30:00Z",
+          "autor": "nos",
+          "texto": "Proposta de entrada confortável e restante em janeiro de 2027."
+        },
+        {
+          "id": 9,
+          "quando": "2026-11-28T11:28:00Z",
+          "autor": "lead",
+          "classificacao": "sem_interesse",
+          "texto": "Agradeço a atenção mas de momento não será possível."
         }
       ]
     },
@@ -793,6 +813,33 @@
           "autor": "lead",
           "classificacao": "sem_interesse",
           "texto": "Igualmente"
+        }
+      ]
+    },
+    {
+      "instagram": "evaburgerehotdog",
+      "nome": "Eva Burger",
+      "nicho": "hamburgueria",
+      "cidade": "Carapicuíba",
+      "pais": "BR",
+      "previa": "evaburger",
+      "status": "respondeu",
+      "temperatura": "morna",
+      "proximo_passo": "Pediu contato pelo WhatsApp (11) 95638-6255. Prévia 3D criada em 28/11, enviar pelo WhatsApp.",
+      "eventos": [
+        {
+          "id": 1,
+          "quando": "2026-11-28T22:36:00Z",
+          "autor": "nos",
+          "tipo": "inicial",
+          "texto": "Abordagem: hambúrguer artesanal, hot dog, pastel e açaí com delivery; oferta de prévia."
+        },
+        {
+          "id": 2,
+          "quando": "2026-11-28T23:00:00Z",
+          "autor": "lead",
+          "classificacao": "interessado",
+          "texto": "Olá, pode chamar no WhatsApp 11 95638-6255"
         }
       ]
     }
