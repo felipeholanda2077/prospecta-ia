@@ -1,0 +1,289 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Studio Nick Lash | Extensão de cílios e sobrancelhas em Carapicuíba</title>
+<meta name="description" content="Studio Nick Lash em Carapicuíba: extensão de cílios fio a fio, volume árabe, egípcio 6D, glamouroso e borboleta, design de sobrancelhas e henna. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#0c0609">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=Instrument+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0c0609;--bg2:#170b11;--pink:#ff2d8a;--pink2:#ff7ab6;--blush:#ffd6e8;--cream:#fff4f8;--mute:#b98ea3;--line:#ff2d8a33;--d:'Gloock',Georgia,serif;--s:'Instrument Sans',system-ui,sans-serif}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--s);background:var(--bg);color:var(--cream);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button,input,select{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--pink2);outline-offset:4px;border-radius:6px}
+.wrap{width:min(1200px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:.98}
+h2{font-size:clamp(2.6rem,6vw,5rem)}
+.lead{color:var(--mute);font-size:1.08rem;max-width:46ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--pink);color:#fff;font-weight:700;transition:transform .25s,box-shadow .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 14px 30px -12px var(--pink)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff44}
+.btn svg{width:20px;height:20px}
+
+.top{position:fixed;inset:0 0 auto;z-index:40;mix-blend-mode:normal;transition:background .3s}
+.top.s{background:#0c0609e6;backdrop-filter:blur(10px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:74px}
+.mark{font-family:var(--d);font-size:1.45rem;display:flex;align-items:center;gap:10px}
+.mark svg{width:34px;height:22px}
+.top nav{display:flex;gap:26px;align-items:center;font-weight:600;font-size:.94rem}
+.top nav a:not(.btn):hover{color:var(--pink2)}
+.top .btn{padding:11px 18px}
+@media(max-width:860px){.top nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{min-height:100svh;padding:100px 0 50px;position:relative;overflow:hidden;background:radial-gradient(70% 60% at 65% 45%,#3a0d22 0%,var(--bg) 70%)}
+.hgrid{display:grid;grid-template-columns:.9fr 1.1fr;gap:30px;align-items:center;min-height:calc(100svh - 150px)}
+.hgrid>*{min-width:0}
+.kick{color:var(--pink2);font-weight:600;letter-spacing:.02em}
+.hero h1{font-size:clamp(3.6rem,9vw,8rem);margin:14px 0 22px}
+.hero h1 span{display:block;color:var(--pink)}
+.hero .acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.eyewrap{position:relative}
+.eyewrap::before{content:"";position:absolute;left:8%;right:8%;top:-4%;height:78%;border-radius:50%;background:radial-gradient(closest-side,#ffd6e8 0%,#ff7ab6aa 45%,#ff2d8a00 100%);filter:blur(10px);opacity:.75}
+#eye{position:relative}
+#eye{width:100%;height:auto;display:block;overflow:visible}
+.tryon{margin-top:8px;text-align:center}
+.tryon p{font-size:.85rem;color:var(--mute);margin-bottom:10px}
+.styles{display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.styles button{padding:9px 16px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem;transition:all .25s;background:#ffffff06}
+.styles button:hover{border-color:var(--pink2)}
+.styles button[aria-pressed=true]{background:var(--blush);color:#2a0a18;border-color:var(--blush)}
+.sdesc{margin-top:14px;min-height:3.2em;color:var(--blush);font-size:1rem;max-width:44ch;margin-inline:auto}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr}.eyewrap{order:-1}.hero{padding-top:80px}}
+
+/* marquee */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:20px 0;background:var(--bg2)}
+.track{display:flex;gap:40px;width:max-content;animation:mq 30s linear infinite;font-family:var(--d);font-size:clamp(1.6rem,3vw,2.4rem);white-space:nowrap;align-items:center}
+.track svg{width:38px;height:24px;flex:none}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+/* volumes */
+.vol{padding:120px 0}
+.vlist{margin-top:50px;border-top:1px solid var(--line)}
+.vrow{display:grid;grid-template-columns:200px 1fr 1.2fr auto;gap:30px;align-items:center;padding:26px 0;border-bottom:1px solid var(--line);transition:background .3s}
+.vrow:hover{background:linear-gradient(90deg,#ff2d8a10,transparent)}
+.vrow svg{width:200px;height:90px}
+.vrow h3{font-size:clamp(1.8rem,3vw,2.6rem)}
+.vrow p{color:var(--mute)}
+.vrow a{font-weight:700;color:var(--pink2);white-space:nowrap}
+@media(max-width:860px){.vrow{grid-template-columns:1fr;gap:8px}.vrow svg{width:180px}}
+
+/* sobrancelhas */
+.brow{padding:120px 0;background:var(--blush);color:#2a0a18}
+.brow .lead{color:#7a4a60}
+.bgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+.bgrid>*{min-width:0}
+.compare{position:relative;background:#fff;border-radius:28px;padding:20px;box-shadow:0 30px 60px -30px #7a2a4a66}
+.compare svg{width:100%;height:auto;display:block}
+.compare input{width:100%;accent-color:var(--pink);margin-top:10px}
+.cl{display:flex;justify-content:space-between;font-size:.85rem;font-weight:600;color:#7a4a60}
+.svc{display:grid;gap:14px;margin-top:28px}
+.svc div{border-top:1px solid #2a0a1822;padding-top:14px}
+.svc b{font-family:var(--d);font-size:1.6rem;font-weight:400;display:block}
+.svc p{color:#7a4a60}
+@media(max-width:860px){.bgrid{grid-template-columns:1fr}}
+
+/* cuidados */
+.care{padding:120px 0}
+.cgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:46px}
+.cc{border:1px solid var(--line);border-radius:22px;padding:24px;background:#ffffff05}
+.cc svg{width:36px;height:36px;color:var(--pink2)}
+.cc b{display:block;font-family:var(--d);font-size:1.4rem;font-weight:400;margin:14px 0 6px}
+.cc p{color:var(--mute);font-size:.94rem}
+@media(max-width:900px){.cgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.cgrid{grid-template-columns:1fr}}
+
+/* agendar */
+.book{padding:120px 0;background:radial-gradient(60% 70% at 20% 50%,#3a0d22,var(--bg) 70%)}
+.kgrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.kgrid>*{min-width:0}
+.form{background:var(--bg2);border:1px solid var(--line);border-radius:28px;padding:30px}
+.q{margin-bottom:20px}
+.q>span{display:block;font-weight:700;margin-bottom:10px}
+.opts{display:flex;flex-wrap:wrap;gap:8px}
+.opt{padding:9px 15px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.9rem}
+.opt[aria-pressed=true]{background:var(--pink);border-color:var(--pink);color:#fff}
+.form input[type=text]{width:100%;padding:13px 16px;border-radius:14px;border:1px solid var(--line);background:#00000040}
+.form .btn{width:100%;justify-content:center;margin-top:6px}
+@media(max-width:860px){.kgrid{grid-template-columns:1fr}}
+footer{border-top:1px solid var(--line);padding:30px 0;color:var(--mute);font-size:.9rem}
+footer .wrap{display:flex;justify-content:space-between;gap:14px;flex-wrap:wrap}
+footer a:hover{color:var(--pink2)}
+.waf{position:fixed;right:18px;bottom:18px;z-index:50;width:58px;height:58px;border-radius:50%;background:#25a35a;color:#fff;display:grid;place-items:center;box-shadow:0 10px 24px -8px #25a35aaa}
+.waf svg{width:28px;height:28px}
+@media(prefers-reduced-motion:reduce){.track{animation:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs>
+<symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.8-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.8 11.9 11.9 0 0 0 4.6 4c1.7.7 2.4.8 3.2.7.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3z"/></symbol>
+<symbol id="bow" viewBox="0 0 60 38"><path d="M30 19C22 6 6 0 3 8s4 20 27 11zM30 19c8-13 24-19 27-11s-4 20-27 11z" fill="currentColor"/><path d="M27 20l-9 16M33 20l9 16" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="30" cy="19" r="5" fill="currentColor"/></symbol>
+</defs></svg>
+
+<header class="top" id="top"><div class="wrap">
+<a class="mark" href="#inicio"><svg style="color:var(--pink)"><use href="#bow"/></svg>Nick Lash</a>
+<nav aria-label="Secções"><a href="#volumes">Volumes</a><a href="#sobrancelhas">Sobrancelhas</a><a href="#cuidados">Cuidados</a><a class="btn wa" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Agendar</a></nav>
+</div></header>
+
+<main>
+<section class="hero" id="inicio"><div class="wrap hgrid">
+<div>
+<p class="kick">Studio Nick Lash, Carapicuíba</p>
+<h1>Aqui eu <span>me garanto.</span></h1>
+<p class="lead">Extensão de cílios e design de sobrancelhas feitos com delicadeza, carinho e cuidado. Experimente cada volume no olho ao lado e escolha o seu.</p>
+<div class="acts"><a class="btn wa" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Agendar meu horário</a><a class="btn ghost" href="#volumes">Ver os volumes</a></div>
+</div>
+<div class="eyewrap">
+<svg id="eye" viewBox="0 0 600 400" aria-label="Olho ilustrado com o volume de cílios escolhido" role="img"></svg>
+<div class="tryon"><p>Provador de cílios</p><div class="styles" id="styles" role="group" aria-label="Escolher volume"></div><p class="sdesc" id="sdesc" aria-live="polite"></p></div>
+</div>
+</div></section>
+
+<div class="marq" aria-hidden="true"><div class="track" id="track"></div></div>
+
+<section class="vol" id="volumes"><div class="wrap">
+<h2>Cinco jeitos de olhar</h2>
+<p class="lead" style="margin-top:16px">Cada volume muda a forma do olhar. Na avaliação, a Nick escolhe com você o que valoriza o formato do seu olho.</p>
+<div class="vlist" id="vlist"></div>
+</div></section>
+
+<section class="brow" id="sobrancelhas"><div class="wrap bgrid">
+<div class="compare">
+<svg id="browsvg" viewBox="0 0 600 260" aria-hidden="true"></svg>
+<input type="range" id="bslide" min="0" max="100" value="100" aria-label="Antes e depois da sobrancelha">
+<div class="cl"><span>Antes</span><span>Depois</span></div>
+</div>
+<div>
+<h2>Sobrancelha que emoldura</h2>
+<p class="lead" style="margin-top:16px">Arraste para ver a diferença. O design respeita o seu formato de rosto e deixa o olhar mais aberto.</p>
+<div class="svc">
+<div><b>Design de sobrancelhas</b><p>Mapeamento e modelagem para alinhar e equilibrar o formato.</p></div>
+<div><b>Henna</b><p>Preenche falhas e realça o desenho, com acabamento natural.</p></div>
+</div>
+</div>
+</div></section>
+
+<section class="care" id="cuidados"><div class="wrap">
+<h2>Cílios lindos por mais tempo</h2>
+<p class="lead" style="margin-top:16px">Os cuidados de casa fazem toda a diferença na duração da extensão.</p>
+<div class="cgrid">
+<div class="cc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 4c6 8 10 13 10 18a10 10 0 0 1-20 0c0-5 4-10 10-18z"/><path d="M6 6l24 24"/></svg><b>Nada de água no início</b><p>Evite molhar os cílios nas primeiras 24 horas para a cola firmar.</p></div>
+<div class="cc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="15" y="4" width="6" height="28" rx="3"/><path d="M12 10h12M12 15h12M12 20h12"/></svg><b>Escovinha sempre</b><p>Penteie com a escovinha de rímel limpa para manter o alinhamento.</p></div>
+<div class="cc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><path d="M10 6h16l-2 26H12z"/><path d="M8 6h20"/></svg><b>Sem óleo</b><p>Demaquilantes oleosos soltam a cola. Prefira produtos à base de água.</p></div>
+<div class="cc"><svg viewBox="0 0 36 36" fill="none" stroke="currentColor" stroke-width="2"><rect x="5" y="8" width="26" height="23" rx="4"/><path d="M5 15h26M12 4v7M24 4v7"/></svg><b>Manutenção</b><p>Agende a manutenção regularmente para repor os fios e manter o volume.</p></div>
+</div>
+</div></section>
+
+<section class="book" id="agendar"><div class="wrap kgrid">
+<div>
+<h2>Bora realçar esse olhar?</h2>
+<p class="lead" style="margin-top:16px">Escolha o serviço e o melhor período. O pedido chega pronto no WhatsApp da Nick para confirmar o horário.</p>
+</div>
+<form class="form" onsubmit="return false">
+<div class="q"><span>Serviço</span><div class="opts" data-g="sv"></div></div>
+<div class="q"><span>Primeira vez ou manutenção?</span><div class="opts" data-g="tp"></div></div>
+<div class="q"><span>Melhor período</span><div class="opts" data-g="pr"></div></div>
+<div class="q"><span>Seu nome</span><input type="text" id="nm" autocomplete="name" placeholder="Como posso te chamar?"></div>
+<a class="btn" id="send" href="#" target="_blank" rel="noopener"><svg><use href="#wa"/></svg>Pedir horário no WhatsApp</a>
+</form>
+</div></section>
+</main>
+
+<footer><div class="wrap"><span>Studio Nick Lash, extensão de cílios e sobrancelhas. Carapicuíba, SP</span><span><a href="https://www.instagram.com/estudionicklash_/" target="_blank" rel="noopener">@estudionicklash_</a></span><span>Prévia de site criada pela Ascend Digital</span></div></footer>
+<a class="waf wa" href="#" target="_blank" rel="noopener" aria-label="Agendar pelo WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const WAN='5511921594220',wa=m=>`https://wa.me/${WAN}?text=${encodeURIComponent(m)}`;
+const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
+const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
+$$('.wa').forEach(a=>a.href=wa('Oi, Nick! Vi o seu site e quero agendar um horário.'));
+addEventListener('scroll',()=>$('#top').classList.toggle('s',scrollY>30),{passive:true});
+
+// ---------- Volumes ----------
+const STY=[
+ {id:'fio',n:'Fio a fio',d:'Um fio em cada cílio natural. Resultado leve, de rímel bem aplicado.',ideal:'Para o dia a dia e para quem quer naturalidade.',base:44,k:1,spread:0,w:2.2,len:t=>24+20*t},
+ {id:'arabe',n:'Volume árabe',d:'Leques cheios e escuros que desenham o olho como um delineado.',ideal:'Para quem ama um olhar marcante e intenso.',base:38,k:5,spread:16,w:1.6,len:t=>38+30*t},
+ {id:'egipcio',n:'Volume egípcio 6D',d:'Leques de seis fios que alongam o canto externo. Efeito gatinho.',ideal:'Para alongar e levantar o olhar.',base:36,k:6,spread:18,w:1.3,len:t=>26+66*t*t},
+ {id:'glam',n:'Volume glamouroso',d:'Volume cheio do canto interno ao externo. Cílios de festa todos os dias.',ideal:'Para quem quer máximo impacto.',base:40,k:5,spread:14,w:1.4,len:t=>50+14*Math.sin(Math.PI*t)},
+ {id:'borb',n:'Volume borboleta',d:'Pontas alternadas que lembram asas. Textura leve e moderna.',ideal:'Para um efeito fashion e diferente.',base:48,k:2,spread:10,w:1.4,len:(t,i)=>i%5===0?44+34*Math.sin(Math.PI*(.3+.7*t)):26+8*t}];
+const Q=(p0,p1,p2,t)=>[(1-t)**2*p0[0]+2*(1-t)*t*p1[0]+t*t*p2[0],(1-t)**2*p0[1]+2*(1-t)*t*p1[1]+t*t*p2[1]];
+const QD=(p0,p1,p2,t)=>[2*(1-t)*(p1[0]-p0[0])+2*t*(p2[0]-p1[0]),2*(1-t)*(p1[1]-p0[1])+2*t*(p2[1]-p1[1])];
+function lashes(s,open,L=[70,205],R=[530,190],cy=200,scale=1,lift=190){
+ const C=[(L[0]+R[0])/2,cy-lift*open];let out='';
+ const n=s.base;
+ for(let i=0;i<n;i++){const t=.04+.92*i/(n-1);const p=Q(L,C,R,t),d=QD(L,C,R,t);let nx=d[1],ny=-d[0];const m=Math.hypot(nx,ny);nx/=m;ny/=m;if(ny>0){nx=-nx;ny=-ny}
+  const len=s.len(t,i)*scale*(.25+.75*open);const lean=(t-.35)*.9;
+  for(let k=0;k<s.k;k++){const a=(s.k>1?(k/(s.k-1)-.5)*s.spread:0)*Math.PI/180+lean*.5;
+   const ca=Math.cos(a),sa=Math.sin(a);const dx=nx*ca-ny*sa,dy=nx*sa+ny*ca;
+   const ex=p[0]+dx*len+len*.35*(t-.2),ey=p[1]+dy*len;const cx=p[0]+dx*len*.6,cy2=p[1]+dy*len*.6+len*.18;
+   out+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}Q${cx.toFixed(1)} ${cy2.toFixed(1)} ${ex.toFixed(1)} ${ey.toFixed(1)}`}}
+ return out}
+function lowerLashes(open,L=[70,205],R=[530,190],cy=200){const C=[300,cy+120];let out='';for(let i=0;i<22;i++){const t=.15+.8*i/21,p=Q(L,C,R,t),len=(6+10*t)*(.3+.7*open);out+=`M${p[0].toFixed(1)} ${p[1].toFixed(1)}l${(len*.4).toFixed(1)} ${len.toFixed(1)}`}return out}
+let cur=1,open=0,gaze=[0,0],tg=[0,0];
+const eye=$('#eye');
+function drawEye(){const s=STY[cur],up=200-190*open,L=[70,205],R=[530,190];
+ const lid=`M70 205Q300 ${up} 530 190`,low='M70 205Q300 320 530 190';
+ const shape=`${lid}Q300 320 70 205Z`;const ix=300+gaze[0],iy=205+gaze[1];
+ eye.innerHTML=`<defs><clipPath id="ec"><path d="${shape}"/></clipPath><radialGradient id="ir" cx=".5" cy=".5" r=".5"><stop offset="0" stop-color="#3a1a0e"/><stop offset=".55" stop-color="#6b3a1c"/><stop offset="1" stop-color="#1a0a06"/></radialGradient><linearGradient id="sk" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#ff2d8a" stop-opacity=".22"/><stop offset="1" stop-color="#ff2d8a" stop-opacity="0"/></linearGradient></defs>
+ <path d="M40 40 Q300 -20 570 60" stroke="url(#sk)" stroke-width="0" fill="none"/>
+ <path d="${shape}" fill="#fff4f8"/>
+ <g clip-path="url(#ec)"><circle cx="${ix}" cy="${iy}" r="74" fill="url(#ir)"/><circle cx="${ix}" cy="${iy}" r="32" fill="#0a0406"/><circle cx="${ix+22}" cy="${iy-24}" r="11" fill="#fff" opacity=".9"/><circle cx="${ix-18}" cy="${iy+20}" r="5" fill="#fff" opacity=".5"/><path d="${lid}" stroke="#d9a3b8" stroke-width="16" fill="none" opacity=".35"/></g>
+ <path d="${lid}" stroke="#1a0a10" stroke-width="5" fill="none" stroke-linecap="round"/>
+ <path d="${low}" stroke="#c48aa2" stroke-width="2" fill="none" opacity=".6"/>
+ <path d="${lowerLashes(open)}" stroke="#2a1018" stroke-width="1.3" stroke-linecap="round" opacity=".7"/>
+ <path d="${lashes(s,open)}" stroke="#0a0406" stroke-width="${s.w}" fill="none" stroke-linecap="round"/>
+ <path d="M80 ${40-30*open+40} Q300 ${-10-10*open+40} 520 ${60-20*open+40}" stroke="#2a1018" stroke-width="16" fill="none" stroke-linecap="round" opacity="0"/>`}
+// Blink loop
+let blinkT=reduce?-1:performance.now()+600,opening=true;
+function loop(t){requestAnimationFrame(loop);
+ let target=1;if(blinkT>0){const b=(t-blinkT)/1000;if(b>=0&&b<.28)target=Math.abs(Math.cos(b/.28*Math.PI))**.6;if(b>=.28){blinkT=t+3200+Math.random()*2500}}
+ open+=(target-open)*(opening?.06:.5);if(open>.97)opening=false;
+ gaze[0]+=(tg[0]-gaze[0])*.08;gaze[1]+=(tg[1]-gaze[1])*.08;drawEye()}
+if(reduce)open=1;requestAnimationFrame(loop);
+addEventListener('pointermove',e=>{const r=eye.getBoundingClientRect(),cx=r.left+r.width/2,cy=r.top+r.height*.5;const dx=e.clientX-cx,dy=e.clientY-cy,m=Math.hypot(dx,dy)||1,k=Math.min(1,m/400);tg=[dx/m*40*k,dy/m*22*k]},{passive:true});
+function pick(i){cur=i;$$('#styles button').forEach((b,k)=>b.setAttribute('aria-pressed',k===i));$('#sdesc').textContent=STY[i].d;if(!reduce)blinkT=performance.now()}
+$('#styles').innerHTML=STY.map((s,i)=>`<button type="button" aria-pressed="${i===cur}">${s.n}</button>`).join('');
+$('#styles').addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick([...b.parentNode.children].indexOf(b))});pick(1);
+
+// Lista de volumes com mini olhos
+$('#vlist').innerHTML=STY.map((s,i)=>{const L=[10,62],R=[190,56];
+ const lash=lashes(s,1,L,R,60,.42,62);
+ return `<div class="vrow"><svg viewBox="0 0 200 90" aria-hidden="true"><path d="M10 62Q100 -2 190 56Q100 98 10 62Z" fill="#fff4f8"/><circle cx="100" cy="62" r="20" fill="#6b3a1c"/><circle cx="100" cy="62" r="9" fill="#0a0406"/><path d="M10 62Q100 -2 190 56" stroke="#1a0a10" stroke-width="2.5" fill="none"/><path d="${lash}" stroke="#ff7ab6" stroke-width="${s.w*.7}" fill="none" stroke-linecap="round"/></svg><h3>${s.n}</h3><p>${s.d} ${s.ideal}</p><a href="${wa(`Oi, Nick! Vi o site e quero agendar ${s.n.toLowerCase()}.`)}" target="_blank" rel="noopener">Quero este</a></div>`}).join('');
+// Marquee
+const frase=['Realçando sua beleza com delicadeza','Atendimento com carinho e cuidado','Qualidade é o que nos define','Aqui eu me garanto'];
+const bow='<svg style="color:var(--pink)"><use href="#bow"/></svg>';
+$('#track').innerHTML=[...frase,...frase].map(f=>`<span>${f}</span>${bow}`).join('');
+
+// Sobrancelha antes/depois
+const bs=$('#browsvg');
+function brow(v){const k=v/100;
+ const top=`M70 ${172-4*k} Q200 ${126-34*k} 340 ${116-38*k} Q450 ${110-26*k} 530 ${150-8*k}`;
+ const bot=`M70 ${176+4*k} Q200 ${142+4*k} 340 ${134+8*k} Q450 ${132+4*k} 530 ${152+2*k}`;
+ bs.innerHTML=`<rect width="600" height="260" rx="20" fill="#f7e6ec"/><path d="M60 240 Q300 200 560 236" stroke="#e8c9d4" stroke-width="2" fill="none"/><path id="tp" d="${top}" fill="none"/><path id="bp" d="${bot}" fill="none"/><path id="bf" fill="#4a2618"/><path id="bh" stroke="#3a1a10" stroke-linecap="round" fill="none"/>`;
+ const tp=bs.querySelector('#tp'),bp=bs.querySelector('#bp'),Lt=tp.getTotalLength(),Lb=bp.getTotalLength();
+ const N=90;let fill='',back='',hairs='';const T=[],B=[];
+ for(let i=0;i<=N;i++){T.push(tp.getPointAtLength(Lt*i/N));B.push(bp.getPointAtLength(Lb*i/N))}
+ fill='M'+T.map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L')+'L'+B.reverse().map(p=>p.x.toFixed(1)+' '+p.y.toFixed(1)).join('L')+'Z';B.reverse();
+ for(let i=2;i<N;i++){const gap=(1-k)*((i%5===0||i%7===0||(i>30&&i<40&&i%2))?1:0);if(gap)continue;const t=i/N,b=B[i],tt=T[Math.min(N,i+2)],f=.55+.4*Math.sin(i*1.7)*.5;
+  const x2=b.x+(tt.x-b.x)*f+8*(t),y2=b.y+(tt.y-b.y)*(.6+.35*k);hairs+=`M${b.x.toFixed(1)} ${(b.y-1).toFixed(1)}L${x2.toFixed(1)} ${y2.toFixed(1)}`}
+ const bf=bs.querySelector('#bf');bf.setAttribute('d',fill);bf.setAttribute('opacity',(.12+.7*k).toFixed(2));
+ const bh=bs.querySelector('#bh');bh.setAttribute('d',hairs);bh.setAttribute('stroke-width',(1.6+.6*k).toFixed(1));bh.setAttribute('opacity',(.85).toFixed(2))}
+$('#bslide').addEventListener('input',e=>brow(+e.target.value));brow(100);
+const bio=new IntersectionObserver(([e])=>{if(!e.isIntersecting||reduce)return;bio.disconnect();const r=$('#bslide');let v=0;(function f(){v+=1.4;r.value=Math.min(100,v);brow(+r.value);if(v<100)requestAnimationFrame(f)})()},{threshold:.5});bio.observe($('.compare'));
+
+// Agendar
+const G={sv:['Extensão de cílios','Design de sobrancelhas','Henna','Cílios + sobrancelha'],tp:['Primeira vez','Manutenção'],pr:['Manhã','Tarde','Noite']};const sel={sv:0,tp:0,pr:1};
+function opts(){$$('[data-g]').forEach(g=>{const k=g.dataset.g;g.innerHTML=G[k].map((o,i)=>`<button type="button" class="opt" aria-pressed="${i===sel[k]}" data-i="${i}">${o}</button>`).join('')});send()}
+$$('[data-g]').forEach(g=>g.addEventListener('click',e=>{const b=e.target.closest('.opt');if(!b)return;sel[g.dataset.g]=+b.dataset.i;opts()}));
+function send(){const nm=$('#nm').value.trim(),vol=sel.sv===0||sel.sv===3?`\nVolume que gostei: ${STY[cur].n}`:'';
+ $('#send').href=wa(`Oi, Nick!${nm?' Aqui é a '+nm+'.':''} Quero agendar:\nServiço: ${G.sv[sel.sv]}${vol}\n${G.tp[sel.tp]}\nMelhor período: ${G.pr[sel.pr]}`)}
+$('#nm').addEventListener('input',send);opts();$('#styles').addEventListener('click',send);
+</script>
+</body>
+</html>
