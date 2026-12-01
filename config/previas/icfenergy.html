@@ -184,6 +184,63 @@ details p{color:var(--mute);padding:0 0 20px}
 .cbox dt{color:#86a399;font-size:.84rem}
 .cbox dd{font-weight:600}
 @media(max-width:860px){.cbox{grid-template-columns:1fr;padding:30px}}
+.sc .ph{margin:-26px -26px 6px;height:150px;border-radius:19px 19px 0 0;overflow:hidden}
+.sc .ph img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.sc:hover .ph img{transform:scale(1.05)}
+.sc svg.ic{margin-top:-46px;background:#fff;border-radius:12px;padding:8px;width:52px;height:52px;box-shadow:0 6px 16px -8px #0d2b2366;position:relative}
+.about{padding:100px 0;background:#fff;border-top:1px solid var(--line)}
+.agrid{display:grid;grid-template-columns:1fr 1fr;gap:56px;align-items:center}
+.agrid>*{min-width:0}
+.aimg{position:relative;border-radius:24px;overflow:hidden;aspect-ratio:4/3.2}
+.aimg img{width:100%;height:100%;object-fit:cover}
+.aimg .eq{position:absolute;left:18px;right:18px;bottom:18px;background:#0d2b23e6;color:#fff;border-radius:16px;padding:16px 18px;font-family:var(--d);font-weight:700;display:flex;gap:10px;align-items:center;flex-wrap:wrap;font-size:1.05rem}
+.aimg .eq span{color:var(--green)}
+.mvv{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:26px}
+.mvv div{background:var(--paper);border-radius:16px;padding:18px}
+.mvv b{font-family:var(--d);display:block;margin-bottom:4px}
+.mvv p{color:var(--mute);font-size:.93rem}
+.vals{display:flex;gap:8px;flex-wrap:wrap;margin-top:18px}
+.vals span{border:1px solid var(--line);border-radius:999px;padding:6px 14px;font-weight:600;font-size:.88rem}
+@media(max-width:900px){.agrid{grid-template-columns:1fr}.mvv{grid-template-columns:1fr}}
+.strip{display:grid;grid-template-columns:2fr 1fr 1fr;gap:12px;height:300px;margin-top:40px}
+.strip figure{position:relative;border-radius:20px;overflow:hidden}
+.strip img{width:100%;height:100%;object-fit:cover}
+.strip figcaption{position:absolute;left:12px;bottom:12px;background:#ffffffe6;color:var(--ink);font-weight:700;font-family:var(--d);font-size:.86rem;padding:6px 12px;border-radius:999px}
+@media(max-width:760px){.strip{grid-template-columns:1fr 1fr;height:auto}.strip figure{aspect-ratio:1}.strip figure:first-child{grid-column:1/-1;aspect-ratio:16/9}}
+.apptabs{display:flex;gap:8px;flex-wrap:wrap;justify-content:center;margin-top:18px}
+.apptabs button{padding:8px 14px;border-radius:999px;border:1px solid var(--line);font-weight:600;font-size:.86rem;background:#fff}
+.apptabs button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
+.appshot{max-width:300px;margin:0 auto;border-radius:28px;overflow:hidden;box-shadow:0 40px 60px -30px #0d2b23aa;aspect-ratio:9/16;background:#ff7a00}
+.appshot img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.blog{padding:100px 0}
+.bgrid{display:grid;grid-template-columns:1.4fr 1fr 1fr;grid-template-rows:auto auto;gap:16px;margin-top:40px}
+.post{background:#fff;border:1px solid var(--line);border-radius:20px;padding:22px;display:flex;flex-direction:column;gap:10px;transition:border-color .25s}
+.post:hover{border-color:var(--green)}
+.post small{color:var(--green2);font-weight:700;font-family:var(--d)}
+.post h3{font-size:1.12rem}
+.post.feat{grid-row:span 2;padding:0;overflow:hidden}
+.post.feat img{width:100%;height:240px;object-fit:cover}
+.post.feat div{padding:22px;display:flex;flex-direction:column;gap:10px}
+.post.feat h3{font-size:1.5rem}
+@media(max-width:900px){.bgrid{grid-template-columns:1fr}.post.feat{grid-row:auto}}
+.join{background:var(--paper);padding:0 0 100px}
+.jgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}
+.jgrid a{background:#fff;border:1px solid var(--line);border-radius:18px;padding:22px;transition:border-color .25s}
+.jgrid a:hover{border-color:var(--green)}
+.jgrid b{font-family:var(--d);font-size:1.1rem;display:block;margin-bottom:6px}
+.jgrid p{color:var(--mute);font-size:.92rem}
+@media(max-width:900px){.jgrid{grid-template-columns:1fr 1fr}}
+@media(max-width:520px){.jgrid{grid-template-columns:1fr}}
+.foot{background:#0a231c;color:#a9c4ba;padding:60px 0 30px}
+.fcols{display:grid;grid-template-columns:1.3fr 1fr 1fr 1fr;gap:30px}
+.fcols h4{font-family:var(--d);color:#fff;margin-bottom:12px;font-size:1rem}
+.fcols a{display:block;padding:4px 0;font-size:.92rem}
+.fcols a:hover{color:var(--green)}
+.fcols img{height:34px;width:auto;margin-bottom:14px}
+@media(max-width:860px){.fcols{grid-template-columns:1fr 1fr}}
+.modo{display:flex;gap:6px;margin-bottom:8px}
+.modo button{font-size:.8rem;font-weight:600;padding:5px 10px;border-radius:999px;border:1px solid var(--line);color:var(--mute)}
+.modo button[aria-pressed=true]{background:var(--ink);color:#fff;border-color:var(--ink)}
 footer{background:#0a231c;color:#86a399;padding:30px 0;font-size:.86rem}
 footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
 footer img{height:30px;width:auto}
@@ -201,7 +258,7 @@ footer img{height:30px;width:auto}
 <div class="bar"><div class="wrap"><span>ICF Energy, empresa do Grupo ICF. Matriz em Alphaville, Barueri SP</span><span class="hide">Atendimento: <a href="tel:+551143251072">(11) 4325-1072</a> &nbsp;|&nbsp; <a href="mailto:contato@icfenergy.com.br">contato@icfenergy.com.br</a></span></div></div>
 <header class="top"><div class="wrap">
 <a href="#inicio"><img class="logo" src="https://icfenergy.com.br/wp-content/uploads/2025/03/NEXUSMARKETING-asd3s-1024x242.png" alt="ICF Energy"></a>
-<nav aria-label="Secções"><a href="#solucoes">Soluções</a><a href="#como-funciona">Como funciona</a><a href="#monitoramento">Monitoramento</a><a href="#duvidas">Dúvidas</a><a class="btn" href="#simulador">Simular economia</a></nav>
+<nav aria-label="Secções"><a href="#solucoes">Soluções</a><a href="#quem-somos">Quem somos</a><a href="#como-funciona">Como funciona</a><a href="#monitoramento">Monitoramento</a><a href="#duvidas">Dúvidas</a><a class="btn" href="#simulador">Simular economia</a></nav>
 </div></header>
 
 <main>
@@ -231,7 +288,8 @@ footer img{height:30px;width:auto}
 <div class="seg" role="group" aria-label="Tipo de imóvel" id="tipo">
 <button type="button" aria-pressed="true" data-t="Residencial">Casa</button><button type="button" aria-pressed="false" data-t="Comercial">Comércio</button><button type="button" aria-pressed="false" data-t="Industrial">Indústria</button><button type="button" aria-pressed="false" data-t="Rural">Rural</button>
 </div>
-<div class="field"><label for="conta">Valor médio da sua conta de luz <output id="contaO">R$ 450</output></label><input type="range" id="conta" min="150" max="20000" step="50" value="450"></div>
+<div class="modo" role="group" aria-label="Como informar o consumo"><button type="button" aria-pressed="true" data-m="r">Sei o valor da conta</button><button type="button" aria-pressed="false" data-m="k">Sei o consumo em kWh</button></div>
+<div class="field"><label for="conta"><span id="contaL">Valor médio da sua conta de luz</span> <output id="contaO">R$ 450</output></label><input type="range" id="conta" min="150" max="20000" step="50" value="450"></div>
 <div class="field"><label for="uf">Estado</label><select id="uf"></select></div>
 <div class="res" aria-live="polite">
 <div class="big"><small>Economia estimada por ano</small><b id="rAno">R$ 0</b></div>
@@ -259,10 +317,30 @@ footer img{height:30px;width:auto}
 <h2>Um projeto para cada tipo de imóvel</h2>
 <p class="lead" style="margin-top:12px">Cada sistema é dimensionado pelo seu consumo real, pelo espaço disponível e pela tarifa da sua distribuidora.</p>
 <div class="sgrid">
-<article class="sc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 22 24 8l18 14"/><path d="M11 19v21h26V19"/><path d="M20 40V28h8v12"/></svg><h3>Residencial</h3><p>Economia na conta de luz, valorização do imóvel e independência com baixa manutenção.</p><a href="#simulador" data-seg="Residencial">Simular para casa</a></article>
-<article class="sc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 18h36l-3-9H9z"/><path d="M8 18v22h32V18"/><path d="M18 40V28h12v12"/></svg><h3>Comercial</h3><p>Gere a própria energia e reduza até 90% da conta do seu negócio, liberando caixa todo mês.</p><a href="#simulador" data-seg="Comercial">Simular para comércio</a></article>
-<article class="sc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 40V20l10 6v-6l10 6v-6l10 6V8h6v32z"/></svg><h3>Industrial</h3><p>Usinas de maior porte para reduzir um dos maiores custos da operação e proteger contra reajustes.</p><a href="#simulador" data-seg="Industrial">Simular para indústria</a></article>
-<article class="sc"><svg viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 40h40"/><path d="M10 40V24l8-6 8 6v16"/><path d="M30 40c0-8 4-14 10-16-1 8-4 13-10 16z"/></svg><h3>Rural</h3><p>Energia mais barata e estável para irrigação, ordenha e áreas onde a rede elétrica é cara ou distante.</p><a href="#simulador" data-seg="Rural">Simular para o campo</a></article>
+<article class="sc"><div class="ph"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/09iojkn.png" alt="" loading="lazy"></div><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 22 24 8l18 14"/><path d="M11 19v21h26V19"/><path d="M20 40V28h8v12"/></svg><h3>Residencial</h3><p>Economia na conta de luz, valorização do imóvel e independência com baixa manutenção.</p><a href="#simulador" data-seg="Residencial">Simular para casa</a></article>
+<article class="sc"><div class="ph"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/34rd.png" alt="" loading="lazy"></div><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 18h36l-3-9H9z"/><path d="M8 18v22h32V18"/><path d="M18 40V28h12v12"/></svg><h3>Comercial</h3><p>Gere a própria energia e reduza até 90% da conta do seu negócio, liberando caixa todo mês.</p><a href="#simulador" data-seg="Comercial">Simular para comércio</a></article>
+<article class="sc"><div class="ph"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/1ws.png" alt="" loading="lazy"></div><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M6 40V20l10 6v-6l10 6v-6l10 6V8h6v32z"/></svg><h3>Industrial</h3><p>Usinas de maior porte para reduzir um dos maiores custos da operação e proteger contra reajustes.</p><a href="#simulador" data-seg="Industrial">Simular para indústria</a></article>
+<article class="sc"><div class="ph"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/45ytg.png" alt="" loading="lazy"></div><svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linejoin="round"><path d="M4 40h40"/><path d="M10 40V24l8-6 8 6v16"/><path d="M30 40c0-8 4-14 10-16-1 8-4 13-10 16z"/></svg><h3>Rural</h3><p>Energia mais barata e estável para irrigação, ordenha e áreas onde a rede elétrica é cara ou distante.</p><a href="#simulador" data-seg="Rural">Simular para o campo</a></article>
+</div>
+<div class="strip">
+<figure><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/1663640-1024x576-1.webp" alt="Usina solar de solo" loading="lazy"><figcaption>Usinas solares de grande escala</figcaption></figure>
+<figure><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/featured-how-many-solar-panels-home.webp" alt="Casa com placas solares" loading="lazy"><figcaption>Residências</figcaption></figure>
+<figure><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/energia-solar-empresarial-1024x585-1.webp" alt="Placas solares em empresa" loading="lazy"><figcaption>Empresas</figcaption></figure>
+</div>
+</div></section>
+
+<section class="about" id="quem-somos"><div class="wrap agrid">
+<div class="aimg"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/Artigo-1-1.webp" alt="Residência com sistema de energia solar" loading="lazy"><div class="eq">ITYOU Solar <span>+</span> Grupo ICF <span>=</span> ICF Energy</div></div>
+<div>
+<h2>Quem está por trás do seu projeto</h2>
+<p class="lead" style="margin-top:14px">Em outubro de 2024, o Grupo ICF, com o seu ecossistema construtivo de 65 licenciados e mais de 4.000 experts, uniu forças à ITYOU Soluções Tecnológicas, referência no mercado de soluções energéticas. Nasceu a ICF Energy, focada em eficiência energética e resultados imediatos para quem investe.</p>
+<div class="mvv">
+<div><b>Missão</b><p>Implementar soluções fotovoltaicas customizadas e gerar resultados sustentáveis e renováveis.</p></div>
+<div><b>Visão</b><p>Estar entre as 100 maiores empresas de energia solar até 2026 e presente em todos os estados até 2028.</p></div>
+<div><b>Propósito</b><p>Democratizar o acesso à energia solar.</p></div>
+<div><b>Proposta de valor</b><p>Uma experiência única no acesso à energia renovável, com soluções rápidas, personalizadas e transparentes.</p></div>
+</div>
+<div class="vals"><span>Responsabilidade</span><span>Respeito</span><span>Transparência</span><span>Compromisso</span></div>
 </div>
 </div></section>
 
@@ -311,7 +389,9 @@ footer img{height:30px;width:auto}
 </div></section>
 
 <section class="care" id="monitoramento"><div class="wrap cgrid">
-<div class="phone" aria-hidden="true"><div class="screen">
+<div><div class="appshot"><img id="appimg" src="https://icfenergy.com.br/wp-content/uploads/2025/03/5.png" alt="Tela do app de monitoramento: dados de economia"></div>
+<div class="apptabs" role="group" aria-label="Telas do app" id="apptabs"><button type="button" aria-pressed="true" data-src="5.png" data-alt="dados de economia">Economia</button><button type="button" aria-pressed="false" data-src="4.png" data-alt="dados de geração">Geração</button><button type="button" aria-pressed="false" data-src="3.png" data-alt="retorno financeiro">Retorno financeiro</button><button type="button" aria-pressed="false" data-src="1.png" data-alt="relatório mensal">Relatório mensal</button></div></div>
+<div class="phone" hidden aria-hidden="true"><div class="screen">
 <small>Geração esta semana</small>
 <div class="kwh" id="kwh">0 kWh</div>
 <div class="bars"><i style="height:62%"></i><i style="height:78%;animation-delay:.08s"></i><i style="height:54%;animation-delay:.16s"></i><i style="height:88%;animation-delay:.24s"></i><i style="height:94%;animation-delay:.32s"></i><i style="height:71%;animation-delay:.4s"></i><i style="height:83%;animation-delay:.48s"></i></div>
@@ -319,14 +399,35 @@ footer img{height:30px;width:auto}
 <div class="alert">Sistema operando normalmente</div>
 </div></div>
 <div>
-<h2>A sua usina acompanhada de perto</h2>
-<p class="lead" style="margin-top:14px">A instalação é só o começo. Depois de ligada, a sua usina continua sob os nossos cuidados.</p>
+<h2>A sua usina na palma da mão</h2>
+<p class="lead" style="margin-top:14px">Com o App Monitoramento Pro você vê a geração em tempo real, a economia na conta, o retorno do investimento e recebe um relatório todo mês. E a nossa equipe continua cuidando da usina depois de ligada.</p>
 <div class="feat">
 <div><b>Monitoramento</b><p>Produção em tempo real pelo computador ou pelo aplicativo.</p></div>
 <div><b>Alertas inteligentes</b><p>Aviso quando algo foge do normal, antes de virar prejuízo.</p></div>
 <div><b>Relatórios</b><p>Relatórios feitos por profissionais sobre o desempenho do sistema.</p></div>
 <div><b>Suporte</b><p>Equipe completa para atendimento após a instalação.</p></div>
 </div>
+</div>
+</div></section>
+
+<section class="blog" id="blog"><div class="wrap">
+<div style="display:flex;justify-content:space-between;align-items:end;gap:20px;flex-wrap:wrap"><div><h2>Aprenda antes de investir</h2><p class="lead" style="margin-top:12px">Conteúdos do nosso blog para você decidir com segurança.</p></div><a class="btn line" href="https://icfenergy.com.br/blog/" target="_blank" rel="noopener" style="color:var(--ink)">Ver todos os conteúdos</a></div>
+<div class="bgrid">
+<a class="post feat" href="https://icfenergy.com.br/sua-casa-precisa-de-energia-solar-saiba-como-reduzir-a-sua-conta-de-luz/" target="_blank" rel="noopener"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/e3eid.png" alt="" loading="lazy"><div><small>Residencial</small><h3>Sua casa precisa de energia solar? Saiba como reduzir a sua conta de luz</h3></div></a>
+<a class="post" href="https://icfenergy.com.br/a-hora-e-agora-5-razoes-para-investir-em-energia-solar-hoje/" target="_blank" rel="noopener"><small>Investimento</small><h3>A hora é agora: 5 razões para investir em energia solar hoje</h3></a>
+<a class="post" href="https://icfenergy.com.br/beneficios-financeiros-da-energia-solar-para-residencias-e-empresas/" target="_blank" rel="noopener"><small>Economia</small><h3>Benefícios financeiros da energia solar para residências e empresas</h3></a>
+<a class="post" href="https://icfenergy.com.br/energia-solar-cresce-no-brasil-em-2024-e-ultrapassa-39-gw-afima-absolar/" target="_blank" rel="noopener"><small>Mercado</small><h3>Energia solar cresce no Brasil em 2024 e ultrapassa 39 GW, afirma Absolar</h3></a>
+<a class="post" href="https://icfenergy.com.br/beneficios-de-empresas-sustentaveis-no-brasil/" target="_blank" rel="noopener"><small>Empresas</small><h3>Benefícios de empresas sustentáveis no Brasil</h3></a>
+</div>
+</div></section>
+
+<section class="join"><div class="wrap">
+<h2 style="font-size:clamp(1.6rem,3vw,2.2rem);margin-bottom:24px">Cresça com a ICF Energy</h2>
+<div class="jgrid">
+<a href="https://icfenergy.com.br/seja-um-instalador-parceiro/" target="_blank" rel="noopener"><b>Seja um instalador parceiro</b><p>Leve projetos solares com o suporte e a marca da ICF Energy.</p></a>
+<a href="https://icfenergy.com.br/seja-um-consultor-comercial/" target="_blank" rel="noopener"><b>Seja um consultor comercial</b><p>Venda energia solar com uma estrutura completa por trás.</p></a>
+<a href="https://icfenergy.com.br/carreira/" target="_blank" rel="noopener"><b>Carreira</b><p>Venha construir o futuro da energia renovável no Brasil.</p></a>
+<a href="https://icfenergy.com.br/portal-expert/" target="_blank" rel="noopener"><b>Portal do Expert</b><p>Acesso para parceiros e experts do ecossistema ICF.</p></a>
 </div>
 </div></section>
 
@@ -356,7 +457,13 @@ footer img{height:30px;width:auto}
 </div></div></section>
 </main>
 
-<footer><div class="wrap"><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/NEXUSMARKETING-asd3s-1024x242.png" alt="ICF Energy"><span>ITYOU Solar + Grupo ICF = ICF Energy</span><span>Prévia de site criada pela Ascend Digital</span></div></footer>
+<div class="foot"><div class="wrap fcols">
+<div><img src="https://icfenergy.com.br/wp-content/uploads/2025/03/NEXUSMARKETING-asd3s-1024x242.png" alt="ICF Energy"><p style="font-size:.92rem">Av. Andrômeda, 885, 10º andar, Alphaville Empresarial, Barueri SP<br>(11) 4325-1072<br>contato@icfenergy.com.br</p></div>
+<div><h4>Soluções renováveis</h4><a href="https://icfenergy.com.br/energia-solar/" target="_blank" rel="noopener">Energia solar</a><a href="https://icfenergy.com.br/usina-de-investimentos/" target="_blank" rel="noopener">Usina de investimento</a><a href="https://icfenergy.com.br/estacionamento-solar/" target="_blank" rel="noopener">Carport solar</a><a href="https://icfenergy.com.br/bateria/" target="_blank" rel="noopener">Baterias</a><a href="https://icfenergy.com.br/abastecimento-veicular/" target="_blank" rel="noopener">Abastecimento veicular</a><a href="https://icfenergy.com.br/manutencao-e-limpeza/" target="_blank" rel="noopener">Manutenção e limpeza</a></div>
+<div><h4>Institucional</h4><a href="#quem-somos">Quem somos</a><a href="https://icfenergy.com.br/diferenciais/" target="_blank" rel="noopener">Diferenciais</a><a href="https://icfenergy.com.br/cases/" target="_blank" rel="noopener">Cases de sucesso</a><a href="https://icfenergy.com.br/carreira/" target="_blank" rel="noopener">Carreira</a><a href="#blog">Blog</a></div>
+<div><h4>Redes sociais</h4><a href="https://www.instagram.com/icfenergy/" target="_blank" rel="noopener">Instagram</a><a href="https://www.linkedin.com/company/icfenergy-ityou/" target="_blank" rel="noopener">LinkedIn</a><a href="https://www.youtube.com/@icfenergy" target="_blank" rel="noopener">YouTube</a><a href="https://www.facebook.com/icfenergy" target="_blank" rel="noopener">Facebook</a><a href="https://ityousolar.com.br/politica-de-privacidade/" target="_blank" rel="noopener">Política de privacidade</a></div>
+</div></div>
+<footer><div class="wrap"><span>ITYOU Solar + Grupo ICF = ICF Energy</span><span>Prévia de site criada pela Ascend Digital</span></div></footer>
 <a class="waf wa" href="#" target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg><use href="#wa"/></svg></a>
 
 <script>
@@ -369,13 +476,18 @@ const NOMES={AC:'Acre',AL:'Alagoas',AP:'Amapá',AM:'Amazonas',BA:'Bahia',CE:'Cea
 $('#uf').innerHTML=Object.keys(NOMES).map(k=>`<option value="${k}"${k==='SP'?' selected':''}>${NOMES[k]}</option>`).join('');
 let tipo='Residencial';
 const brl=v=>v.toLocaleString('pt-BR',{style:'currency',currency:'BRL',maximumFractionDigits:0});
-function calc(){const conta=+$('#conta').value,uf=$('#uf').value,tarifa=tipo==='Industrial'?.78:tipo==='Rural'?.82:.95;
- const kwh=conta/tarifa,kwp=kwh/(HSP[uf]*30*.8),placas=Math.max(4,Math.ceil(kwp*1000/550)),eco=conta*.9;
- $('#contaO').textContent=brl(conta);$('#rMes').textContent=brl(eco);$('#rAno').textContent=brl(eco*12);
+let modo='r';
+function calc(){const uf=$('#uf').value,tarifa=tipo==='Industrial'?.78:tipo==='Rural'?.82:.95,v=+$('#conta').value;
+ const kwh=modo==='k'?v:v/tarifa,conta=modo==='k'?v*tarifa:v,kwp=kwh/(HSP[uf]*30*.8),placas=Math.max(4,Math.ceil(kwp*1000/550)),eco=conta*.9;
+ $('#contaO').textContent=modo==='k'?Math.round(v).toLocaleString('pt-BR')+' kWh':brl(conta);$('#rMes').textContent=brl(eco);$('#rAno').textContent=brl(eco*12);
  $('#rKwp').textContent=(placas*.55).toLocaleString('pt-BR',{maximumFractionDigits:1})+' kWp';$('#rPl').textContent=placas;$('#rArea').textContent=Math.round(placas*2.6)+' m²';
- $('#simBtn').href=wa(`Olá! Fiz a simulação no site da ICF Energy.\nImóvel: ${tipo}\nEstado: ${NOMES[uf]}\nConta média: ${brl(conta)}\nEconomia estimada: ${brl(eco)} por mês\nQuero receber o projeto completo.`)}
-$('#conta').addEventListener('input',calc);$('#uf').addEventListener('change',calc);
-function setTipo(t){tipo=t;$$('#tipo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));const r=$('#conta');if(t==='Industrial'&&+r.value<3000)r.value=8000;if(t==='Comercial'&&+r.value<800)r.value=1500;calc()}
+ $('#simBtn').href=wa(`Olá! Fiz a simulação no site da ICF Energy.\nImóvel: ${tipo}\nEstado: ${NOMES[uf]}\n${modo==='k'?'Consumo médio: '+Math.round(v)+' kWh':'Conta média: '+brl(conta)}\nEconomia estimada: ${brl(eco)} por mês\nQuero receber o projeto completo.`)}
+$('#conta').addEventListener('input',calc);
+document.querySelector('.modo').addEventListener('click',e=>{const b=e.target.closest('button');if(!b||b.dataset.m===modo)return;const r=$('#conta'),tar=tipo==='Industrial'?.78:tipo==='Rural'?.82:.95,v=+r.value;modo=b.dataset.m;
+ document.querySelectorAll('.modo button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+ if(modo==='k'){r.min=100;r.max=25000;r.step=10;r.value=Math.round(v/tar);$('#contaL').textContent='Consumo médio mensal'}else{r.min=150;r.max=20000;r.step=50;r.value=Math.round(v*tar/50)*50;$('#contaL').textContent='Valor médio da sua conta de luz'}calc()});
+$('#apptabs').addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;document.querySelectorAll('#apptabs button').forEach(x=>x.setAttribute('aria-pressed',x===b));const im=$('#appimg');im.style.opacity=0;setTimeout(()=>{im.src='https://icfenergy.com.br/wp-content/uploads/2025/03/'+b.dataset.src;im.alt='Tela do app de monitoramento: '+b.dataset.alt;im.style.opacity=1},200)});$('#uf').addEventListener('change',calc);
+function setTipo(t){tipo=t;$$('#tipo button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===t));const r=$('#conta');if(modo==='r'){if(t==='Industrial'&&+r.value<3000)r.value=8000;if(t==='Comercial'&&+r.value<800)r.value=1500}calc()}
 $('#tipo').addEventListener('click',e=>{const b=e.target.closest('button');if(b)setTipo(b.dataset.t)});
 $$('[data-seg]').forEach(a=>a.addEventListener('click',()=>setTipo(a.dataset.seg)));
 calc();
