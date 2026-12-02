@@ -842,6 +842,71 @@
           "texto": "Olá, pode chamar no WhatsApp 11 95638-6255"
         }
       ]
+    },
+    {
+      "instagram": "lashlab.bykate",
+      "nome": "Lash Lab by Kate",
+      "nicho": "estética",
+      "cidade": "Lisboa (Benfica)",
+      "pais": "PT",
+      "status": "respondeu",
+      "temperatura": "morna",
+      "proximo_passo": "Pediu o valor e disse ter orçamento limitado. Proposta enviada: 280€ valor único, parcelável. Aguardar resposta.",
+      "eventos": [
+        {
+          "id": 1,
+          "quando": "2026-11-25T23:06:00Z",
+          "autor": "nos",
+          "tipo": "inicial",
+          "texto": "Abordagem: pestanas junto à estação de Benfica, oferta de prévia."
+        },
+        {
+          "id": 2,
+          "quando": "2026-12-01T12:36:00Z",
+          "autor": "nos",
+          "texto": "Follow-up: prévia sem custo."
+        },
+        {
+          "id": 3,
+          "quando": "2026-12-01T13:00:00Z",
+          "autor": "lead",
+          "classificacao": "quer_informacoes",
+          "texto": "Quanto é o custo do vosso serviço?"
+        },
+        {
+          "id": 4,
+          "quando": "2026-12-01T14:00:00Z",
+          "autor": "lead",
+          "classificacao": "quer_informacoes",
+          "texto": "Não importa se o trabalho é bom se eu não tiver budget, escusamos de perder tempo."
+        },
+        {
+          "id": 5,
+          "quando": "2026-12-02T13:10:00Z",
+          "autor": "nos",
+          "texto": "Valor: 280€ valor único, pode parcelar. Inclui site, serviços, fotos e botão de marcação no WhatsApp."
+        }
+      ]
+    },
+    {
+      "instagram": "estudionicklash_",
+      "nome": "Studio Nick Lash",
+      "nicho": "estética",
+      "cidade": "Carapicuíba",
+      "pais": "BR",
+      "previa": "nicklash",
+      "status": "contatado",
+      "temperatura": "morna",
+      "proximo_passo": "Prévia conceitual enviada em 01/12. Aguardar resposta.",
+      "eventos": [
+        {
+          "id": 1,
+          "quando": "2026-12-01T18:02:00Z",
+          "autor": "nos",
+          "tipo": "inicial",
+          "texto": "Prévia enviada: https://fluxdeck.com.br/previa/nicklash"
+        }
+      ]
     }
   ]
 }
