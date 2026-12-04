@@ -558,16 +558,54 @@ footer .gostou{display:inline-block;margin-top:8px}footer .gostou a{color:var(--
 .passos{grid-template-columns:1fr;gap:20px;text-align:left}.passos::before,.passos::after{top:25px;bottom:25px;left:24px;right:auto;width:3px;height:auto}.passos::after{transform:scaleY(0);transform-origin:50% 0}.passos.in::after{transform:scaleY(1)}
 .passo{display:grid;grid-template-columns:50px 1fr;gap:4px 14px;text-align:left}.passo .n{margin:0;grid-row:span 2}
 .contato{grid-template-columns:1fr}.final{padding:32px 18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.msg,.digitando{opacity:1!important}.digitando{display:none!important}.js .rv{opacity:1;transform:none}.js .estrelas span{width:var(--cheio)!important}}
+/* Camada de movimento extra: título palavra a palavra, holofote, cartões que inclinam, botão que pulsa */
+.titulo-vivo{font-size:clamp(30px,7.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;max-width:15em}
+.titulo-vivo .pal{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.5em) rotate(2deg);animation:palavra .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.15s + var(--i) * .08s)}
+@keyframes palavra{to{opacity:1;filter:none;transform:none}}
+.holofote{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(255,255,255,.22),transparent 60%);transition:background .1s}
+.acoes .botao:first-child{position:relative;isolation:isolate}
+.acoes .botao:first-child::after{content:"";position:absolute;inset:-4px;border-radius:15px;border:2px solid var(--cta-bg);opacity:0;animation:anel 2.6s 1.6s ease-out infinite;z-index:-1}
+@keyframes anel{0%{opacity:.7;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+.botao{will-change:transform}
+.grade .cartao{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .25s,border-color .25s}
+.grade .cartao::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0%),var(--cor),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.grade .cartao:hover::before{opacity:1}
+.grade .cartao .ic{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.grade .cartao:hover .ic{transform:translateZ(20px) scale(1.12) rotate(-6deg)}
+/* Seção do dono: o convite para fechar */
+.seu{max-width:none;padding:70px 16px;background:radial-gradient(80% 120% at 0% 0%,color-mix(in srgb,var(--cor) 22%,#fff),#fff 60%)}
+.seu-in{max-width:880px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--borda);border-radius:28px;padding:40px 24px;box-shadow:0 40px 80px -50px var(--cor);position:relative;overflow:hidden}
+.seu-in::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--cor) 35%,transparent) 80%,transparent 90%);animation:gira 8s linear infinite;z-index:0}
+.seu-in::after{content:"";position:absolute;inset:2px;border-radius:26px;background:#fff;z-index:0}
+.seu-in>*{position:relative;z-index:1}
+@keyframes gira{to{transform:rotate(1turn)}}
+.seu-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--forte);background:var(--clara);border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.seu h2{font-size:clamp(26px,5vw,40px);margin:0 auto 12px;max-width:16em}.seu h2::after{display:none!important}
+.seu p{color:var(--suave);max-width:36em;margin:0 auto 22px}
+.seu-lista{list-style:none;padding:0;margin:0 auto 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:720px;text-align:left}
+.seu-lista li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
+.seu-lista li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cor);color:var(--tinta);font-size:13px}
+.js .seu-in.rv .seu-lista li{opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s;transition-delay:calc(.3s + var(--i) * .08s)}.js .seu-in.rv.in .seu-lista li{opacity:1;transform:none}
+.seu-cta{font-size:17px;padding:16px 28px;background:var(--cor);color:var(--tinta);animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.04);box-shadow:0 14px 34px -14px var(--cor)}}
+.seu small{display:block;margin-top:12px;color:var(--suave)}
+/* Demonstração da mensagem que chega e barra fixa no celular */
+.demo{position:fixed;left:16px;bottom:16px;z-index:13;display:flex;gap:12px;align-items:flex-start;max-width:340px;background:#fff;border:1px solid var(--borda);border-radius:16px;padding:12px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.35);animation:entra .6s cubic-bezier(.2,.7,.2,1)}
+.demo[hidden]{display:none}.demo-ic{flex:none;width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.demo small{display:block;color:var(--suave);font-size:12px}.demo b{font-size:14px;font-weight:600}
+.demo button{background:none;border:0;font-size:20px;line-height:1;color:var(--suave);cursor:pointer;padding:0 0 0 4px}
+@keyframes entra{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.barra-zap{display:none}
+@media (max-width:700px){.barra-zap{display:block;position:fixed;left:0;right:0;bottom:0;z-index:11;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--borda);transform:translateY(110%);transition:transform .35s}.barra-zap.on{transform:none}.barra-zap .botao{width:100%;background:#25d366;color:#fff}.flutua{display:none}.demo{left:10px;right:10px;bottom:82px;max-width:none}footer{padding-bottom:110px}}
+@media (prefers-reduced-motion:reduce){.titulo-vivo .pal{opacity:1;filter:none;transform:none}.js .seu-in.rv .seu-lista li{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}.msg,.digitando{opacity:1!important}.digitando{display:none!important}.js .rv{opacity:1;transform:none}.js .estrelas span{width:var(--cheio)!important}}
 </style></head><body>
 <div class="progresso" id="progresso"></div>
 <header class="topo"><div class="in"><div class="logo">${logo}</div>
 <nav><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>${link("botao")}</div></header>
-<div class="hero">${fotos[0] ? `<span class="fundo-foto" style="background-image:url('${escapar(fotos[0])}')"></span>` : ""}<span class="piso3d"></span><span class="bolha b1"></span><span class="bolha b2"></span>
+<div class="hero">${fotos[0] ? `<span class="fundo-foto" style="background-image:url('${escapar(fotos[0])}')"></span>` : ""}<span class="piso3d"></span><span class="holofote" aria-hidden="true"></span><span class="bolha b1"></span><span class="bolha b2"></span>
 ${enfeites.map((e, i) => `<span class="enfeite" style="left:${[6, 82, 48, 18, 70][i]}%;top:${[18, 12, 78, 70, 55][i]}%;animation-delay:-${i * 1.7}s;animation-duration:${8 + i * 1.5}s">${e}</span>`).join("")}
 <div class="in"><div>
 ${logoImg ? `<img class="hero-logo sobe${dados.logoLarga ? " larga" : ""}" src="${escapar(logoImg)}" alt="Logo ${escapar(nome)}"${dados.logoLarga ? fundoLogo : ""}>` : ""}${subtitulo ? `<span class="tag sobe">${escapar(subtitulo)}</span>` : ""}
-<h1 class="sobe d1">${escapar(titulo)}</h1>
+<h1 class="titulo-vivo" aria-label="${escapar(titulo)}">${escapar(titulo).split(" ").map((p, i) => `<span class="pal" aria-hidden="true" style="--i:${i}">${p}</span>`).join(" ")}</h1>
 <p class="sobe d2">${escapar(ramo.frase)}</p>
 <div class="acoes sobe d3">${link("botao")}${mapa ? link("botao vazado", "Como chegar", mapa) : link("botao vazado", "Ver serviços", "#servicos")}</div>
 ${temNota ? `<div class="nota sobe d4"><span class="est">${estrelas(nota)}</span><span><b>${notaTexto}</b> · ${avaliacoesTexto} avaliações no Google</span></div>` : ""}
@@ -605,8 +643,18 @@ ${mapaEmbed ? `<div class="mapa-real rv" style="--atraso:.1s"><iframe src="${esc
 </div></section>
 <section><h2 class="rv">Perguntas frequentes</h2><p class="sub rv">As dúvidas mais comuns, respondidas.</p>
 ${perguntas.map(([p, r], i) => `<details class="rv" style="--atraso:${i * 0.08}s"${i === 0 ? " open" : ""}><summary>${escapar(p)}</summary><p>${escapar(r)}</p></details>`).join("")}</section>
+${zapMarca.length >= 10 ? `<section class="seu" id="seu-site"><div class="seu-in rv">
+<span class="seu-tag">Feito para a ${escapar(nome)}</span>
+<h2>Este site pode estar no ar ainda esta semana.</h2>
+<p>O que você viu aqui já é a base. Com o seu ok, colocamos as fotos e os textos de vocês, ajustamos o que quiser e publicamos com domínio próprio.</p>
+<ul class="seu-lista">${["Versão perfeita no celular", "Botão do WhatsApp em todas as páginas", "Textos e SEO para aparecer no Google", "Domínio e publicação inclusos", "Pronto em até uma semana", "Tudo personalizável, agora ou depois"].map((t, i) => `<li style="--i:${i}">${t}</li>`).join("")}</ul>
+<a class="botao seu-cta" href="https://wa.me/${zapMarca.startsWith("55") ? zapMarca : `55${zapMarca}`}?text=${encodeURIComponent(`Oi! Vi o site da ${nome} e quero colocar no ar.`)}" target="_blank" rel="noopener noreferrer">Quero este site no ar</a>
+<small>Sem compromisso: você só decide depois de ver tudo pronto.</small>
+</div></section>` : ""}
 <div class="final rv"><h2>Vamos conversar?</h2><p>A ${escapar(nome)} responde rapidinho pelo WhatsApp.</p>${link("botao")}</div>
 <footer>© ${escapar(ano)} ${escapar(nome)}${cidade ? ` · ${escapar(cidade)}` : ""}<br>Este é um rascunho ilustrativo feito pela ${escapar(marca)}: ainda não está no ar, e textos, serviços e imagens são exemplos do ramo.<br><span class="gostou">${gostou}</span></footer>
+<div class="demo" id="demo" role="status" hidden><span class="demo-ic">💬</span><div><small>Exemplo: assim chega no WhatsApp da ${escapar(nome)}</small><b>“Oi! Vi o site e queria saber sobre ${escapar(primeiro.toLowerCase())}.”</b></div><button type="button" aria-label="Fechar" id="demofecha">×</button></div>
+<div class="barra-zap" id="barrazap">${link("botao")}</div>
 <a class="flutua" href="${escapar(contato.href)}"${contato.href.startsWith("#") ? "" : ' target="_blank" rel="noopener noreferrer"'} aria-label="${escapar(contato.rotulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <script>
 (function(){
@@ -639,6 +687,32 @@ ${perguntas.map(([p, r], i) => `<details class="rv" style="--atraso:${i * 0.08}s
     hero.addEventListener("pointerleave", function(){ palco.classList.remove("mexendo"); palco.style.transform = ""; });
     addEventListener("deviceorientation", function(e){ if (e.gamma == null || e.beta == null) return; inclinar(Math.max(-1, Math.min(1, e.gamma / 35)) * .5, Math.max(-1, Math.min(1, (e.beta - 50) / 35)) * .5); });
   }
+  // Holofote do topo, cartões que inclinam e brilham, botões "magnéticos"
+  if (hero && !parado) hero.addEventListener("pointermove", function(e){ var r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  if (!parado && matchMedia("(hover:hover)").matches) {
+    document.querySelectorAll(".grade .cartao").forEach(function(c){
+      c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%"); c.style.transform = "perspective(700px) rotateY(" + ((x - .5) * 10).toFixed(2) + "deg) rotateX(" + ((.5 - y) * 10).toFixed(2) + "deg) translateY(-4px)"; });
+      c.addEventListener("pointerleave", function(){ c.style.transform = ""; });
+    });
+    document.querySelectorAll(".acoes .botao, .seu-cta, .final .botao").forEach(function(b){
+      b.addEventListener("pointermove", function(e){ var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + "px)"; });
+      b.addEventListener("pointerleave", function(){ b.style.transform = ""; });
+    });
+  }
+  // Fotos reais com parallax leve ao rolar
+  var fotosReais = [].slice.call(document.querySelectorAll(".foto.real img"));
+  // Barra fixa do WhatsApp no celular depois do topo; exemplo da mensagem que chega, uma vez, depois de alguns segundos
+  var barraZap = document.getElementById("barrazap"), demo = document.getElementById("demo");
+  addEventListener("scroll", function(){
+    if (barraZap && hero) barraZap.classList.toggle("on", hero.getBoundingClientRect().bottom < 0);
+    if (!parado) fotosReais.forEach(function(im){ var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; im.style.transform = "scale(1.08) translateY(" + (((r.top + r.height / 2) / innerHeight - .5) * -18).toFixed(1) + "px)"; });
+  }, { passive: true });
+  if (demo) {
+    var visto = false; try { visto = sessionStorage.getItem("demo-previa") === "1"; } catch (e) {}
+    if (!visto) setTimeout(function(){ demo.hidden = false; try { sessionStorage.setItem("demo-previa", "1"); } catch (e) {} setTimeout(function(){ demo.hidden = true; }, 9000); }, 6000);
+    document.getElementById("demofecha").addEventListener("click", function(){ demo.hidden = true; });
+  }
   var barra = document.getElementById("progresso");
   addEventListener("scroll", function(){ var h = document.documentElement.scrollHeight - innerHeight; barra.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }, { passive: true });
 })();
@@ -660,7 +734,10 @@ const PORTUGAL = [
   ["Onde vocês ficam?", "Onde ficam?"], ["Chame no WhatsApp que passamos o endereço.", "Fale connosco no WhatsApp e enviamos a morada."],
   ["fale com a gente pelo WhatsApp", "fale connosco pelo WhatsApp"], ["responde rapidinho pelo WhatsApp", "responde num instante pelo WhatsApp"],
   ["Resposta rápida, sem fila.", "Resposta rápida, sem filas."], ["direto no WhatsApp", "diretamente no WhatsApp"],
-  ["Agende pelo WhatsApp", "Marque pelo WhatsApp"], ["Perto de você", "Perto de si"], ["<b>Equipe</b>", "<b>Equipa</b>"],
+  ["Agende pelo WhatsApp", "Marque pelo WhatsApp"],
+  ["Este site pode estar no ar ainda esta semana.", "Este site pode estar no ar ainda esta semana."], ["O que você viu aqui já é a base. Com o seu ok, colocamos as fotos e os textos de vocês, ajustamos o que quiser e publicamos com domínio próprio.", "O que viu aqui já é a base. Com o seu ok, colocamos as vossas fotos e textos, ajustamos o que quiser e publicamos com domínio próprio."],
+  ["Versão perfeita no celular", "Versão perfeita no telemóvel"], ["Sem compromisso: você só decide depois de ver tudo pronto.", "Sem compromisso: só decide depois de ver tudo pronto."],
+  ["Oi! Vi o site da", "Olá! Vi o site da"], ["Exemplo: assim chega no WhatsApp da", "Exemplo: é assim que chega ao WhatsApp da"], ["“Oi! Vi o site e queria saber sobre", "“Olá! Vi o site e queria saber sobre"], ["Perto de você", "Perto de si"], ["<b>Equipe</b>", "<b>Equipa</b>"],
   // Salão de beleza e estética
   ["Beleza e autoestima com hora marcada", "Beleza e autoestima, com marcação"], ["num espaço pensado para você.", "num espaço pensado para si."],
   ["Corte, coloração, escova e tratamentos.", "Corte, coloração, brushing e tratamentos."], ["Manicure, pedicure e alongamento.", "Manicure, pedicure e unhas de gel."],
