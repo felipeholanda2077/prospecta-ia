@@ -282,3 +282,45 @@ export async function instagramDaEmpresa(lead, analise = {}) {
   if (!perfil) return null;
   return { ...perfil, bio: perfil.bio.slice(0, 300), contatos: contatosDoPerfil(perfil.bio, perfil.site) };
 }
+
+/**
+ * Para a prévia do site: a bio, o nome, a foto de perfil e as fotos dos últimos posts (imagens, e a capa dos
+ * carrosséis) de um perfil comercial. Sem conexão ou perfil não comercial: null.
+ */
+export async function vitrineDoInstagram(usuario, { limite = 18 } = {}) {
+  usuario = String(usuario ?? "").replace(/^@/, "").toLowerCase();
+  if (!/^[a-z0-9._]{2,30}$/.test(usuario)) return null;
+  const { conexao } = await buscaNoInstagram();
+  if (!conexao) return null;
+  const campos = `username,name,biography,profile_picture_url,media.limit(${limite}){media_type,media_url,caption,like_count,children{media_type,media_url}}`;
+  try {
+    const { business_discovery: p } = await chamar(conexao, conexao.igId, { fields: `business_discovery.username(${usuario}){${campos}}` });
+    if (!p?.username) return null;
+    const fotos = [];
+    for (const m of p.media?.data ?? []) {
+      const url = m.media_type === "IMAGE" ? m.media_url
+        : m.media_type === "CAROUSEL_ALBUM" ? (m.children?.data ?? []).find((c) => c.media_type === "IMAGE")?.media_url ?? null : null;
+      if (url) fotos.push({ url, curtidas: m.like_count ?? 0, legenda: String(m.caption ?? "").slice(0, 300) });
+    }
+    // As mais curtidas primeiro: costumam ser os melhores trabalhos.
+    fotos.sort((a, b) => b.curtidas - a.curtidas);
+    return { usuario: p.username, nome: p.name || p.username, bio: p.biography ?? "", foto: p.profile_picture_url ?? null, fotos };
+  } catch (e) {
+    if ([100, 110].includes(e.codigo)) return null;
+    throw e;
+  }
+}
+
+/**
+ * Da bio do Instagram: a frase (a linha que descreve o negócio) e os serviços (linhas curtas como
+ * "👁️ Extensão de Cílios"). Ignora contato, endereço, links e @.
+ */
+export function textosDaBio(bio) {
+  const linhas = String(bio ?? "").split(/\n+/).map((l) => l.trim()).filter(Boolean);
+  const limpa = (l) => l.replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N}!?.)]+$/u, "").trim();
+  const ehContato = (l) => /@|https?:|www\.|wa\.me|\.com|📍|📞|📲|☎|whats|agend|link|clique|marque|\d{4,}|endere|rua |av\.|avenida/i.test(l);
+  const uteis = linhas.filter((l) => !ehContato(l)).map(limpa).filter((l) => l.length >= 3 && l.length <= 80);
+  const servicos = uteis.filter((l) => l.split(/\s+/).length <= 4 && !/[.!?]$/.test(l) && !/^(?:by|desde|ceo|fundad|empreendedor|artista|empresa|loja|marca|criador|blogueir|influenc)/i.test(l)).slice(0, 6);
+  const frase = uteis.find((l) => !servicos.includes(l) && l.split(/\s+/).length >= 4) ?? "";
+  return { frase, servicos };
+}

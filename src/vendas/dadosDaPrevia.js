@@ -1,6 +1,7 @@
 import { config } from "../config.js";
 import * as db from "../db.js";
 import { corDaLogo, aparaLogo } from "./marcaDaPrevia.js";
+import { vitrineDoInstagram, textosDaBio } from "../descoberta/instagram.js";
 
 // O que deixa a prévia com a cara da empresa, tirado do próprio perfil dela no Google (Places API): as fotos que ela
 // mesma publicou (o espaço, a fachada com a logo, os trabalhos), as melhores avaliações e o horário. Busca uma vez
@@ -55,20 +56,55 @@ async function buscarNoGoogle(lead, { idioma = "pt" } = {}) {
 }
 
 /**
+ * Completa com o Instagram da empresa (quando o Google tem poucas fotos ou ela nem está no Google): as fotos mais
+ * curtidas dos posts (guardadas depois das do Google), a frase e os serviços escritos na bio.
+ */
+async function buscarNoInstagram(lead, inicio = 0, { vitrine = vitrineDoInstagram } = {}) {
+  const usuario = String(lead.instagram ?? "").replace(/^@/, "");
+  if (!usuario) return null;
+  const v = await vitrine(usuario).catch(() => null);
+  if (!v) return null;
+  let fotos = 0;
+  for (const f of v.fotos) {
+    if (inicio + fotos >= MAX_FOTOS) break;
+    try {
+      const r = await fetch(f.url, { signal: AbortSignal.timeout(TEMPO_MS) });
+      const tipo = r.headers.get("content-type") ?? "";
+      if (!r.ok || !tipo.startsWith("image/")) continue;
+      const dados = Buffer.from(await r.arrayBuffer());
+      if (dados.length < 2000) continue;
+      await db.gravarMidia(chaveDaFoto(lead.id, inicio + fotos), tipo, dados);
+      fotos++;
+    } catch {
+      // uma foto que falha não impede as outras
+    }
+  }
+  const bio = textosDaBio(v.bio);
+  return { fotos, bioFrase: bio.frase, bioServicos: bio.servicos, fotoDePerfil: v.foto };
+}
+
+/**
  * Os dados da prévia desta empresa (fotos guardadas, avaliações, horário e o que o painel acrescentou). Na primeira
  * vez (ou depois de 30 dias) busca no Google; se o Google falhar, a prévia abre com o que tiver (sem quebrar).
  */
-export async function dadosDaPrevia(lead, { buscar = buscarNoGoogle, agora = Date.now() } = {}) {
+export async function dadosDaPrevia(lead, { buscar = buscarNoGoogle, instagram = buscarNoInstagram, agora = Date.now() } = {}) {
   let dados = null;
   try { dados = JSON.parse((await db.lerEstado(chaveDosDados(lead.id))) ?? "null"); } catch {}
   if (!dados || agora - (dados.em ?? 0) > DIAS_GUARDADO * 86_400_000) {
     try {
       dados = { ...(await buscar(lead, { idioma: lead.pais === "PT" ? "pt-PT" : "pt-BR" })), em: agora };
+
       await db.gravarEstado(chaveDosDados(lead.id), JSON.stringify(dados));
     } catch (e) {
       console.error(`Prévia de ${lead.nome}: ${e.message}`);
       dados ??= { fotos: 0, avaliacoes: [], horario: [] };
     }
+  }
+  // Poucas fotos no Google (ou empresa só do Instagram): completa uma vez com as do Instagram dela.
+  if (dados && !dados.igTentado && lead.instagram && (dados.fotos ?? 0) < 4) {
+    const ig = await instagram(lead, dados.fotos ?? 0).catch(() => null);
+    dados = { ...dados, igTentado: true, ...(ig ? { fotos: (dados.fotos ?? 0) + ig.fotos, fotosDoInstagram: ig.fotos, bioFrase: ig.bioFrase, bioServicos: ig.bioServicos } : {}) };
+    await db.gravarEstado(chaveDosDados(lead.id), JSON.stringify(dados)).catch(() => {});
   }
   const marca = await marcaDaEmpresa(lead).catch(() => ({}));
   const extra = (await db.lerConfig(`previa_extra:${lead.id}`)) ?? {};
@@ -101,6 +137,7 @@ async function buscarLogo(lead) {
   }
   let insta = null;
   try { insta = JSON.parse(lead.instagram_dados || "null")?.foto ?? null; } catch {}
+  if (!insta && lead.instagram) insta = (await vitrineDoInstagram(lead.instagram, { limite: 1 }).catch(() => null))?.foto ?? null;
   const doInsta = insta ? await baixar(insta).catch(() => null) : null;
   if (doInsta) return doInsta;
   const salva = await db.lerMidia(`foto-lead-${lead.id}`);
