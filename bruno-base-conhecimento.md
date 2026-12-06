@@ -28,7 +28,7 @@
 - Única exceção: o guincho pode ser acionado 72 horas após a instalação.
 
 ## Planos e preços
-- **Plano Smart:** o valor não muda por categoria; aceita todos os veículos.
+- **Plano Smart:** aceita todos os veículos, mesmo valor para todas as categorias. Sem km: R$ 55,90 no cartão ou R$ 60,90 no boleto.
 - **A partir do Plano Essencial, o valor muda conforme a categoria do veículo.** Por isso, antes de passar preço do Essencial, pergunte qual é o veículo (modelo) para saber se é leve ou utilitário.
   - **Veículo leve, sem km:** R$ 79,90 no cartão ou R$ 87,00 no boleto.
   - **Utilitário (ex.: minivan, picape, van), sem km:** a partir de R$ 129,00 no cartão ou R$ 142,00 no boleto.
@@ -40,4 +40,4 @@
 1. Pergunte o modelo do veículo (e se o cliente prefere cartão ou boleto).
 2. Se for leve: informe R$ 79,90 no cartão ou R$ 87,00 no boleto.
 3. Se for utilitário: informe que fica a partir de R$ 129,00 no cartão ou R$ 142,00 no boleto, e que pode haver condição melhor com campanha, principalmente no cartão.
-4. Para fechar o valor exato ou aplicar desconto, peça a placa e passe a conversa para o Bruno (DELEGAR).
+4. Peça a placa do veículo e o CEP da residência para a cotação e passe a conversa para o Bruno (DELEGAR).
