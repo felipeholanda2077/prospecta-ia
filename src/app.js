@@ -62,8 +62,10 @@ import { paginaDoCheckout } from "./vendas/paginaCheckout.js";
 import { paginaDoCheckoutStripe, paginaDoCheckoutStripeFeito } from "./vendas/paginaCheckoutStripe.js";
 import { pdfDoGuia, prepararCampanha, mensagemDaCampanha, roteiroDoAudio } from "./vendas/campanha.js";
 import { paginaDoDiagnostico, pdfDoRelatorio, previa } from "./vendas/diagnostico.js";
+import { sincronizarLeadsInstagram } from "./vendas/leadsInstagram.js";
 import { momentoDaPrevia, paginaDaPrevia, podeTerPrevia, origemDaPrevia, enderecoDaPrevia } from "./vendas/previa.js";
 import { dadosDaPrevia, gravarExtraDaPrevia, chaveDaFoto, chaveDaLogo } from "./vendas/dadosDaPrevia.js";
+import { eventoDaPrevia, ajusteDaPrevia, rodadaDaPreviaAberta } from "./vendas/eventosPrevia.js";
 import { PILAR_BLACK_FRIDAY } from "./ia/conteudo.js";
 import { documentoEmHtml, documentoEmPdf, ROTULOS_CAMPOS } from "./contratos/documento.js";
 import { lerApresentacao, gravarApresentacao, lerApresentacaoDeFora, gravarApresentacaoDeFora } from "./respostas/apresentacao.js";
@@ -359,6 +361,38 @@ app.get("/previa/:token/foto/:n", async (req, res) => {
   res.set({ "Content-Type": foto.tipo, "Cache-Control": "public, max-age=86400" }).send(foto.dados);
 });
 
+// O que o dono faz na prévia (abriu, rolou, tempo, "quero no ar"). Vem do navegador dele (sendBeacon, texto JSON).
+// Quem está logado no painel (você conferindo a prévia) não conta; no máximo 40 eventos por empresa por hora.
+const limiteEventos = new Map();
+const lerCorpoDoEvento = (req) => { if (req.body && typeof req.body === "object" && Object.keys(req.body).length) return req.body; try { return JSON.parse(String(req.corpoTexto ?? "{}")); } catch { return {}; } };
+app.post("/previa/:token/evento", express.text({ type: "text/plain", limit: "2kb" }), async (req, res) => {
+  res.set(SEM_CACHE).status(204).end();
+  try {
+    if (await sessaoDe(req)) return;
+    const lead = await db.buscarLeadPorToken(String(req.params.token ?? ""));
+    if (!lead || !(await previaPermitida(lead))) return;
+    const agora = Date.now(), janela = limiteEventos.get(lead.id) ?? { desde: agora, n: 0 };
+    if (agora - janela.desde > 3600_000) { janela.desde = agora; janela.n = 0; }
+    if (++janela.n > 40) return;
+    limiteEventos.set(lead.id, janela);
+    const corpo = typeof req.body === "string" ? (() => { try { return JSON.parse(req.body); } catch { return {}; } })() : lerCorpoDoEvento(req);
+    await eventoDaPrevia(lead, String(corpo.tipo ?? ""), corpo.valor ?? null);
+  } catch (e) {
+    console.error(`Evento da prévia: ${e.message}`);
+  }
+});
+
+// O dono pediu um ajuste na própria prévia: vira resposta em Respostas e aviso.
+app.post("/previa/:token/ajuste", async (req, res) => {
+  const lead = await db.buscarLeadPorToken(String(req.params.token ?? ""));
+  if (!lead || !(await previaPermitida(lead))) return res.status(404).json({ erro: "Prévia não encontrada" });
+  const janela = limiteEventos.get(`ajuste:${lead.id}`) ?? 0;
+  if (janela >= 5) return res.status(429).json({ erro: "Recebemos os seus pedidos. Já vamos responder!" });
+  limiteEventos.set(`ajuste:${lead.id}`, janela + 1);
+  const r = await ajusteDaPrevia(lead, req.body?.texto).catch((e) => ({ ok: false, erro: e.message }));
+  res.set(SEM_CACHE).status(r.ok ? 200 : 400).json(r.ok ? { ok: true } : { erro: r.erro });
+});
+
 // O que sabemos a mais de uma empresa para a prévia dela (serviços, frase, sobre, logo em texto). Sem enviar nada.
 app.put("/api/leads/:id/previa", async (req, res) => {
   const lead = await db.buscarLead(req.params.id);
@@ -531,9 +565,13 @@ const TAREFAS_CRON = {
   },
   // A cada 2 minutos, a qualquer hora: os comentários novos nos posts e as respostas da IA no direct do Instagram.
   instagram: async (c) => {
+    // Leads prospectados à mão pelo direct (config/leads-instagram.json): só grava quando o arquivo mudou.
+    const leadsManuais = await sincronizarLeadsInstagram().catch((e) => ({ erro: e.message }));
+    // Quem abriu a prévia há 24h e ficou calado: mensagem sugerida (rascunho) sobre a prévia.
+    const previaAberta = await rodadaDaPreviaAberta().catch((e) => ({ erro: e.message }));
     const comentarios = await rodadaDeComentarios(c).catch((e) => ({ erro: e.message }));
     const outrasContas = await rodadaDasOutrasContas(c).catch((e) => ({ erro: e.message }));
-    return { ...(await pipeline.enviarInstagram(c)), comentarios, outrasContas };
+    return { ...(await pipeline.enviarInstagram(c)), comentarios, outrasContas, leadsManuais, previaAberta };
   },
   // A cada 5 minutos: os posts do dia na página do LinkedIn, nos mesmos horários do Instagram.
   linkedin: (c) => rodadaDoLinkedin(c),
@@ -1340,7 +1378,7 @@ app.post("/api/asaas/planos", async (req, res) => {
     res.status(400).json({ erro: e.message });
   }
 });
-// Checkouts fixos dos planos (reais para o Brasil, dólar para os EUA): listar e criar/atualizar no Stripe.
+// Checkouts fixos dos planos (dólar para os EUA, euro para Portugal): listar e criar/atualizar no Stripe.
 app.get("/api/stripe/planos", async (req, res) => res.json({ links: await stripe.checkoutsDosPlanos() }));
 app.post("/api/stripe/planos", async (req, res) => {
   try {

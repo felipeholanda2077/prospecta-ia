@@ -196,6 +196,37 @@ const RAMO_PADRAO = {
 
 export const ramoDaPrevia = (nicho) => RAMOS.find((r) => r.teste.test(String(nicho ?? ""))) ?? RAMO_PADRAO;
 
+/**
+ * Os serviços da bio (["Extensão de Cílios", "Design de Sobrancelhas"]) com a descrição do serviço parecido do ramo,
+ * completados com os do ramo até 6.
+ */
+export function servicosDaBio(daBio, doRamo) {
+  const chave = (t) => String(t).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").split(/\s+/).filter((p) => p.length > 3);
+  const lista = daBio.slice(0, 6).map((t) => {
+    const parecido = doRamo.find(([r]) => chave(r).some((p) => chave(t).includes(p)));
+    return [t, parecido ? parecido[1] : "Fale com a gente e agende pelo WhatsApp."];
+  });
+  for (const s of doRamo) if (lista.length < 6 && !lista.some(([t]) => chave(t).some((p) => chave(s[0]).includes(p)))) lista.push(s);
+  return lista;
+}
+
+// A ferramenta de cada ramo: a pessoa escolhe em 2 ou 3 toques e o pedido chega pronto no WhatsApp da empresa.
+// `itens: true` = as opções são os serviços da própria página.
+const PERIODOS = ["Manhã", "Tarde", "Noite"];
+const FERRAMENTAS = {
+  "🍽️": { titulo: "Monte o seu pedido", sub: "Escolha e mande direto para o nosso WhatsApp.", passos: [{ rotulo: "O que vai querer?", itens: true, varios: true }, { rotulo: "Como prefere receber?", opcoes: ["Delivery", "Retirada", "Comer no local"] }], abre: "Quero fazer um pedido" },
+  "✨": { titulo: "Agende o seu horário", sub: "Três toques e o pedido de horário chega no nosso WhatsApp.", passos: [{ rotulo: "Qual serviço?", itens: true, varios: true }, { rotulo: "Que dia?", opcoes: ["Hoje", "Amanhã", "Esta semana", "Fim de semana"] }, { rotulo: "Período", opcoes: PERIODOS }], abre: "Quero agendar um horário" },
+  "🩺": { titulo: "Agende a sua consulta", sub: "Escolha e confirmamos pelo WhatsApp.", passos: [{ rotulo: "Tipo de atendimento", itens: true }, { rotulo: "Que dia?", opcoes: ["O quanto antes", "Esta semana", "Próxima semana"] }, { rotulo: "Período", opcoes: PERIODOS }], abre: "Quero agendar uma consulta" },
+  "🦷": { titulo: "Agende a sua avaliação", sub: "Escolha e confirmamos pelo WhatsApp.", passos: [{ rotulo: "O que procura?", itens: true }, { rotulo: "Que dia?", opcoes: ["O quanto antes", "Esta semana", "Próxima semana"] }, { rotulo: "Período", opcoes: PERIODOS }], abre: "Quero agendar uma avaliação" },
+  "🐾": { titulo: "Agende o cuidado do seu pet", sub: "Escolha e confirmamos pelo WhatsApp.", passos: [{ rotulo: "Serviço", itens: true, varios: true }, { rotulo: "Porte do pet", opcoes: ["Pequeno", "Médio", "Grande"] }, { rotulo: "Período", opcoes: PERIODOS }], abre: "Quero agendar para o meu pet" },
+  "🔧": { titulo: "Orçamento rápido", sub: "Diga o que precisa e mande fotos pelo WhatsApp.", passos: [{ rotulo: "O que precisa?", itens: true, varios: true }, { rotulo: "Para quando?", opcoes: ["Hoje", "Esta semana", "Sem pressa"] }], abre: "Quero um orçamento" },
+  "🛠️": { titulo: "Orçamento rápido", sub: "Diga o que precisa e mande fotos e medidas pelo WhatsApp.", passos: [{ rotulo: "O que precisa?", itens: true, varios: true }, { rotulo: "Onde?", opcoes: ["Casa", "Apartamento", "Comércio"] }, { rotulo: "Para quando?", opcoes: ["Este mês", "Próximo mês", "Só orçando"] }], abre: "Quero um orçamento" },
+  "💪": { titulo: "Agende a sua aula experimental", sub: "Escolha e confirmamos pelo WhatsApp.", passos: [{ rotulo: "Modalidade", itens: true }, { rotulo: "Objetivo", opcoes: ["Emagrecer", "Ganhar massa", "Saúde", "Condicionamento"] }, { rotulo: "Horário", opcoes: PERIODOS }], abre: "Quero agendar uma aula experimental" },
+  "🚗": { titulo: "Encontre o seu carro", sub: "Diga o que procura e mandamos as opções.", passos: [{ rotulo: "Interesse", itens: true }, { rotulo: "Pagamento", opcoes: ["À vista", "Financiado", "Com troca"] }], abre: "Estou procurando um carro" },
+};
+const FERRAMENTA_PADRAO = { titulo: "Fale com a gente em 10 segundos", sub: "Escolha o assunto e a mensagem chega pronta no WhatsApp.", passos: [{ rotulo: "Assunto", itens: true }, { rotulo: "Quando?", opcoes: ["Agora", "Hoje", "Esta semana"] }], abre: "Quero mais informações" };
+export const ferramentaDoRamo = (icone) => FERRAMENTAS[icone] ?? FERRAMENTA_PADRAO;
+
 /** "São Paulo - SP" → "São Paulo". */
 const cidadeCurta = (cidade) => String(cidade ?? "").split(/\s+[-–/]\s+|,/)[0].trim();
 
@@ -255,8 +286,10 @@ export function objetosDaEmpresa({ servicos = [], nicho = "", icone = "⭐" } = 
 export function paginaDaPrevia(lead, { marca = "FluxDeck", telefoneMarca = "", ano = new Date().getFullYear(), agora = new Date(), dados = {}, fotoUrl = (n) => `${n}`, logoUrl = "" } = {}) {
   // `dados` (vendas/dadosDaPrevia.js): fotos reais do perfil do Google, avaliações, horário e o que o painel acrescentou.
   const base = ramoDaPrevia(lead.nicho);
-  const ramo = { ...base, ...(dados.servicos?.length ? { servicos: dados.servicos } : {}), ...(dados.titulo ? { titulo: dados.titulo } : {}),
-    ...(dados.frase ? { frase: dados.frase } : {}), ...(dados.motivos?.length ? { motivos: dados.motivos } : {}) };
+  // Os serviços e a frase que a própria empresa escreveu na bio do Instagram valem mais que os textos do ramo.
+  const daBio = !dados.servicos?.length && (dados.bioServicos ?? []).length >= 2 ? servicosDaBio(dados.bioServicos, base.servicos) : null;
+  const ramo = { ...base, ...(dados.servicos?.length ? { servicos: dados.servicos } : daBio ? { servicos: daBio } : {}), ...(dados.titulo ? { titulo: dados.titulo } : {}),
+    ...(dados.frase ? { frase: dados.frase } : dados.bioFrase ? { frase: dados.bioFrase } : {}), ...(dados.motivos?.length ? { motivos: dados.motivos } : {}) };
   const fotos = Array.from({ length: Math.min(8, Number(dados.fotos) || 0) }, (_, i) => fotoUrl(i));
   const depoimentos = (dados.avaliacoes ?? []).filter((d) => d?.texto).slice(0, 3);
   const horario = (dados.horario ?? []).filter(Boolean).slice(0, 7);
@@ -345,10 +378,13 @@ export function paginaDaPrevia(lead, { marca = "FluxDeck", telefoneMarca = "", a
   ];
   const objetos = objetosDaEmpresa({ servicos: ramo.servicos, nicho: lead.nicho, icone: ramo.icone });
   const marquee = ramo.servicos.map(([t]) => `<span>${ramo.icone} ${escapar(t)}</span>`).join("");
+  const ferramenta = ferramentaDoRamo(ramo.icone);
+  const buscaTexto = [String(lead.nicho ?? "").trim().toLowerCase() || "empresa", cidade ? `em ${cidade}` : ""].filter(Boolean).join(" ");
+  const dominio = `${nome.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "").slice(0, 24) || "suaempresa"}.${lead.pais === "PT" ? "pt" : "com.br"}`;
 
   const html = `<!doctype html><html lang="pt-BR"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer"><meta name="theme-color" content="${paleta.hero1}">
-<title>${escapar(nome)} · rascunho do site</title>
+<title>${escapar(nome)} · rascunho do site</title>${fotos[0] ? `<link rel="preload" as="image" href="${escapar(fotos[0])}" fetchpriority="high">` : ""}
 ${elegante ? '<link rel="preconnect" href="https://fonts.googleapis.com"><link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&display=swap" rel="stylesheet">' : ""}
 <script>document.documentElement.classList.add("js")</script><style>
 :root{--cor:${paleta.cor};--tinta:${paleta.tinta};--forte:${paleta.forte};--escura:${paleta.escura};--hero1:${paleta.hero1};--hero2:${paleta.hero2};--clara:${paleta.clara};--cta-bg:${paleta.luminosa ? paleta.cor : "#fff"};--cta-tx:${paleta.luminosa ? paleta.tinta : paleta.forte};--bg:#f7f7fb;--card:#fff;--texto:#16171f;--suave:#5c6070;--borda:#e6e7ef}
@@ -558,19 +594,92 @@ footer .gostou{display:inline-block;margin-top:8px}footer .gostou a{color:var(--
 .passos{grid-template-columns:1fr;gap:20px;text-align:left}.passos::before,.passos::after{top:25px;bottom:25px;left:24px;right:auto;width:3px;height:auto}.passos::after{transform:scaleY(0);transform-origin:50% 0}.passos.in::after{transform:scaleY(1)}
 .passo{display:grid;grid-template-columns:50px 1fr;gap:4px 14px;text-align:left}.passo .n{margin:0;grid-row:span 2}
 .contato{grid-template-columns:1fr}.final{padding:32px 18px}}
-@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.msg,.digitando{opacity:1!important}.digitando{display:none!important}.js .rv{opacity:1;transform:none}.js .estrelas span{width:var(--cheio)!important}}
+/* Camada de movimento extra: título palavra a palavra, holofote, cartões que inclinam, botão que pulsa */
+.titulo-vivo{font-size:clamp(30px,7.4vw,56px);line-height:1.06;letter-spacing:-.025em;margin:0 0 14px;max-width:15em}
+.titulo-vivo .pal{display:inline-block;opacity:0;filter:blur(10px);transform:translateY(.5em) rotate(2deg);animation:palavra .8s cubic-bezier(.2,.7,.2,1) forwards;animation-delay:calc(.15s + var(--i) * .08s)}
+@keyframes palavra{to{opacity:1;filter:none;transform:none}}
+.holofote{position:absolute;inset:0;pointer-events:none;background:radial-gradient(420px circle at var(--mx,70%) var(--my,30%),rgba(255,255,255,.22),transparent 60%);transition:background .1s}
+.acoes .botao:first-child{position:relative;isolation:isolate}
+.acoes .botao:first-child::after{content:"";position:absolute;inset:-4px;border-radius:15px;border:2px solid var(--cta-bg);opacity:0;animation:anel 2.6s 1.6s ease-out infinite;z-index:-1}
+@keyframes anel{0%{opacity:.7;transform:scale(.96)}100%{opacity:0;transform:scale(1.18)}}
+.botao{will-change:transform}
+.grade .cartao{position:relative;transform-style:preserve-3d;transition:transform .2s ease-out,box-shadow .25s,border-color .25s}
+.grade .cartao::before{content:"";position:absolute;inset:-1px;border-radius:inherit;padding:1px;background:radial-gradient(260px circle at var(--gx,50%) var(--gy,0%),var(--cor),transparent 60%);-webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);-webkit-mask-composite:xor;mask-composite:exclude;opacity:0;transition:opacity .3s}
+.grade .cartao:hover::before{opacity:1}
+.grade .cartao .ic{transition:transform .35s cubic-bezier(.2,.7,.2,1)}.grade .cartao:hover .ic{transform:translateZ(20px) scale(1.12) rotate(-6deg)}
+/* Seção do dono: o convite para fechar */
+.seu{max-width:none;padding:70px 16px;background:radial-gradient(80% 120% at 0% 0%,color-mix(in srgb,var(--cor) 22%,#fff),#fff 60%)}
+.seu-in{max-width:880px;margin:0 auto;text-align:center;background:#fff;border:1px solid var(--borda);border-radius:28px;padding:40px 24px;box-shadow:0 40px 80px -50px var(--cor);position:relative;overflow:hidden}
+.seu-in::before{content:"";position:absolute;inset:-40%;background:conic-gradient(from 0deg,transparent 0 70%,color-mix(in srgb,var(--cor) 35%,transparent) 80%,transparent 90%);animation:gira 8s linear infinite;z-index:0}
+.seu-in::after{content:"";position:absolute;inset:2px;border-radius:26px;background:#fff;z-index:0}
+.seu-in>*{position:relative;z-index:1}
+@keyframes gira{to{transform:rotate(1turn)}}
+.seu-tag{display:inline-block;font-size:13px;font-weight:700;color:var(--forte);background:var(--clara);border-radius:999px;padding:6px 14px;margin-bottom:14px}
+.seu h2{font-size:clamp(26px,5vw,40px);margin:0 auto 12px;max-width:16em}.seu h2::after{display:none!important}
+.seu p{color:var(--suave);max-width:36em;margin:0 auto 22px}
+.seu-lista{list-style:none;padding:0;margin:0 auto 26px;display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:10px;max-width:720px;text-align:left}
+.seu-lista li{display:flex;gap:10px;align-items:center;background:var(--bg);border-radius:12px;padding:12px 14px;font-weight:600;font-size:15px}
+.seu-lista li::before{content:"✓";flex:none;width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cor);color:var(--tinta);font-size:13px}
+.js .seu-in.rv .seu-lista li{opacity:0;transform:translateX(-12px);transition:opacity .5s,transform .5s;transition-delay:calc(.3s + var(--i) * .08s)}.js .seu-in.rv.in .seu-lista li{opacity:1;transform:none}
+.seu-cta{font-size:17px;padding:16px 28px;background:var(--cor);color:var(--tinta);animation:respira 2.4s ease-in-out infinite}
+@keyframes respira{50%{transform:scale(1.04);box-shadow:0 14px 34px -14px var(--cor)}}
+.seu small{display:block;margin-top:12px;color:var(--suave)}
+/* Demonstração da mensagem que chega e barra fixa no celular */
+.demo{position:fixed;left:16px;bottom:16px;z-index:13;display:flex;gap:12px;align-items:flex-start;max-width:340px;background:#fff;border:1px solid var(--borda);border-radius:16px;padding:12px 14px;box-shadow:0 20px 40px -18px rgba(0,0,0,.35);animation:entra .6s cubic-bezier(.2,.7,.2,1)}
+.demo[hidden]{display:none}.demo-ic{flex:none;width:36px;height:36px;border-radius:50%;background:#25d366;display:grid;place-items:center}
+.demo small{display:block;color:var(--suave);font-size:12px}.demo b{font-size:14px;font-weight:600}
+.demo button{background:none;border:0;font-size:20px;line-height:1;color:var(--suave);cursor:pointer;padding:0 0 0 4px}
+@keyframes entra{from{opacity:0;transform:translateY(20px) scale(.96)}}
+.barra-zap{display:none}
+@media (max-width:700px){.barra-zap{display:block;position:fixed;left:0;right:0;bottom:0;z-index:11;padding:10px 14px calc(10px + env(safe-area-inset-bottom));background:rgba(255,255,255,.96);border-top:1px solid var(--borda);transform:translateY(110%);transition:transform .35s}.barra-zap.on{transform:none}.barra-zap .botao{width:100%;background:#25d366;color:#fff}.flutua{display:none}.demo{left:10px;right:10px;bottom:82px;max-width:none}footer{padding-bottom:110px}}
+/* Citação da melhor avaliação no topo */
+.citacao{margin:16px 0 0;max-width:30em;font-size:15px;line-height:1.5;background:rgba(255,255,255,.12);border-left:3px solid #ffd166;border-radius:4px 12px 12px 4px;padding:10px 14px}.citacao cite{display:block;font-style:normal;font-size:12.5px;opacity:.8;margin-top:4px}
+/* Ferramenta do ramo */
+.ferr{background:var(--card);border:1px solid var(--borda);border-radius:24px;padding:26px;box-shadow:0 30px 60px -40px var(--cor)}
+.ferr-cab{display:grid;grid-template-columns:54px 1fr;gap:16px;align-items:center;margin-bottom:8px}.ferr-cab h2{margin:0}.ferr-cab h2::after{display:none!important}.ferr-cab .sub{margin:4px 0 0}
+.ferr-ic{flex:none;width:54px;height:54px;border-radius:16px;display:grid;place-items:center;font-size:28px;background:var(--clara);animation:boia 5s ease-in-out infinite alternate}
+.ferr-passo{margin-top:18px}.ferr-passo>b{display:flex;align-items:center;gap:8px;font-size:15px;margin-bottom:10px}
+.ferr-passo>b span{width:24px;height:24px;border-radius:50%;display:grid;place-items:center;background:var(--cor);color:var(--tinta);font-size:12px}
+.ferr-ops{display:flex;flex-wrap:wrap;gap:8px}
+.ferr-op{font:inherit;font-size:14px;font-weight:600;padding:9px 15px;border-radius:999px;border:1px solid var(--borda);background:var(--bg);color:var(--texto);cursor:pointer;transition:all .2s}
+.ferr-op:hover{border-color:var(--cor)}.ferr-op[aria-pressed=true]{background:var(--cor);border-color:var(--cor);color:var(--tinta);transform:scale(1.04)}
+.ferr-pe{display:flex;gap:14px;align-items:center;justify-content:space-between;flex-wrap:wrap;margin-top:22px;padding-top:18px;border-top:1px dashed var(--borda)}
+.ferr-resumo{margin:0;color:var(--suave);font-size:14px;flex:1;min-width:200px}
+/* Antes e depois no Google */
+.ad{position:relative;border-radius:20px;overflow:hidden;border:1px solid var(--borda);background:#fff;height:330px;user-select:none}
+.ad-lado{position:absolute;inset:0;padding:22px;background:#fff}.ad-com{clip-path:inset(0 0 0 var(--corte,55%));background:linear-gradient(180deg,#fff,color-mix(in srgb,var(--cor) 6%,#fff))}
+.ad-rot{position:absolute;top:14px;right:16px;font-size:12px;font-weight:700;padding:4px 10px;border-radius:999px;background:#f1f2f6;color:var(--suave)}.ad-com .ad-rot{background:var(--cor);color:var(--tinta);left:auto}
+.ad-busca{border:1px solid var(--borda);border-radius:999px;padding:9px 16px;font-size:14px;color:var(--suave);max-width:440px;margin-bottom:16px;background:#fff}
+.ad-res{position:relative;padding:10px 0 10px 46px;max-width:520px}.ad-res i{position:absolute;left:0;top:12px;width:34px;height:34px;border-radius:50%;background:#e9eaf0;display:grid;place-items:center;font-style:normal;font-size:12px;font-weight:700}
+.ad-res b{display:block;color:#1a0dab;font-weight:600}.ad-res small{color:#1e7e34;font-size:12.5px}.ad-res p{margin:4px 0;color:var(--suave);font-size:14px}
+.ad-res.outro b{color:#9aa0b4}.ad-res.outro small{color:#b9bccb}.ad-res.menor{opacity:.6}
+.ad-res.seu{background:#fff;border:1px solid color-mix(in srgb,var(--cor) 35%,var(--borda));border-radius:14px;padding:12px 14px 12px 58px;box-shadow:0 14px 30px -20px var(--cor);animation:pulsinho 2.6s ease-in-out infinite}
+.ad-res.seu i{left:12px;background:linear-gradient(135deg,var(--hero1),var(--hero2));color:#fff}
+.ad-est{color:#f5a524;font-size:13px}.ad-zap{display:inline-block;margin-left:10px;font-size:12px;font-weight:700;background:#25d366;color:#fff;border-radius:999px;padding:2px 10px}
+@keyframes pulsinho{50%{transform:translateY(-2px)}}
+.ad-falta{margin-top:14px;display:inline-block;font-weight:700;color:#c0392b;background:#fdecea;border-radius:10px;padding:8px 12px;font-size:14px}
+.ad input{position:absolute;inset:auto 0 0;width:100%;height:100%;opacity:0;cursor:ew-resize;margin:0}
+.ad::after{content:"⟷";position:absolute;top:0;bottom:0;left:var(--corte,55%);width:3px;background:var(--cor);color:var(--tinta);display:grid;place-items:center;font-size:0;pointer-events:none}
+.ad::before{content:"⟷";position:absolute;z-index:2;top:50%;left:var(--corte,55%);transform:translate(-50%,-50%);width:38px;height:38px;border-radius:50%;background:var(--cor);color:var(--tinta);display:grid;place-items:center;font-size:16px;box-shadow:0 6px 16px -6px rgba(0,0,0,.4);pointer-events:none}
+@media (max-width:700px){.ad{height:380px}.ad-lado{padding:16px}.ad-res{max-width:none}}
+/* Pedido de ajuste */
+.ajuste{margin:22px auto 0;max-width:560px;text-align:left}.ajuste summary{cursor:pointer;font-weight:600;color:var(--forte);text-align:center;list-style:none}.ajuste summary::-webkit-details-marker{display:none}
+.ajuste form{display:grid;gap:10px;margin-top:12px}.ajuste textarea{font:inherit;border:1px solid var(--borda);border-radius:12px;padding:12px;resize:vertical}
+.ajuste-ok{color:#1e7e34;font-weight:600;margin:0}
+@media (prefers-reduced-motion:reduce){.titulo-vivo .pal{opacity:1;filter:none;transform:none}.js .seu-in.rv .seu-lista li{opacity:1;transform:none}*,*::before,*::after{animation:none!important;transition:none!important}.msg,.digitando{opacity:1!important}.digitando{display:none!important}.js .rv{opacity:1;transform:none}.js .estrelas span{width:var(--cheio)!important}}
 </style></head><body>
 <div class="progresso" id="progresso"></div>
 <header class="topo"><div class="in"><div class="logo">${logo}</div>
 <nav><a href="#servicos">Serviços</a><a href="#galeria">Galeria</a><a href="#como">Como funciona</a><a href="#contato">Contato</a></nav>${link("botao")}</div></header>
-<div class="hero">${fotos[0] ? `<span class="fundo-foto" style="background-image:url('${escapar(fotos[0])}')"></span>` : ""}<span class="piso3d"></span><span class="bolha b1"></span><span class="bolha b2"></span>
+<div class="hero">${fotos[0] ? `<span class="fundo-foto" style="background-image:url('${escapar(fotos[0])}')"></span>` : ""}<span class="piso3d"></span><span class="holofote" aria-hidden="true"></span><span class="bolha b1"></span><span class="bolha b2"></span>
 ${enfeites.map((e, i) => `<span class="enfeite" style="left:${[6, 82, 48, 18, 70][i]}%;top:${[18, 12, 78, 70, 55][i]}%;animation-delay:-${i * 1.7}s;animation-duration:${8 + i * 1.5}s">${e}</span>`).join("")}
 <div class="in"><div>
 ${logoImg ? `<img class="hero-logo sobe${dados.logoLarga ? " larga" : ""}" src="${escapar(logoImg)}" alt="Logo ${escapar(nome)}"${dados.logoLarga ? fundoLogo : ""}>` : ""}${subtitulo ? `<span class="tag sobe">${escapar(subtitulo)}</span>` : ""}
-<h1 class="sobe d1">${escapar(titulo)}</h1>
+<h1 class="titulo-vivo" aria-label="${escapar(titulo)}">${escapar(titulo).split(" ").map((p, i) => `<span class="pal" aria-hidden="true" style="--i:${i}">${p}</span>`).join(" ")}</h1>
 <p class="sobe d2">${escapar(ramo.frase)}</p>
 <div class="acoes sobe d3">${link("botao")}${mapa ? link("botao vazado", "Como chegar", mapa) : link("botao vazado", "Ver serviços", "#servicos")}</div>
 ${temNota ? `<div class="nota sobe d4"><span class="est">${estrelas(nota)}</span><span><b>${notaTexto}</b> · ${avaliacoesTexto} avaliações no Google</span></div>` : ""}
+${depoimentos[0] ? `<blockquote class="citacao sobe d4">“${escapar(depoimentos[0].texto.length > 120 ? `${depoimentos[0].texto.slice(0, 117).replace(/\s+\S*$/, "")}...` : depoimentos[0].texto)}”<cite>${escapar(depoimentos[0].nome)}, no Google</cite></blockquote>` : ""}
 </div>
 <div class="cena3d" aria-hidden="true"><div class="palco">
 <div class="camada objeto"><span class="brilho"></span><div class="obj3d">${Array.from({ length: 5 }, (_, i) => `<span style="transform:translateZ(${(i * -4).toFixed(1)}px)${i ? `;filter:brightness(${(0.78 - i * 0.08).toFixed(2)})` : ""}">${objetos[0]}</span>`).join("")}</div></div>
@@ -585,6 +694,14 @@ ${chips.map((c, i) => `<div class="camada k${i + 1}"><div class="chip" style="an
 <div class="corre" aria-hidden="true"><div class="trilho">${marquee}${marquee}</div></div>
 <section id="servicos"><h2 class="rv">Serviços</h2><p class="sub rv">O que a ${escapar(nome)} oferece${cidade ? ` em ${escapar(cidade)}` : ""}.</p>
 <div class="grade">${ramo.servicos.map(([t, d], i) => `<div class="cartao rv" style="--atraso:${(i % 3) * 0.1}s"><div class="ic">${enfeites[i % enfeites.length]}</div><h3>${escapar(t)}</h3><p>${escapar(d)}</p></div>`).join("")}</div></section>
+${contato.href.startsWith("https://wa.me/") ? `<section id="pedir"><div class="ferr rv"><div class="ferr-cab"><span class="ferr-ic">${ramo.icone}</span><div><h2>${escapar(ferramenta.titulo)}</h2><p class="sub">${escapar(ferramenta.sub)}</p></div></div>
+${ferramenta.passos.map((p, i) => `<div class="ferr-passo" data-passo="${i}" data-rotulo="${escapar(p.rotulo)}"${p.varios ? " data-varios" : ""}><b><span>${i + 1}</span>${escapar(p.rotulo)}</b><div class="ferr-ops">${(p.itens ? ramo.servicos.map(([t]) => t) : p.opcoes).map((o, k) => `<button type="button" class="ferr-op" aria-pressed="${k === 0 && !p.varios ? "true" : "false"}">${escapar(o)}</button>`).join("")}</div></div>`).join("")}
+<div class="ferr-pe"><p class="ferr-resumo" id="ferrresumo" aria-live="polite"></p><a class="botao" id="ferrenvia" href="${escapar(contato.href)}" target="_blank" rel="noopener noreferrer" data-zap="${escapar(contato.href.split("?")[0])}" data-abre="${escapar(ferramenta.abre)}" data-nome="${escapar(nome)}">Enviar pelo WhatsApp</a></div>
+</div></section>` : ""}
+<section id="antes-depois"><h2 class="rv">Quem procura ${escapar(buscaTexto)} no Google</h2><p class="sub rv">Arraste e veja a diferença que um site faz. Ilustração.</p>
+<div class="ad rv"><div class="ad-lado ad-hoje"><span class="ad-rot">Hoje</span><div class="ad-busca">🔍 ${escapar(buscaTexto)}</div><div class="ad-res outro"><i></i><b>Concorrente com site</b><small>concorrente.com.br</small></div><div class="ad-res outro"><i></i><b>Outro concorrente</b><small>outroconcorrente.com.br</small></div><div class="ad-falta">A ${escapar(nome)} não aparece aqui</div></div>
+<div class="ad-lado ad-com" id="adcom"><span class="ad-rot">Com o site</span><div class="ad-busca">🔍 ${escapar(buscaTexto)}</div><div class="ad-res seu"><i>${escapar(iniciais)}</i><b>${escapar(nome)}${cidade ? ` · ${escapar(cidade)}` : ""}</b><small>${escapar(dominio)}</small><p>${escapar(ramo.frase)}</p>${temNota ? `<span class="ad-est">★★★★★ ${notaTexto} (${avaliacoesTexto})</span>` : ""}<span class="ad-zap">WhatsApp</span></div><div class="ad-res outro menor"><i></i><b>Concorrente com site</b><small>concorrente.com.br</small></div></div>
+<input type="range" min="0" max="100" value="55" id="adslide" aria-label="Comparar hoje e com o site"></div></section>
 ${sobre ? `<section id="sobre"><div class="sobre"><div><h2 class="rv">Sobre a ${escapar(nome)}</h2>${sobre.split(/\n+/).map((t) => `<p class="rv">${escapar(t)}</p>`).join("")}<p class="rv">${link("botao")}</p></div>${fotos[1] ? `<img class="rv" src="${escapar(fotos[1])}" alt="${escapar(nome)}" loading="lazy">` : ""}</div></section>` : ""}
 ${fotos.length ? `<section id="galeria"><h2 class="rv">Galeria</h2><p class="sub rv">O espaço e o trabalho da ${escapar(nome)}.</p>
 <div class="galeria reais">${fotos.slice(0, fotos.length >= 5 ? 5 : fotos.length >= 3 ? 3 : fotos.length).map((f, i) => `<div class="foto real rv" style="--atraso:${(i % 4) * 0.08}s"><img src="${escapar(f)}" alt="${escapar(nome)}, foto ${i + 1}" loading="lazy"></div>`).join("")}</div></section>`
@@ -605,8 +722,19 @@ ${mapaEmbed ? `<div class="mapa-real rv" style="--atraso:.1s"><iframe src="${esc
 </div></section>
 <section><h2 class="rv">Perguntas frequentes</h2><p class="sub rv">As dúvidas mais comuns, respondidas.</p>
 ${perguntas.map(([p, r], i) => `<details class="rv" style="--atraso:${i * 0.08}s"${i === 0 ? " open" : ""}><summary>${escapar(p)}</summary><p>${escapar(r)}</p></details>`).join("")}</section>
+<section class="seu" id="seu-site"><div class="seu-in rv">
+<span class="seu-tag">Feito para a ${escapar(nome)}</span>
+<h2>Este site pode estar no ar ainda esta semana.</h2>
+<p>O que você viu aqui já é a base. Com o seu ok, colocamos as fotos e os textos de vocês, ajustamos o que quiser e publicamos com domínio próprio.</p>
+<ul class="seu-lista">${["Versão perfeita no celular", "Botão do WhatsApp em todas as páginas", "Textos e SEO para aparecer no Google", "Domínio e publicação inclusos", "Pronto em até uma semana", "Tudo personalizável, agora ou depois"].map((t, i) => `<li style="--i:${i}">${t}</li>`).join("")}</ul>
+${zapMarca.length >= 10 ? `<a class="botao seu-cta" id="seucta" href="https://wa.me/${zapMarca.startsWith("55") ? zapMarca : `55${zapMarca}`}?text=${encodeURIComponent(`Oi! Vi o site da ${nome} e quero colocar no ar.`)}" target="_blank" rel="noopener noreferrer">Quero este site no ar</a>
+<small>Sem compromisso: você só decide depois de ver tudo pronto.</small>` : ""}
+<details class="ajuste"><summary>Quer mudar alguma coisa? Peça um ajuste</summary><form id="ajusteform" data-url="/previa/${escapar(lead.token)}/ajuste"><textarea id="ajustetexto" rows="3" maxlength="600" placeholder="Ex.: trocar a cor para azul, pôr os meus preços, usar outra foto..." required></textarea><button class="botao claro" type="submit">Enviar pedido de ajuste</button><p class="ajuste-ok" id="ajusteok" hidden>Recebido! Vamos ajustar e mandar a nova versão.</p></form></details>
+</div></section>
 <div class="final rv"><h2>Vamos conversar?</h2><p>A ${escapar(nome)} responde rapidinho pelo WhatsApp.</p>${link("botao")}</div>
 <footer>© ${escapar(ano)} ${escapar(nome)}${cidade ? ` · ${escapar(cidade)}` : ""}<br>Este é um rascunho ilustrativo feito pela ${escapar(marca)}: ainda não está no ar, e textos, serviços e imagens são exemplos do ramo.<br><span class="gostou">${gostou}</span></footer>
+<div class="demo" id="demo" role="status" hidden><span class="demo-ic">💬</span><div><small>Exemplo: assim chega no WhatsApp da ${escapar(nome)}</small><b>“Oi! Vi o site e queria saber sobre ${escapar(primeiro.toLowerCase())}.”</b></div><button type="button" aria-label="Fechar" id="demofecha">×</button></div>
+<div class="barra-zap" id="barrazap">${link("botao")}</div>
 <a class="flutua" href="${escapar(contato.href)}"${contato.href.startsWith("#") ? "" : ' target="_blank" rel="noopener noreferrer"'} aria-label="${escapar(contato.rotulo)}"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2c-1.5 0-3-.4-4.3-1.2l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.3-.4.7-1.3.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2c0 1.3.9 2.5 1 2.7.1.2 1.8 2.8 4.4 3.9 1.6.7 2.3.8 3.1.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.3-.2-.5-.3Z"/></svg></a>
 <script>
 (function(){
@@ -639,6 +767,88 @@ ${perguntas.map(([p, r], i) => `<details class="rv" style="--atraso:${i * 0.08}s
     hero.addEventListener("pointerleave", function(){ palco.classList.remove("mexendo"); palco.style.transform = ""; });
     addEventListener("deviceorientation", function(e){ if (e.gamma == null || e.beta == null) return; inclinar(Math.max(-1, Math.min(1, e.gamma / 35)) * .5, Math.max(-1, Math.min(1, (e.beta - 50) / 35)) * .5); });
   }
+  // Holofote do topo, cartões que inclinam e brilham, botões "magnéticos"
+  if (hero && !parado) hero.addEventListener("pointermove", function(e){ var r = hero.getBoundingClientRect(); hero.style.setProperty("--mx", (e.clientX - r.left) + "px"); hero.style.setProperty("--my", (e.clientY - r.top) + "px"); });
+  if (!parado && matchMedia("(hover:hover)").matches) {
+    document.querySelectorAll(".grade .cartao").forEach(function(c){
+      c.addEventListener("pointermove", function(e){ var r = c.getBoundingClientRect(), x = (e.clientX - r.left) / r.width, y = (e.clientY - r.top) / r.height;
+        c.style.setProperty("--gx", (x * 100) + "%"); c.style.setProperty("--gy", (y * 100) + "%"); c.style.transform = "perspective(700px) rotateY(" + ((x - .5) * 10).toFixed(2) + "deg) rotateX(" + ((.5 - y) * 10).toFixed(2) + "deg) translateY(-4px)"; });
+      c.addEventListener("pointerleave", function(){ c.style.transform = ""; });
+    });
+    document.querySelectorAll(".acoes .botao, .seu-cta, .final .botao").forEach(function(b){
+      b.addEventListener("pointermove", function(e){ var r = b.getBoundingClientRect(); b.style.transform = "translate(" + ((e.clientX - r.left - r.width / 2) * .18).toFixed(1) + "px," + ((e.clientY - r.top - r.height / 2) * .25).toFixed(1) + "px)"; });
+      b.addEventListener("pointerleave", function(){ b.style.transform = ""; });
+    });
+  }
+  // Fotos reais com parallax leve ao rolar
+  var fotosReais = [].slice.call(document.querySelectorAll(".foto.real img"));
+  // Barra fixa do WhatsApp no celular depois do topo; exemplo da mensagem que chega, uma vez, depois de alguns segundos
+  var barraZap = document.getElementById("barrazap"), demo = document.getElementById("demo");
+  addEventListener("scroll", function(){
+    if (barraZap && hero) barraZap.classList.toggle("on", hero.getBoundingClientRect().bottom < 0);
+    if (!parado) fotosReais.forEach(function(im){ var r = im.getBoundingClientRect(); if (r.bottom < 0 || r.top > innerHeight) return; im.style.transform = "scale(1.08) translateY(" + (((r.top + r.height / 2) / innerHeight - .5) * -18).toFixed(1) + "px)"; });
+  }, { passive: true });
+  if (demo) {
+    var visto = false; try { visto = sessionStorage.getItem("demo-previa") === "1"; } catch (e) {}
+    if (!visto) setTimeout(function(){ demo.hidden = false; try { sessionStorage.setItem("demo-previa", "1"); } catch (e) {} setTimeout(function(){ demo.hidden = true; }, 9000); }, 6000);
+    document.getElementById("demofecha").addEventListener("click", function(){ demo.hidden = true; });
+  }
+  // Ferramenta do ramo: monta a mensagem com o que a pessoa escolheu
+  var ferr = document.getElementById("ferrenvia");
+  if (ferr) {
+    var montar = function(){
+      var linhas = [], resumo = [];
+      document.querySelectorAll(".ferr-passo").forEach(function(p){
+        var escolhas = [].slice.call(p.querySelectorAll(".ferr-op[aria-pressed=true]")).map(function(b){ return b.textContent; });
+        if (escolhas.length) { linhas.push(p.dataset.rotulo + " " + escolhas.join(", ")); resumo.push(escolhas.join(", ")); }
+      });
+      var msg = "Olá! " + ferr.dataset.abre + " (vi o site da " + ferr.dataset.nome + "):\\n" + linhas.join("\\n");
+      ferr.href = ferr.dataset.zap + "?text=" + encodeURIComponent(msg);
+      document.getElementById("ferrresumo").textContent = resumo.length ? resumo.join(" · ") : "";
+    };
+    document.querySelectorAll(".ferr-passo").forEach(function(p){
+      p.addEventListener("click", function(e){
+        var b = e.target.closest(".ferr-op"); if (!b) return;
+        if (p.hasAttribute("data-varios")) b.setAttribute("aria-pressed", b.getAttribute("aria-pressed") === "true" ? "false" : "true");
+        else p.querySelectorAll(".ferr-op").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
+        montar();
+      });
+    });
+    var primeiro = document.querySelector(".ferr-passo[data-varios] .ferr-op"); if (primeiro) primeiro.setAttribute("aria-pressed", "true");
+    montar();
+  }
+  // Antes e depois: a régua mexe sozinha uma vez quando aparece, depois é da pessoa
+  var ad = document.querySelector(".ad"), adr = document.getElementById("adslide");
+  if (ad && adr) {
+    var corte = function(v){ ad.style.setProperty("--corte", v + "%"); };
+    adr.addEventListener("input", function(){ corte(adr.value); });
+    if (!parado && "IntersectionObserver" in window) {
+      var adio = new IntersectionObserver(function(es){ if (!es[0].isIntersecting) return; adio.disconnect(); var t0 = null;
+        var anima = function(t){ t0 = t0 || t; var p = Math.min(1, (t - t0) / 1800); var v = 55 + 33 * Math.sin(p * Math.PI * 2) * (1 - p); corte(v.toFixed(1)); adr.value = v; if (p < 1) requestAnimationFrame(anima); };
+        requestAnimationFrame(anima); }, { threshold: .5 });
+      adio.observe(ad);
+    }
+  }
+  // Pedido de ajuste do dono
+  var ajf = document.getElementById("ajusteform");
+  if (ajf) ajf.addEventListener("submit", function(e){
+    e.preventDefault(); var bt = ajf.querySelector("button"); bt.disabled = true;
+    fetch(ajf.dataset.url, { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ texto: document.getElementById("ajustetexto").value }) })
+      .then(function(r){ if (!r.ok) throw 0; document.getElementById("ajusteok").hidden = false; ajf.querySelector("textarea").hidden = true; bt.hidden = true; })
+      .catch(function(){ bt.disabled = false; bt.textContent = "Não foi. Tente de novo"; });
+  });
+  // O que o dono faz na prévia: abriu (depois de 2,5 s com a página à vista), até onde rolou, tempo e "quero no ar"
+  var urlEvento = location.pathname.replace(/\\/$/, "") + "/evento", inicio = Date.now(), marcas = {}, enviouTempo = false;
+  var evento = function(tipo, valor){ try { var corpo = JSON.stringify({ tipo: tipo, valor: valor == null ? null : valor });
+    if (navigator.sendBeacon) navigator.sendBeacon(urlEvento, new Blob([corpo], { type: "text/plain" })); else fetch(urlEvento, { method: "POST", body: corpo, headers: { "Content-Type": "text/plain" }, keepalive: true }); } catch (e) {} };
+  if (/\\/previa\\/[\\w-]+$/.test(location.pathname.replace(/\\/$/, ""))) {
+    setTimeout(function(){ if (document.visibilityState === "visible") evento("abriu"); }, 2500);
+    addEventListener("scroll", function(){ var h = document.documentElement.scrollHeight - innerHeight; if (h <= 0) return; var p = Math.round(scrollY / h * 100);
+      [50, 90].forEach(function(m){ if (p >= m && !marcas[m]) { marcas[m] = 1; evento("rolou", m); } }); }, { passive: true });
+    var tempo = function(){ if (enviouTempo) return; var seg = Math.round((Date.now() - inicio) / 1000); if (seg >= 5) { enviouTempo = true; evento("tempo", seg); } };
+    addEventListener("pagehide", tempo); document.addEventListener("visibilitychange", function(){ if (document.visibilityState === "hidden") tempo(); });
+    var cta = document.getElementById("seucta"); if (cta) cta.addEventListener("click", function(){ evento("cta"); });
+  }
   var barra = document.getElementById("progresso");
   addEventListener("scroll", function(){ var h = document.documentElement.scrollHeight - innerHeight; barra.style.transform = "scaleX(" + (h > 0 ? scrollY / h : 0) + ")"; }, { passive: true });
 })();
@@ -660,7 +870,15 @@ const PORTUGAL = [
   ["Onde vocês ficam?", "Onde ficam?"], ["Chame no WhatsApp que passamos o endereço.", "Fale connosco no WhatsApp e enviamos a morada."],
   ["fale com a gente pelo WhatsApp", "fale connosco pelo WhatsApp"], ["responde rapidinho pelo WhatsApp", "responde num instante pelo WhatsApp"],
   ["Resposta rápida, sem fila.", "Resposta rápida, sem filas."], ["direto no WhatsApp", "diretamente no WhatsApp"],
-  ["Agende pelo WhatsApp", "Marque pelo WhatsApp"], ["Perto de você", "Perto de si"], ["<b>Equipe</b>", "<b>Equipa</b>"],
+  ["Agende pelo WhatsApp", "Marque pelo WhatsApp"], ["Agende o seu horário", "Marque o seu horário"], ["Agende a sua consulta", "Marque a sua consulta"], ["Agende a sua avaliação", "Marque a sua avaliação"],
+  ["Agende o cuidado do seu pet", "Marque o cuidado do seu pet"], ["Agende a sua aula experimental", "Marque a sua aula experimental"], ["Quero agendar", "Quero marcar"],
+  ["Três toques e o pedido de horário chega no nosso WhatsApp.", "Três toques e o pedido de marcação chega ao nosso WhatsApp."], ["Escolha e confirmamos pelo WhatsApp.", "Escolha e confirmamos pelo WhatsApp."],
+  ["Escolha e mande direto para o nosso WhatsApp.", "Escolha e envie diretamente para o nosso WhatsApp."], ["Fale com a gente em 10 segundos", "Fale connosco em 10 segundos"],
+  ["Fale com a gente e agende pelo WhatsApp.", "Fale connosco e marque pelo WhatsApp."], ["Arraste e veja a diferença que um site faz. Ilustração.", "Arraste e veja a diferença que um site faz. Ilustração."],
+  ["Quer mudar alguma coisa? Peça um ajuste", "Quer mudar alguma coisa? Peça um ajuste"], ["Não foi. Tente de novo", "Não foi enviado. Tente de novo"],
+  ["Este site pode estar no ar ainda esta semana.", "Este site pode estar no ar ainda esta semana."], ["O que você viu aqui já é a base. Com o seu ok, colocamos as fotos e os textos de vocês, ajustamos o que quiser e publicamos com domínio próprio.", "O que viu aqui já é a base. Com o seu ok, colocamos as vossas fotos e textos, ajustamos o que quiser e publicamos com domínio próprio."],
+  ["Versão perfeita no celular", "Versão perfeita no telemóvel"], ["Sem compromisso: você só decide depois de ver tudo pronto.", "Sem compromisso: só decide depois de ver tudo pronto."],
+  ["Oi! Vi o site da", "Olá! Vi o site da"], ["Exemplo: assim chega no WhatsApp da", "Exemplo: é assim que chega ao WhatsApp da"], ["“Oi! Vi o site e queria saber sobre", "“Olá! Vi o site e queria saber sobre"], ["Perto de você", "Perto de si"], ["<b>Equipe</b>", "<b>Equipa</b>"],
   // Salão de beleza e estética
   ["Beleza e autoestima com hora marcada", "Beleza e autoestima, com marcação"], ["num espaço pensado para você.", "num espaço pensado para si."],
   ["Corte, coloração, escova e tratamentos.", "Corte, coloração, brushing e tratamentos."], ["Manicure, pedicure e alongamento.", "Manicure, pedicure e unhas de gel."],

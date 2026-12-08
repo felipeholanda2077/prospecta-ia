@@ -559,9 +559,58 @@ export async function contarLeadsPorStatus(status) {
 
 /** Leads em vários status, mais recentes primeiro (abas do painel). */
 export async function listarLeads(status, limite = 300) {
-  return q(
+  const leads = await q(
     `SELECT * FROM leads WHERE status IN (${marcadores(status.length, 2)}) ORDER BY atualizado_em DESC LIMIT $1`,
     [limite, ...status]
+  );
+  const resumos = await resumosDaPrevia(leads.map((l) => l.id)).catch(() => ({}));
+  return leads.map((l) => (resumos[l.id] ? { ...l, previa: resumos[l.id] } : l));
+}
+
+// ---------- O que o dono fez na prévia do site ----------
+
+const TIPOS_PREVIA = ["abriu", "rolou", "tempo", "cta", "ajuste"];
+
+/** Guarda um evento da prévia. `valor` = % rolada ou segundos na página. */
+export async function registrarEventoPrevia(leadId, tipo, valor = null) {
+  if (!TIPOS_PREVIA.includes(tipo)) return null;
+  const v = Number.isFinite(Number(valor)) && valor !== null ? Math.max(0, Math.min(100000, Math.round(Number(valor)))) : null;
+  const linha = await um("INSERT INTO previa_eventos (lead_id, tipo, valor) VALUES ($1, $2, $3) RETURNING id", [leadId, tipo, v]);
+  return linha?.id ?? null;
+}
+
+/** Quantas vezes a empresa abriu a prévia, até onde rolou, o maior tempo e se tocou em "quero no ar", por lead. */
+export async function resumosDaPrevia(ids) {
+  if (!ids?.length) return {};
+  const linhas = await q(
+    `SELECT lead_id,
+            count(*) FILTER (WHERE tipo = 'abriu')::int AS aberturas,
+            min(criado_em) FILTER (WHERE tipo = 'abriu') AS primeira,
+            max(criado_em) FILTER (WHERE tipo = 'abriu') AS ultima,
+            coalesce(max(valor) FILTER (WHERE tipo = 'rolou'), 0)::int AS rolou,
+            coalesce(max(valor) FILTER (WHERE tipo = 'tempo'), 0)::int AS segundos,
+            count(*) FILTER (WHERE tipo = 'cta')::int AS cliques,
+            count(*) FILTER (WHERE tipo = 'ajuste')::int AS ajustes
+       FROM previa_eventos WHERE lead_id IN (${marcadores(ids.length)}) GROUP BY lead_id`,
+    ids
+  );
+  return Object.fromEntries(linhas.filter((l) => l.aberturas > 0 || l.cliques > 0 || l.ajustes > 0).map((l) => [l.lead_id, l]));
+}
+
+/**
+ * Empresas que abriram a prévia há mais de `horas` e não falaram mais nada depois disso (nem nós mandamos nada):
+ * a hora de puxar a conversa sobre a prévia.
+ */
+export async function leadsQueAbriramAPrevia({ horas = 24, maxDias = 7, limite = 10 } = {}) {
+  return q(
+    `SELECT l.*, e.primeira FROM leads l
+       JOIN (SELECT lead_id, min(criado_em) AS primeira FROM previa_eventos WHERE tipo = 'abriu' GROUP BY lead_id) e ON e.lead_id = l.id
+      WHERE e.primeira < now() - ($1 || ' hours')::interval AND e.primeira > now() - ($2 || ' days')::interval
+        AND l.status NOT IN ('fechado', 'descadastrado', 'sem_interesse', 'descartado')
+        AND NOT EXISTS (SELECT 1 FROM respostas r WHERE r.lead_id = l.id AND r.recebida_em > e.primeira)
+        AND NOT EXISTS (SELECT 1 FROM mensagens m WHERE m.lead_id = l.id AND m.criado_em > e.primeira)
+      ORDER BY e.primeira LIMIT $3`,
+    [String(horas), String(maxDias), limite]
   );
 }
 
