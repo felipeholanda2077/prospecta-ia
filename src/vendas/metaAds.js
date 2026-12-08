@@ -33,8 +33,16 @@ const chaveDaRegiao = (nome) => {
   return Object.keys(REGIOES_SP).find((k) => n === k || n === k.replace(" de sp", "") || n === `${k.replace(" de sp", "")} sp`) ?? null;
 };
 
-async function lerConfig() {
-  const c = (await db.lerConfig(CHAVE)) ?? {};
+/**
+ * Cada conta conectada tem um "dono": null é a conta da FluxDeck (painel); um número é o agente que conectou a conta
+ * dele pelo CRM. As contas e as campanhas de um dono nunca se misturam com as de outro.
+ */
+const chaveDe = (dono) => (dono == null ? CHAVE : `${CHAVE}:agente:${Number(dono)}`);
+const chaveCampanhasDe = (dono) => (dono == null ? CHAVE_CAMPANHAS : `${CHAVE_CAMPANHAS}:agente:${Number(dono)}`);
+const semConta = (dono) => new Error(dono == null ? "Conecte a conta de anúncios da Meta em Configurações" : "Conecte a conta de anúncios da Meta primeiro");
+
+async function lerConfig(dono = null) {
+  const c = (await db.lerConfig(chaveDe(dono))) ?? {};
   return { ...c, token: c.token ? decifrar(c.token) : null };
 }
 
@@ -89,27 +97,27 @@ export async function opcoesDoToken(token, { buscar = fetch } = {}) {
  * Conecta: confere o token e guarda com a conta de anúncios escolhida. Sem `token`, troca só a conta (com o token que
  * já estava salvo). Retorna o estado.
  */
-export async function conectar({ token, contaId }, { buscar = fetch } = {}) {
-  const atual = await lerConfig();
+export async function conectar({ token, contaId }, { buscar = fetch, dono = null } = {}) {
+  const atual = await lerConfig(dono);
   const t = String(token ?? "").trim() || atual.token;
   if (!t) throw new Error("Cole o token de acesso da Meta");
   const opcoes = await opcoesDoToken(t, { buscar });
   if (!opcoes.contas.length) throw new Error("Esse token não enxerga nenhuma conta de anúncios. No Business Manager, dê ao usuário do sistema acesso à conta de anúncios.");
   const conta = opcoes.contas.find((c) => c.id === idDaConta(contaId)) ?? (opcoes.contas.length === 1 ? opcoes.contas[0] : null);
   if (!conta) return { escolherConta: true, ...opcoes };
-  await db.gravarConfig(CHAVE, { token: cifrar(t), conta, usuario: opcoes.usuario, conectadoEm: new Date().toISOString() });
-  return estado({ buscar });
+  await db.gravarConfig(chaveDe(dono), { token: cifrar(t), conta, usuario: opcoes.usuario, conectadoEm: new Date().toISOString() });
+  return estado({ buscar, dono });
 }
 
-export async function desconectar() {
-  await db.gravarConfig(CHAVE, {});
+export async function desconectar({ dono = null } = {}) {
+  await db.gravarConfig(chaveDe(dono), {});
 }
 
 /** { conectado, trancada, conta, usuario, paginas } (as páginas só quando conectado). */
-export async function estado({ buscar = fetch, comPaginas = true } = {}) {
-  const guardado = (await db.lerConfig(CHAVE)) ?? {};
+export async function estado({ buscar = fetch, comPaginas = true, dono = null } = {}) {
+  const guardado = (await db.lerConfig(chaveDe(dono))) ?? {};
   if (!guardado.token) return { conectado: false };
-  const c = await lerConfig();
+  const c = await lerConfig(dono);
   if (!c.token) return { conectado: false, trancada: true, conta: guardado.conta };
   let paginas = [];
   if (comPaginas) {
@@ -166,7 +174,7 @@ export async function montarLugares(token, linhas, { buscar = fetch } = {}) {
   return { geo, lugares, naoAchados };
 }
 
-const campanhasSalvas = async () => (await db.lerConfig(CHAVE_CAMPANHAS))?.campanhas ?? [];
+const campanhasSalvas = async (dono = null) => (await db.lerConfig(chaveCampanhasDe(dono)))?.campanhas ?? [];
 
 /**
  * Cria e publica um anúncio que abre conversa no WhatsApp. `imagem` em base64 (JPG ou PNG).
@@ -174,9 +182,9 @@ const campanhasSalvas = async () => (await db.lerConfig(CHAVE_CAMPANHAS))?.campa
  * conversas). destino "link": o anúncio leva para wa.me/<whatsapp> (objetivo Tráfego), para página sem WhatsApp ligado.
  * Retorna a campanha salva.
  */
-export async function criarAnuncio(dados, { buscar = fetch, agora = new Date(), publicar = true } = {}) {
-  const c = await lerConfig();
-  if (!c.token) throw new Error("Conecte a conta de anúncios da Meta em Configurações");
+export async function criarAnuncio(dados, { buscar = fetch, agora = new Date(), publicar = true, dono = null } = {}) {
+  const c = await lerConfig(dono);
+  if (!c.token) throw semConta(dono);
   const conta = c.conta.id;
   const nome = String(dados.nome ?? "").trim().slice(0, 120) || `Anúncio ${agora.toLocaleDateString("pt-BR")}`;
   const texto = String(dados.texto ?? "").trim().slice(0, 2000);
@@ -269,7 +277,7 @@ export async function criarAnuncio(dados, { buscar = fetch, agora = new Date(), 
     destino, paginaId, orcamentoDiario: orcamento, dias, inicio: inicio.toISOString(), fim: fim.toISOString(), lugares, naoAchados,
     criadaEm: agora.toISOString(), conta,
   };
-  await db.gravarConfig(CHAVE_CAMPANHAS, { campanhas: [salva, ...(await campanhasSalvas())].slice(0, 200) });
+  await db.gravarConfig(chaveCampanhasDe(dono), { campanhas: [salva, ...(await campanhasSalvas(dono))].slice(0, 200) });
   return salva;
 }
 
@@ -277,9 +285,9 @@ const conversasDas = (acoes = []) =>
   Number(acoes.find((a) => /messaging_conversation_started/.test(a.action_type))?.value ?? 0);
 
 /** As campanhas criadas por aqui (de um agente, se `agenteId`), com situação e resultados da Meta. */
-export async function campanhas({ agenteId = null, buscar = fetch } = {}) {
-  const c = await lerConfig();
-  const lista = (await campanhasSalvas()).filter((x) => agenteId == null || x.agenteId === Number(agenteId));
+export async function campanhas({ agenteId = null, buscar = fetch, dono = null } = {}) {
+  const c = await lerConfig(dono);
+  const lista = (await campanhasSalvas(dono)).filter((x) => agenteId == null || x.agenteId === Number(agenteId));
   if (!c.token) return lista;
   return Promise.all(lista.slice(0, 30).map(async (x) => {
     try {
@@ -296,10 +304,10 @@ export async function campanhas({ agenteId = null, buscar = fetch } = {}) {
 }
 
 /** Liga (ACTIVE) ou pausa (PAUSED) uma campanha criada por aqui. */
-export async function mudarSituacao(campanhaId, ativa, { buscar = fetch } = {}) {
-  const c = await lerConfig();
-  if (!c.token) throw new Error("Conecte a conta de anúncios da Meta em Configurações");
-  if (!(await campanhasSalvas()).some((x) => x.id === String(campanhaId))) throw new Error("Campanha não encontrada");
+export async function mudarSituacao(campanhaId, ativa, { buscar = fetch, dono = null } = {}) {
+  const c = await lerConfig(dono);
+  if (!c.token) throw semConta(dono);
+  if (!(await campanhasSalvas(dono)).some((x) => x.id === String(campanhaId))) throw new Error("Campanha não encontrada");
   await chamar(c.token, String(campanhaId), { method: "POST", params: { status: ativa ? "ACTIVE" : "PAUSED" }, buscar });
   return { ok: true };
 }

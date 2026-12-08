@@ -335,6 +335,7 @@
   #conhecimento { min-height: 340px; font-size: 14px; }
   .arquivo { display: flex; align-items: center; gap: 10px; padding: 10px 12px; border: 1px solid var(--border); border-radius: var(--radius-sm); }
   .arquivo span { flex: 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+  .arquivo span.pilula, .arquivo .pilula { flex: none; }
 
   .ponto-wa { margin-left: auto; width: 9px; height: 9px; border-radius: 50%; background: var(--subtle); }
   .ponto-wa.ok { background: var(--ok); }
@@ -351,6 +352,15 @@
   .pulso { width: 8px; height: 8px; border-radius: 50%; background: var(--ok); flex: none; animation: pulso 1.4s ease infinite; }
   @keyframes pulso { 50% { opacity: .25; } }
   .codigo { font: 700 clamp(22px, 6vw, 30px)/1.2 ui-monospace, SFMono-Regular, Menlo, monospace; letter-spacing: .14em; padding: 14px 18px; border-radius: var(--radius-sm); background: #fff; color: #14151f; }
+  .grade-campos { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: 14px; }
+  .pr-cat { display: grid; grid-template-columns: minmax(150px, 2fr) minmax(140px, 1.2fr) minmax(120px, 1fr) auto; gap: 8px; align-items: center; }
+  .opcao { display: flex; gap: 10px; align-items: flex-start; padding: 12px 14px; border: 1px solid var(--border); border-radius: var(--radius-sm); cursor: pointer; }
+  .opcao input { width: 18px; height: 18px; min-height: 0; padding: 0; margin-top: 2px; accent-color: var(--accent); flex: none; }
+  .opcao span { display: grid; gap: 2px; }
+  .opcao:has(input:checked) { border-color: var(--accent); background: var(--accent-soft); }
+  .passos-meta { margin: 0; padding-left: 20px; display: grid; gap: 6px; font-size: 14px; color: var(--muted); }
+  [data-pagina="prospeccao"] > div, [data-pagina="anuncios"] > div { display: grid; gap: 16px; }
+  @media (max-width: 700px) { .pr-cat { grid-template-columns: 1fr 1fr; } .pr-cat input { grid-column: 1 / -1; } }
   .linha-form { display: flex; gap: 10px; flex-wrap: wrap; align-items: flex-end; }
   .linha-form .campo { flex: 1 1 200px; }
   .detalhes { border-top: 1px solid var(--border); padding-top: 14px; }
@@ -392,7 +402,7 @@
     .crm:not(.com-conversa) .painel { display: none; }
     .painel { min-height: 75vh; }
     .voltar { display: inline-flex; }
-    .nav-inferior { display: grid; grid-template-columns: repeat(4, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface);
+    .nav-inferior { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface);
                     border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
     .nav-inferior button { font: inherit; font-size: 11.5px; font-weight: 600; display: grid; justify-items: center; gap: 2px; padding: 6px; border: 0; background: none; color: var(--muted); cursor: pointer; position: relative; }
     .nav-inferior button[aria-current="page"] { color: var(--accent-text); }
@@ -515,6 +525,8 @@
         <button type="button" data-ir="whatsapp"><span data-ic="phone"></span>WhatsApp<span class="ponto-wa" data-ponto-wa></span></button>
         <button type="button" data-ir="perfil"><span data-ic="spark"></span>Perfil da IA</button>
         <button type="button" data-ir="base"><span data-ic="file"></span>Base de conhecimento</button>
+        <button type="button" data-ir="prospeccao"><span data-ic="target"></span>Prospecção</button>
+        <button type="button" data-ir="anuncios"><span data-ic="megaphone"></span>Anúncios</button>
       </nav>
       <div class="rodape-lateral"><span data-ic="users"></span><small id="voce"></small>
         <button class="btn fantasma sm" type="button" data-tema title="Alternar tema claro e escuro" aria-label="Alternar tema claro e escuro"><span data-ic="moon"></span></button>
@@ -551,8 +563,19 @@
       </section>
 
       <!-- WhatsApp do agente -->
-      <section data-pagina="whatsapp" hidden>
+      <section data-pagina="whatsapp" hidden style="display:grid;gap:16px">
         <div id="wa"></div>
+        <div id="wa-sync"></div>
+      </section>
+
+      <!-- Prospecção de clientes -->
+      <section data-pagina="prospeccao" hidden>
+        <div id="prospeccao"><div class="cartao formulario"><span class="esqueleto" style="height:18px;width:40%"></span><span class="esqueleto" style="height:120px"></span></div></div>
+      </section>
+
+      <!-- Anúncios na Meta -->
+      <section data-pagina="anuncios" hidden>
+        <div id="anuncios"><div class="cartao formulario"><span class="esqueleto" style="height:18px;width:40%"></span><span class="esqueleto" style="height:120px"></span></div></div>
       </section>
 
       <!-- Perfil da IA -->
@@ -609,6 +632,8 @@
       <button type="button" data-ir="whatsapp"><span data-ic="phone"></span>WhatsApp</button>
       <button type="button" data-ir="perfil"><span data-ic="spark"></span>Perfil</button>
       <button type="button" data-ir="base"><span data-ic="file"></span>Base</button>
+      <button type="button" data-ir="prospeccao"><span data-ic="target"></span>Prospectar</button>
+      <button type="button" data-ir="anuncios"><span data-ic="megaphone"></span>Anúncios</button>
     </nav>
   </div>
 
@@ -642,6 +667,11 @@ const ICONES = {
   eye: '<path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7S2 12 2 12Z"/><circle cx="12" cy="12" r="3"/>',
   eyeOff: '<path d="M9.9 4.2A10 10 0 0 1 12 4c6.5 0 10 8 10 8a17 17 0 0 1-3 4M6.6 6.6A17 17 0 0 0 2 12s3.5 7 10 7a9.7 9.7 0 0 0 5.4-1.6"/><path d="M14.1 14.1a3 3 0 1 1-4.2-4.2"/><path d="m2 2 20 20"/>',
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
+  refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
+  plus: '<path d="M12 5v14M5 12h14"/>',
+  pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
+  target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
+  megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
   sun: '<circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/>',
 };
 const ic = (nome, cls = "") => `<svg class="ic ${cls}" viewBox="0 0 24 24" aria-hidden="true">${ICONES[nome] ?? ""}</svg>`;
@@ -657,6 +687,8 @@ const PAGINAS = {
   whatsapp: ["WhatsApp", "O número em que a IA atende. Cada agente usa um número só."],
   perfil: ["Perfil da IA", "Quem é a IA, como ela atende e o que fazer quando ela passa a conversa para você."],
   base: ["Base de conhecimento", "As informações oficiais que a IA usa para responder."],
+  prospeccao: ["Prospecção", "Novos clientes: o sistema encontra empresas e perfis e manda a primeira mensagem pelo seu WhatsApp."],
+  anuncios: ["Anúncios", "Anúncios no Facebook e no Instagram que levam direto para o seu WhatsApp."],
 };
 const ARQUIVO_TEXTO = /\.(txt|md|markdown|csv|tsv|json|html?|xml)$/i;
 let eu = null;
@@ -843,6 +875,8 @@ function irPara(id) {
   if (id === "whatsapp") carregarWhatsapp();
   else pararAcompanhamento();
   if (id === "base") carregarBase();
+  if (id === "prospeccao") carregarProspeccao();
+  if (id === "anuncios") carregarAnuncios();
   window.scrollTo({ top: 0 });
 }
 
@@ -1001,6 +1035,7 @@ const pararAcompanhamento = () => { clearInterval(acompanhamento); acompanhament
 async function carregarWhatsapp() {
   try {
     desenharWhatsapp(await api("/api/crm/whatsapp"));
+    carregarSincronizacao();
   } catch (e) {
     $("#wa").innerHTML = `<div class="alerta atencao">${ic("alert")}<div>${esc(e.message)}</div></div>`;
   }
@@ -1230,6 +1265,327 @@ $("#arquivo").addEventListener("change", async (ev) => {
   }
   eu = await api("/api/crm/eu").catch(() => eu);
   desenharIdentidade();
+});
+
+// ---------- Sincronizar as conversas que já estão no WhatsApp ----------
+let sincronizando = false;
+async function carregarSincronizacao() {
+  const alvo = $("#wa-sync");
+  if (!alvo) return;
+  if (!eu?.numeros.length) { alvo.innerHTML = ""; return; }
+  try {
+    const { sincronizacao: s } = await api("/api/crm/sincronizar");
+    desenharSincronizacao(s);
+  } catch (e) {
+    alvo.innerHTML = `<div class="alerta atencao">${ic("alert")}<div>${esc(e.message)}</div></div>`;
+  }
+}
+
+function desenharSincronizacao(s) {
+  const resumo = !s ? "Ainda não sincronizado."
+    : s.acabou ? `Última sincronização em ${dataHora(s.fim)}: ${s.conversas} conversas lidas, ${s.novas} novas aqui no CRM, ${s.importadas} mensagens trazidas e ${s.pausadas} com a IA parada porque você já tinha atendido.${s.erros ? ` ${s.erros} conversas deram erro.` : ""}`
+    : `Sincronização pela metade: ${s.conversas} conversas lidas até agora. Clique para continuar.`;
+  $("#wa-sync").innerHTML = `<div class="cartao formulario">
+    <div class="acoes" style="justify-content:space-between"><div><h3>Sincronizar conversas do WhatsApp</h3>
+      <p class="dica">Traz para cá as conversas que já estão no número (as últimas 60 mensagens de cada uma). Onde você já respondeu pelo celular, a IA fica parada e a conversa é sua; nas outras, a IA segue atendendo as mensagens novas. Depois disso, sempre que você responder alguém pelo celular, a IA para naquela conversa sozinha.</p></div>
+      <span class="pilula ${s?.acabou ? "ok" : s ? "atencao" : ""}">${s?.acabou ? "Sincronizado" : s ? "Pela metade" : "Não sincronizado"}</span></div>
+    <p class="dica" id="sync-resumo">${resumo}</p>
+    <div class="acoes"><button class="btn primario" type="button" data-sincronizar="${s && !s.acabou ? "continuar" : "inicio"}" ${sincronizando ? "disabled" : ""}>${ic("refresh", "sm")}${s && !s.acabou ? "Continuar sincronização" : s ? "Sincronizar de novo" : "Sincronizar agora"}</button></div>
+  </div>`;
+}
+
+async function sincronizarAgora(modo, botao) {
+  if (sincronizando) return;
+  sincronizando = true;
+  botao.disabled = true;
+  try {
+    let r = null;
+    do {
+      r = await post("/api/crm/sincronizar", { recomecar: !r && modo === "inicio" });
+      const alvo = $("#sync-resumo");
+      if (alvo) alvo.textContent = `Sincronizando… ${r.conversas}${r.total ? ` de ${r.total}` : ""} conversas lidas, ${r.pausadas} com a IA parada.`;
+    } while (!r.acabou);
+    avisar(`Pronto: ${r.conversas} conversas sincronizadas, ${r.pausadas} com a IA parada porque você já atendeu`);
+    dados = null;
+    carregarConversas().catch(() => {});
+  } catch (e) {
+    avisar(e.message, "perigo");
+  } finally {
+    sincronizando = false;
+    carregarSincronizacao();
+  }
+}
+
+// ---------- Prospecção: novos clientes pelo WhatsApp do agente ----------
+const SITUACAO_PROSPECTO = { fila: ["", "Na fila"], enviado: ["ok", "Mensagem enviada"], ignorado: ["", "Ignorado"], erro: ["perigo", "Erro"], sem_whatsapp: ["", "Sem WhatsApp"] };
+const GRUPOS_PROSPECCAO = { frota: "Empresas com frota", revenda: "Lojas e revendas de veículos", pessoa: "Perfis do Instagram" };
+
+function linhaCategoria(x) {
+  return `<div class="pr-cat">
+    <input aria-label="Ramo" data-pr="termo" value="${esc(x.termo)}" placeholder="Ex.: transportadora">
+    <select aria-label="Grupo" data-pr="grupo">${Object.entries(GRUPOS_PROSPECCAO).map(([g, n]) => `<option value="${g}" ${g === x.grupo ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
+    <select aria-label="Onde procurar" data-pr="fonte"><option value="maps" ${x.fonte !== "instagram" ? "selected" : ""}>Google Maps</option><option value="instagram" ${x.fonte === "instagram" ? "selected" : ""}>Instagram</option></select>
+    <button type="button" class="btn fantasma sm" data-pr-tirar aria-label="Remover ramo">${ic("x", "sm")}</button></div>`;
+}
+
+async function carregarProspeccao() {
+  const alvo = $("#prospeccao");
+  try {
+    const d = await api("/api/crm/prospeccao");
+    const c = d.config;
+    const r = d.resumo;
+    const usados = new Set(c.categorias.map((x) => x.grupo));
+    alvo.innerHTML = `<div class="numeros">
+        <div class="num acc"><span class="bolinha">${ic("clock")}</span><div><b>${r.fila ?? 0}</b><span>Na fila</span></div></div>
+        <div class="num ok"><span class="bolinha">${ic("send")}</span><div><b>${r.enviado ?? 0}</b><span>Mensagens enviadas</span></div></div>
+        <div class="num"><span class="bolinha">${ic("zap")}</span><div><b>${r.hoje ?? 0} de ${c.porDia}</b><span>Enviadas hoje</span></div></div>
+        <div class="num ${r.erro ? "perigo" : ""}"><span class="bolinha">${ic("alert")}</span><div><b>${r.erro ?? 0}</b><span>Com erro</span></div></div>
+      </div>
+      <form class="cartao formulario" id="form-prospeccao">
+        <div><h3>Prospecção de clientes</h3><p class="dica">O sistema procura empresas no Google Maps e perfis comerciais no Instagram nas cidades e ramos abaixo, confere quem tem WhatsApp e manda a primeira mensagem pelo seu número, uma por vez, no horário comercial (segunda a sexta). Quem responder aparece em Conversas e a IA já atende. O Instagram não deixa mandar direct para quem nunca falou com você: de lá vêm os perfis comerciais com WhatsApp na bio.</p></div>
+        <label class="check" style="color:var(--text)"><input type="checkbox" name="ligada" ${c.ligada ? "checked" : ""}><span><b>Prospecção ligada</b> <span class="dica">· ${c.ligada ? (d.proximaEm ? `próxima mensagem a partir de ${dataHora(d.proximaEm)}` : "manda na próxima rodada do horário comercial") : "nada é procurado nem enviado"}</span></span></label>
+        <div class="campo"><label for="pr-cidades">Cidades e regiões (uma por linha)</label><textarea id="pr-cidades" name="cidades" style="min-height:150px">${esc(c.cidades.join("\n"))}</textarea></div>
+        <div class="campo"><span class="rotulo">Ramos para procurar</span>
+          <div id="pr-categorias" style="display:grid;gap:8px">${c.categorias.map((x) => linhaCategoria(x)).join("")}</div>
+          <div><button type="button" class="btn sm" data-pr-mais>${ic("plus", "sm")}Adicionar ramo</button></div></div>
+        ${Object.entries(GRUPOS_PROSPECCAO).map(([g, nome]) => `<div class="campo"><label for="pr-msg-${g}">Primeira mensagem: ${esc(nome)}${usados.has(g) ? "" : " (nenhum ramo usa)"}</label>
+          <textarea id="pr-msg-${g}" name="msg_${g}" style="min-height:110px">${esc(c.mensagens[g] ?? "")}</textarea></div>`).join("")}
+        <span class="dica">Nas mensagens, {nome} vira o nome da empresa, {cidade} a cidade e {ramo} o ramo buscado.</span>
+        <div class="grade-campos">
+          <div class="campo"><label for="pr-dia">Mensagens por dia (no máximo)</label><input id="pr-dia" name="porDia" type="number" min="1" max="60" value="${c.porDia}"></div>
+          <div class="campo"><label for="pr-min">Intervalo mínimo (min)</label><input id="pr-min" name="intervaloMin" type="number" min="3" max="240" value="${c.intervaloMin}"></div>
+          <div class="campo"><label for="pr-max">Intervalo máximo (min)</label><input id="pr-max" name="intervaloMax" type="number" min="3" max="480" value="${c.intervaloMax}"></div>
+          <div class="campo"><label for="pr-ini">Começa às (h)</label><input id="pr-ini" name="horaInicio" type="number" min="0" max="23" value="${c.horaInicio}"></div>
+          <div class="campo"><label for="pr-fim">Para às (h)</label><input id="pr-fim" name="horaFim" type="number" min="1" max="24" value="${c.horaFim}"></div>
+        </div>
+        <div class="alerta atencao">${ic("alert")}<div>Mensagem para quem nunca falou com o número pode fazer o WhatsApp restringir o número se muita gente bloquear ou denunciar. Comece com poucas por dia (10 a 20), intervalos longos e mensagens curtas e pessoais.</div></div>
+        <div class="acoes"><button class="btn primario" type="submit">${ic("check")}Salvar prospecção</button></div>
+      </form>
+      <div class="cartao formulario" style="gap:10px"><h3>Últimos contatos</h3>
+        ${d.ultimos.length ? d.ultimos.map((p) => {
+          const [cor, rotulo] = SITUACAO_PROSPECTO[p.status] ?? ["", p.status];
+          return `<div class="arquivo" style="flex-wrap:wrap"><span style="white-space:normal;flex:1 1 240px"><b>${esc(p.nome)}</b> <small class="dica">+${esc(p.telefone)}</small><br>
+            <small class="dica">${esc(p.categoria ?? "")} · ${esc(p.cidade ?? "")} · ${p.fonte === "instagram" ? "Instagram" : "Google Maps"}${p.enviado_em ? ` · enviada ${dataHora(p.enviado_em)}` : ""}${p.erro ? ` · ${esc(p.erro)}` : ""}</small></span>
+            <span class="pilula ${cor}">${esc(rotulo)}</span>${p.lead_id ? `<button type="button" class="btn sm" data-abrir-lead="${p.lead_id}">${ic("message", "sm")}Conversa</button>` : ""}</div>`;
+        }).join("") : `<p class="dica">Nenhum contato ainda. Ligue a prospecção: a primeira busca acontece na próxima rodada do horário comercial.</p>`}
+      </div>`;
+  } catch (e) {
+    alvo.innerHTML = `<div class="alerta perigo">${ic("alert")}<div>${esc(e.message)}</div></div>`;
+  }
+}
+
+document.addEventListener("click", (ev) => {
+  const tirar = ev.target.closest("[data-pr-tirar]");
+  if (tirar) { tirar.closest(".pr-cat").outerHTML = ""; return; }
+  if (ev.target.closest("[data-pr-mais]")) $("#pr-categorias").insertAdjacentHTML("beforeend", linhaCategoria({ termo: "", grupo: "frota", fonte: "maps" }));
+  const sinc = ev.target.closest("[data-sincronizar]");
+  if (sinc) sincronizarAgora(sinc.dataset.sincronizar, sinc);
+  const lead = ev.target.closest("[data-abrir-lead]");
+  if (lead) {
+    irPara("conversas");
+    carregarConversas().then(() => abrir(Number(lead.dataset.abrirLead))).catch((e) => avisar(e.message, "perigo"));
+  }
+});
+
+document.addEventListener("submit", async (ev) => {
+  if (ev.target.id !== "form-prospeccao") return;
+  ev.preventDefault();
+  const f = ev.target;
+  const botao = ev.submitter;
+  botao.disabled = true;
+  try {
+    const corpo = {
+      ligada: f.ligada.checked, cidades: f.cidades.value, porDia: f.porDia.value, intervaloMin: f.intervaloMin.value, intervaloMax: f.intervaloMax.value,
+      horaInicio: f.horaInicio.value, horaFim: f.horaFim.value,
+      categorias: $$("#pr-categorias .pr-cat").map((l) => ({ termo: l.querySelector("[data-pr=termo]").value, grupo: l.querySelector("[data-pr=grupo]").value, fonte: l.querySelector("[data-pr=fonte]").value })),
+      mensagens: Object.fromEntries([...f.querySelectorAll("textarea[name^=msg_]")].map((t) => [t.name.slice(4), t.value])),
+    };
+    await api("/api/crm/prospeccao", { method: "PUT", body: JSON.stringify(corpo) });
+    avisar(corpo.ligada ? "Prospecção salva e ligada: começa na próxima rodada do horário comercial" : "Prospecção salva (desligada)");
+    carregarProspeccao();
+  } catch (e) {
+    avisar(e.message, "perigo");
+    botao.disabled = false;
+  }
+});
+
+// ---------- Anúncios na Meta (conta de anúncios do próprio cliente) ----------
+const LUGARES_OESTE_SP = ["Barueri", "Carapicuíba", "Osasco", "Santana de Parnaíba", "Jandira", "Itapevi", "São Roque", "Indaiatuba", "Centro de SP", "Zona Sul de SP", "Zona Oeste de SP"];
+const SITUACAO_ANUNCIO = { ACTIVE: ["ok", "Rodando"], PAUSED: ["", "Pausado"], CAMPAIGN_PAUSED: ["", "Pausado"], ADSET_PAUSED: ["", "Pausado"],
+  IN_PROCESS: ["atencao", "Em análise"], PENDING_REVIEW: ["atencao", "Em análise"], WITH_ISSUES: ["perigo", "Com problema"], DISAPPROVED: ["perigo", "Reprovado"],
+  ARCHIVED: ["", "Arquivado"], DELETED: ["", "Apagado"], APAGADA: ["", "Apagado"], ERRO: ["perigo", "Erro ao ler"] };
+const reais = (v) => `R$ ${Number(v).toLocaleString("pt-BR", { minimumFractionDigits: 2, maximumFractionDigits: 2 })}`;
+const textoPadraoDoAnuncio = (prompt) => /dr\.? ?monitora/i.test(prompt ?? "")
+  ? "🚗 Seu veículo protegido 24h com a DR Monitora, a empresa que mais recupera veículos no Brasil!\n\n✅ Rastreamento 4G em tempo real pelo app\n✅ Equipe própria de pronta resposta contra roubo e furto\n✅ Plano Essencial com guincho, pane seca, chaveiro e troca de pneu 24h\n✅ Sem franquia e sem carência\n\nEntrada de apenas R$ 1,00 e a próxima mensalidade só em janeiro! Chama no WhatsApp e faça sua cotação agora 👇"
+  : "";
+let opcoesMeta = null;
+
+function formConectarMeta(contas = null) {
+  return `<form class="cartao formulario" id="form-meta">
+    <div><h3>Conecte a sua conta de anúncios da Meta</h3><p class="dica">Os anúncios saem da sua conta do Business Manager e são cobrados no cartão dela. Quem clicar cai direto numa conversa no seu WhatsApp, onde a IA atende.</p></div>
+    <ol class="passos-meta">
+      <li>Entre em <b>business.facebook.com</b> → <b>Configurações do negócio</b> → <b>Usuários do sistema</b> e crie um usuário (função Administrador).</li>
+      <li>Em <b>Atribuir ativos</b>, dê a ele a sua <b>conta de anúncios</b> (controle total) e a sua <b>página do Facebook</b>.</li>
+      <li>Clique em <b>Gerar novo token</b>, escolha o app, validade <b>Nunca</b> e marque: ads_management, ads_read, business_management, pages_show_list, pages_read_engagement e pages_manage_ads.</li>
+      <li>Copie o token e cole abaixo. Ele fica guardado criptografado e só serve para a sua conta.</li>
+    </ol>
+    <div class="campo"><label for="meta-token">Token de acesso</label><input id="meta-token" name="token" autocomplete="off" spellcheck="false" placeholder="EAAG..." ${contas ? "disabled" : ""}></div>
+    ${contas ? `<div class="campo"><label for="meta-conta">Qual conta de anúncios usar?</label><select id="meta-conta" name="contaId">${contas.map((c) => `<option value="${esc(c.id)}">${esc(c.nome)} · ${esc(c.moeda)} · ${esc(c.situacao)}</option>`).join("")}</select></div>` : ""}
+    <div class="acoes"><button class="btn primario" type="submit">${ic("check")}${contas ? "Usar esta conta" : "Conectar"}</button></div>
+  </form>`;
+}
+
+async function carregarAnuncios() {
+  const alvo = $("#anuncios");
+  try {
+    const d = await api("/api/crm/anuncios");
+    if (!d.conta.conectado) { alvo.innerHTML = formConectarMeta(); return; }
+    const conta = d.conta;
+    const salvo = JSON.parse(guardado.ler("crm_anuncio") || "{}");
+    const v = (k, padrao = "") => esc(salvo[k] ?? padrao);
+    alvo.innerHTML = `<div class="cartao formulario" style="gap:10px">
+        <div class="acoes" style="justify-content:space-between"><div><h3>Conta de anúncios conectada</h3><p class="dica">${esc(conta.conta.nome)} · ${esc(conta.conta.moeda ?? "")} · conectada por ${esc(conta.usuario ?? "")}</p></div>
+          <button class="btn fantasma sm" type="button" data-meta-sair>${ic("x", "sm")}Desconectar</button></div>
+      </div>
+      <form class="cartao formulario" id="form-anuncio">
+        <div><h3>Novo anúncio no Facebook e no Instagram</h3><p class="dica">Quem clicar cai numa conversa no seu WhatsApp, onde a IA ${esc(eu.agente)} atende. O anúncio já sai publicado (a Meta revisa antes de começar a mostrar).</p></div>
+        <div class="grade-campos">
+          <div class="campo"><label for="an-nome">Nome da campanha (só para você)</label><input id="an-nome" name="nome" maxlength="120" value="${v("nome", `${eu.agente} · WhatsApp`)}"></div>
+          <div class="campo"><label for="an-pagina">Página do Facebook que assina</label>
+            <select id="an-pagina" name="paginaId" required>${conta.paginas.length ? conta.paginas.map((p) => `<option value="${esc(p.id)}" ${salvo.paginaId === p.id ? "selected" : ""}>${esc(p.nome)}${p.instagram ? ` · Instagram @${esc(p.instagram)}` : ""}</option>`).join("") : `<option value="">Nenhuma página: dê acesso à página para o usuário do sistema</option>`}</select></div>
+        </div>
+        <div class="campo"><span class="rotulo">Quando clicar, a pessoa vai para</span>
+          <label class="opcao"><input type="radio" name="destino" value="whatsapp" ${salvo.destino !== "link" ? "checked" : ""}><span><b>Conversa no WhatsApp da página</b><small class="dica">Botão "Enviar mensagem". A Meta procura quem mais conversa. O WhatsApp precisa estar ligado à página do Facebook (na página: Configurações → WhatsApp).</small></span></label>
+          <label class="opcao"><input type="radio" name="destino" value="link" ${salvo.destino === "link" ? "checked" : ""}><span><b>Link do WhatsApp (wa.me)</b><small class="dica">Se a página não tem WhatsApp ligado: o anúncio abre o número abaixo.</small></span></label>
+        </div>
+        <div class="campo" style="max-width:360px"><label for="an-wa">Seu WhatsApp (com 55 e DDD)</label><input id="an-wa" name="whatsapp" inputmode="numeric" placeholder="5511999998888" value="${v("whatsapp", d.whatsapp ?? "")}"></div>
+        <div class="campo"><label for="an-imagem">Imagem do anúncio (JPG ou PNG, de preferência quadrada)</label><input id="an-imagem" type="file" accept="image/jpeg,image/png" required>
+          <img id="an-previa" alt="" hidden style="max-width:260px;border-radius:12px;border:1px solid var(--border)"></div>
+        <div class="campo"><label for="an-texto">Texto do anúncio</label><textarea id="an-texto" name="texto" required style="min-height:160px">${v("texto", textoPadraoDoAnuncio(d.prompt))}</textarea></div>
+        <div class="campo" style="max-width:480px"><label for="an-titulo">Título (opcional, aparece embaixo da imagem)</label><input id="an-titulo" name="titulo" maxlength="120" value="${v("titulo", "Faça sua cotação no WhatsApp")}"></div>
+        <div class="campo"><label for="an-lugares">Onde mostrar (um lugar por linha: cidade, ou Centro de SP, Zona Sul de SP, Zona Oeste de SP)</label>
+          <textarea id="an-lugares" name="lugares" style="min-height:140px" required>${v("lugares", LUGARES_OESTE_SP.join("\n"))}</textarea>
+          <div><button type="button" class="btn sm" data-an-lugares>${ic("pin", "sm")}Osasco e região + Centro, Zona Sul e Zona Oeste de SP</button></div></div>
+        <div class="grade-campos">
+          <div class="campo"><label for="an-orc">Orçamento por dia (R$)</label><input id="an-orc" name="orcamentoDiario" type="number" min="6" step="0.01" required value="${v("orcamentoDiario", "10")}"></div>
+          <div class="campo"><label for="an-dias">Por quantos dias</label><input id="an-dias" name="dias" type="number" min="1" max="90" required value="${v("dias", "5")}"></div>
+          <div class="campo"><label for="an-idade1">Idade mínima</label><input id="an-idade1" name="idadeMin" type="number" min="18" max="65" value="${v("idadeMin", "21")}"></div>
+          <div class="campo"><label for="an-idade2">Idade máxima</label><input id="an-idade2" name="idadeMax" type="number" min="18" max="65" value="${v("idadeMax", "65")}"></div>
+        </div>
+        <p class="dica" id="an-total"></p>
+        <div class="acoes"><button class="btn primario" type="submit">${ic("send")}Criar e publicar anúncio</button></div>
+      </form>
+      <div class="cartao formulario" style="gap:10px"><h3>Seus anúncios</h3>
+        ${d.campanhas.length ? d.campanhas.map((c) => {
+          const [cor, rotulo] = SITUACAO_ANUNCIO[c.situacao] ?? ["", c.situacao ?? "—"];
+          const rodando = c.situacao === "ACTIVE";
+          return `<div class="arquivo" style="flex-wrap:wrap;align-items:flex-start"><span style="white-space:normal;flex:1 1 260px"><b>${esc(c.nome)}</b><br>
+            <small class="dica">${reais(c.orcamentoDiario)} por dia · ${dataHora(c.inicio)} até ${dataHora(c.fim)} · ${esc((c.lugares ?? []).join(", "))}</small>
+            ${c.gasto != null ? `<br><small class="dica">Gasto ${reais(c.gasto)} · ${Number(c.alcance).toLocaleString("pt-BR")} pessoas alcançadas · ${c.cliques} cliques · <b>${c.conversas} conversas iniciadas</b></small>` : ""}
+            ${c.naoAchados?.length ? `<br><small class="dica">Não encontrados na Meta: ${esc(c.naoAchados.join(", "))}</small>` : ""}${c.erro ? `<br><small class="dica">${esc(c.erro)}</small>` : ""}</span>
+            <span class="pilula ${cor}">${esc(rotulo)}</span>
+            ${["APAGADA", "DELETED", "ARCHIVED"].includes(c.situacao) ? "" : `<button type="button" class="btn sm" data-an-situacao="${esc(c.id)}" data-ativa="${rodando ? "0" : "1"}">${rodando ? "Pausar" : "Ativar"}</button>`}
+            <a class="btn fantasma sm" target="_blank" rel="noopener" href="https://adsmanager.facebook.com/adsmanager/manage/campaigns?act=${esc(String(c.conta ?? "").replace("act_", ""))}&selected_campaign_ids=${esc(c.id)}">Gerenciador</a></div>`;
+        }).join("") : `<p class="dica">Nenhum anúncio criado por aqui ainda.</p>`}
+      </div>`;
+    atualizarTotalDoAnuncio();
+  } catch (e) {
+    alvo.innerHTML = `<div class="alerta perigo">${ic("alert")}<div>${esc(e.message)}</div></div>`;
+  }
+}
+
+function atualizarTotalDoAnuncio() {
+  const f = $("#form-anuncio");
+  if (!f) return;
+  const total = Number(f.orcamentoDiario.value) * Number(f.dias.value);
+  $("#an-total").textContent = total > 0 ? `Gasto máximo: ${reais(total)} (${reais(f.orcamentoDiario.value)} por dia durante ${f.dias.value} dias), cobrado pela Meta no cartão da sua conta de anúncios.` : "";
+}
+
+/** A imagem escolhida, reduzida para no máximo 1440 px (JPG), em base64. */
+function imagemDoAnuncio(arquivo) {
+  return new Promise((ok, falha) => {
+    const img = new Image();
+    img.onload = () => {
+      const escala = Math.min(1, 1440 / Math.max(img.width, img.height));
+      const c = document.createElement("canvas");
+      c.width = Math.round(img.width * escala);
+      c.height = Math.round(img.height * escala);
+      c.getContext("2d").drawImage(img, 0, 0, c.width, c.height);
+      URL.revokeObjectURL(img.src);
+      ok(c.toDataURL("image/jpeg", 0.9));
+    };
+    img.onerror = () => falha(new Error("Não deu para ler a imagem"));
+    img.src = URL.createObjectURL(arquivo);
+  });
+}
+
+document.addEventListener("input", (ev) => { if (ev.target.closest("#form-anuncio")) atualizarTotalDoAnuncio(); });
+document.addEventListener("change", (ev) => {
+  if (ev.target.id === "an-imagem" && ev.target.files[0]) {
+    const p = $("#an-previa");
+    p.src = URL.createObjectURL(ev.target.files[0]);
+    p.hidden = false;
+  }
+});
+document.addEventListener("click", async (ev) => {
+  const el = ev.target.closest("[data-an-lugares],[data-an-situacao],[data-meta-sair]");
+  if (!el) return;
+  if (el.dataset.anLugares !== undefined) { $("#an-lugares").value = LUGARES_OESTE_SP.join("\n"); return; }
+  if (el.dataset.metaSair !== undefined) {
+    if (!confirm("Desconectar a conta de anúncios? Os anúncios que já estão rodando continuam na Meta.")) return;
+    await api("/api/crm/anuncios/conta", { method: "DELETE" }).catch((e) => avisar(e.message, "perigo"));
+    return carregarAnuncios();
+  }
+  el.disabled = true;
+  try {
+    await post(`/api/crm/anuncios/${el.dataset.anSituacao}/situacao`, { ativa: el.dataset.ativa === "1" });
+    avisar(el.dataset.ativa === "1" ? "Anúncio ativado" : "Anúncio pausado");
+  } catch (e) {
+    avisar(e.message, "perigo");
+  }
+  carregarAnuncios();
+});
+document.addEventListener("submit", async (ev) => {
+  if (ev.target.id === "form-meta") {
+    ev.preventDefault();
+    const f = ev.target;
+    const botao = ev.submitter;
+    botao.disabled = true;
+    try {
+      const token = f.token.value.trim() || opcoesMeta?.token;
+      const r = await post("/api/crm/anuncios/conectar", { token, contaId: f.contaId?.value });
+      if (r.escolherConta) {
+        opcoesMeta = { token };
+        $("#anuncios").innerHTML = formConectarMeta(r.contas);
+        return;
+      }
+      opcoesMeta = null;
+      avisar("Conta de anúncios conectada");
+      carregarAnuncios();
+    } catch (e) {
+      avisar(e.message, "perigo");
+      botao.disabled = false;
+    }
+    return;
+  }
+  if (ev.target.id !== "form-anuncio") return;
+  ev.preventDefault();
+  const f = ev.target;
+  const corpo = Object.fromEntries(new FormData(f));
+  const total = Number(corpo.orcamentoDiario) * Number(corpo.dias);
+  if (!confirm(`Publicar o anúncio "${corpo.nome}"?\n\nGasto máximo: ${reais(total)} (${reais(corpo.orcamentoDiario)} por dia, ${corpo.dias} dias), cobrado pela Meta no cartão da sua conta de anúncios.`)) return;
+  const botao = ev.submitter;
+  botao.disabled = true;
+  try {
+    guardado.gravar("crm_anuncio", JSON.stringify(corpo));
+    corpo.imagem = await imagemDoAnuncio($("#an-imagem").files[0]);
+    const { campanha } = await post("/api/crm/anuncios", corpo);
+    avisar(`Anúncio publicado em ${campanha.lugares.length} lugares${campanha.naoAchados.length ? ` (não achei: ${campanha.naoAchados.join(", ")})` : ""}. A Meta revisa antes de começar a mostrar.`);
+    carregarAnuncios();
+  } catch (e) {
+    avisar(e.message, "perigo");
+    botao.disabled = false;
+  }
 });
 
 // ---------- Cliques ----------

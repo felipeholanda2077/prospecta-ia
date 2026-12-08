@@ -91,7 +91,7 @@ export const app = express();
 app.set("trust proxy", true);
 // Guarda o corpo bruto: a assinatura do webhook do WhatsApp é calculada sobre ele.
 // A imagem do anúncio da Meta vem em base64 no corpo: só essa rota aceita corpo maior.
-app.use("/api/meta-ads/anuncios", express.json({ limit: "4mb" }));
+app.use(["/api/meta-ads/anuncios", "/api/crm/anuncios"], express.json({ limit: "4mb" }));
 app.use(express.json({ limit: "1mb", verify: (req, res, buf) => (req.corpoBruto = buf) }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -928,6 +928,38 @@ const perfilDoAgente = async (a) => ({
   max_respostas: a.max_respostas, ligado: a.ligado,
   numeros: await Promise.all(a.numeros.map(async (id) => (await uazap.numero(id))?.nome ?? "número removido")),
 });
+// Sincronizar: puxa as conversas que já estão no WhatsApp do agente e para a IA onde ele já atendeu pelo celular.
+app.get("/api/crm/sincronizar", rotaCrm(async (req) => ({ sincronizacao: await sincronizar.andamentoDaSincronizacao(req.crm.agente.id) })));
+app.post("/api/crm/sincronizar", rotaCrm(async (req) =>
+  sincronizar.sincronizarAgente(req.crm.agente.id, { recomecar: req.body?.recomecar === true })));
+
+// Prospecção do agente, pelo próprio cliente.
+app.get("/api/crm/prospeccao", rotaCrm((req) => prospeccaoAgente.painel(req.crm.agente.id)));
+app.put("/api/crm/prospeccao", rotaCrm(async (req) => {
+  await prospeccaoAgente.salvarConfig(req.crm.agente.id, req.body ?? {});
+  return prospeccaoAgente.painel(req.crm.agente.id);
+}));
+
+// Anúncios na Meta com a conta de anúncios do próprio cliente (nunca a da FluxDeck).
+const donoMeta = (req) => ({ dono: req.crm.agente.id });
+app.get("/api/crm/anuncios", rotaCrm(async (req) => {
+  const conta = await metaAds.estado(donoMeta(req));
+  const campanhas = conta.conectado ? await metaAds.campanhas(donoMeta(req)) : [];
+  const numero = numeroDoCrm(req);
+  const telefone = numero ? (await uazap.status(numero).catch(() => ({}))).numero ?? null : null;
+  return { conta, campanhas, whatsapp: telefone, prompt: req.crm.agente.prompt.slice(0, 4000) };
+}));
+app.post("/api/crm/anuncios/conectar", rotaCrm((req) =>
+  metaAds.conectar({ token: req.body?.token, contaId: req.body?.contaId }, donoMeta(req))));
+app.delete("/api/crm/anuncios/conta", rotaCrm(async (req) => {
+  await metaAds.desconectar(donoMeta(req));
+  return { ok: true };
+}));
+app.post("/api/crm/anuncios", rotaCrm(async (req) =>
+  ({ campanha: await metaAds.criarAnuncio({ ...(req.body ?? {}), agenteId: req.crm.agente.id }, donoMeta(req)) })));
+app.post("/api/crm/anuncios/:id/situacao", rotaCrm((req) =>
+  metaAds.mudarSituacao(req.params.id, req.body?.ativa === true, donoMeta(req))));
+
 app.get("/api/crm/perfil", rotaCrm((req) => perfilDoAgente(req.crm.agente)));
 app.put("/api/crm/perfil", rotaCrm(async (req) => {
   const b = req.body ?? {};

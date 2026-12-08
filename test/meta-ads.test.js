@@ -106,3 +106,21 @@ test("meta ads: destino link leva para wa.me e otimiza para cliques", async () =
   assert.equal(criativo.link_data.link, "https://wa.me/5511988887777");
   assert.equal(chamadas.find((x) => x.caminho === "act_123/adsets").params.optimization_goal, "LINK_CLICKS");
 });
+
+test("meta ads: a conta que o cliente conecta pelo CRM é só dele e não usa a da FluxDeck", async () => {
+  const { buscar } = metaFalsa({ contas: [{ account_id: "999", name: "Conta do Bruno", currency: "BRL", account_status: 1 }] });
+  // Sem conectar, o agente não usa a conta da FluxDeck (que está conectada nos outros testes).
+  assert.equal((await meta.estado({ buscar, dono: 5 })).conectado, false);
+  await assert.rejects(meta.criarAnuncio(DADOS, { buscar, dono: 5 }), /Conecte a conta/);
+  const s = await meta.conectar({ token: TOKEN }, { buscar, dono: 5 });
+  assert.equal(s.conta.nome, "Conta do Bruno");
+  assert.equal((await meta.estado({ buscar, comPaginas: false })).conta.nome, "DR Monitora"); // a da FluxDeck não mudou
+  const c = await meta.criarAnuncio({ ...DADOS, agenteId: 5 }, { buscar, dono: 5 });
+  assert.equal(c.conta, "act_999");
+  assert.equal((await meta.campanhas({ buscar, dono: 5 })).length, 1);
+  assert.ok(!(await meta.campanhas({ buscar })).some((x) => x.conta === "act_999"));
+  await assert.rejects(meta.mudarSituacao(c.id, false, { buscar, dono: 6 }), /Conecte a conta/); // outro agente não mexe
+  await meta.desconectar({ dono: 5 });
+  assert.equal((await meta.estado({ buscar, dono: 5 })).conectado, false);
+  assert.equal((await meta.estado({ buscar, comPaginas: false })).conectado, true);
+});
