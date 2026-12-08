@@ -293,6 +293,81 @@ export async function buscarMensagens(numeroId, { horas = 6, remoteJid, limite =
     .sort((a, b) => b.messageTimestamp - a.messageTimestamp);
 }
 
+// ---------- Sincronização: as conversas que já estão no WhatsApp do número ----------
+
+const emSegundos = (t) => (Number(t) > 1e11 ? Math.floor(Number(t) / 1000) : Number(t) || 0);
+
+/** Telefone (só dígitos) de uma conversa da UAZap, ou null (grupo, ou @lid sem telefone). */
+export function telefoneDaConversa(c) {
+  if (c?.wa_isGroup || /@g\.us$/.test(String(c?.wa_chatid ?? ""))) return null;
+  const jid = [c?.wa_chatid, c?.chatid, c?.id].find((j) => /@s\.whatsapp\.net$/.test(String(j ?? "")));
+  const digitos = String(jid ? jid.split("@")[0].split(":")[0] : c?.phone ?? "").replace(/\D/g, "");
+  return digitos.length >= 10 ? digitos : null;
+}
+
+/**
+ * Uma página das conversas do número (mais recentes primeiro, sem grupos): { conversas, total }.
+ * Cada conversa: { chatid, telefone, nome, ultima }.
+ */
+export async function listarConversas(numeroId, { limite = 25, deslocamento = 0 } = {}) {
+  const dados = await chamar(numeroId, "/chat/find", {
+    method: "POST",
+    corpo: { operator: "AND", sort: "-wa_lastMsgTimestamp", limit: limite, offset: deslocamento, wa_isGroup: false },
+  });
+  const lista = Array.isArray(dados) ? dados : dados?.chats ?? dados?.data ?? [];
+  const total = Number(dados?.pagination?.totalRecords ?? dados?.pagination?.total ?? dados?.total) || null;
+  return {
+    total,
+    vieram: lista.length,
+    conversas: lista
+      .map((c) => ({
+        chatid: String(c.wa_chatid ?? c.chatid ?? c.id ?? ""),
+        telefone: telefoneDaConversa(c),
+        nome: String(c.wa_contactName || c.wa_name || c.name || c.lead_name || "").trim() || null,
+        ultima: emSegundos(c.wa_lastMsgTimestamp),
+      }))
+      .filter((c) => c.chatid && c.telefone),
+  };
+}
+
+const ROTULO_DA_MIDIA = [
+  [/audio|ptt/i, "[áudio]"], [/image|sticker/i, "[imagem]"], [/video/i, "[vídeo]"], [/document/i, "[documento]"],
+  [/location/i, "[localização]"], [/contact|vcard/i, "[contato]"],
+];
+
+/**
+ * As mensagens de uma conversa, da mais antiga para a mais nova: { id, deMim, humano, texto, quando }.
+ * `humano`: enviada pelo número sem ser pela API, ou seja, por alguém no celular ou no WhatsApp Web.
+ */
+export async function mensagensDaConversa(numeroId, chatid, { limite = 60 } = {}) {
+  const dados = await chamar(numeroId, "/message/find", { method: "POST", corpo: { chatid, limit: limite } });
+  return (dados?.messages ?? (Array.isArray(dados) ? dados : []))
+    .map((m) => {
+      const tipo = `${m.messageType ?? ""} ${m.mediaType ?? ""}`;
+      const texto = String(m.text ?? "").trim() || ROTULO_DA_MIDIA.find(([re]) => re.test(tipo))?.[1] || "";
+      return {
+        id: String(m.messageid ?? m.id ?? ""), deMim: Boolean(m.fromMe), humano: Boolean(m.fromMe) && !m.wasSentByApi,
+        texto, quando: emSegundos(m.messageTimestamp) * 1000,
+      };
+    })
+    .filter((m) => m.id && m.texto && m.quando)
+    .sort((a, b) => a.quando - b.quando);
+}
+
+/**
+ * Mensagem que você mandou pelo celular (ou WhatsApp Web) num número conectado, vinda pelo webhook:
+ * { id, para, texto, quando }, ou null para o resto.
+ */
+export function extrairEnvioHumanoUazap(payload) {
+  if (payload?.EventType !== "messages") return null;
+  const m = payload.message;
+  if (!m?.fromMe || m.wasSentByApi || m.isGroup) return null;
+  const para = telefoneDaConversa({ wa_chatid: m.chatid, phone: payload.chat?.phone, wa_isGroup: m.isGroup })
+    ?? telefoneDaConversa({ wa_chatid: payload.chat?.wa_chatid });
+  if (!para) return null;
+  return { id: String(m.messageid ?? m.id ?? ""), para, texto: String(m.text ?? "").trim(), quando: emSegundos(m.messageTimestamp) * 1000 || Date.now() };
+}
+
 /** Aponta o webhook da instância para este sistema (só mensagens recebidas de contatos). */
 export async function configurarWebhook(id) {
   const n = id ? await numero(id) : (await numeros())[0];
@@ -304,8 +379,9 @@ export async function configurarWebhook(id) {
       enabled: true,
       url: destino,
       events: ["messages"],
-      // wasSentByApi evita loop com as nossas próprias mensagens.
-      excludeMessages: ["wasSentByApi", "fromMeYes", "isGroupYes"],
+      // wasSentByApi evita loop com as nossas próprias mensagens. As que você manda pelo celular (fromMe sem
+      // wasSentByApi) chegam: no número de um agente, elas param a IA daquela conversa (atendimento humano).
+      excludeMessages: ["wasSentByApi", "isGroupYes"],
     },
   });
   return destino;

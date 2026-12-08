@@ -3,12 +3,13 @@ import { config } from "../config.js";
 import * as db from "../db.js";
 import { variantesWhatsappBR } from "../analise/telefone.js";
 import { registrarResposta } from "./processar.js";
-import { extrairMensagemUazap, buscarMensagens as buscarMensagensUazap, baixarAudio as baixarAudioUazap, PRINCIPAL } from "../envio/uazap.js";
+import { extrairMensagemUazap, extrairEnvioHumanoUazap, buscarMensagens as buscarMensagensUazap, baixarAudio as baixarAudioUazap, PRINCIPAL } from "../envio/uazap.js";
 import { extrairMensagemEvolution, baixarAudio } from "../envio/evolution.js";
 import { transcrever } from "../ia/transcricao.js";
 import { extrairContatosVcard } from "./indicacao.js";
 import { avaliarContato, leadDoContato } from "./contatoNovo.js";
 import { agenteDoNumero } from "./agentes.js";
+import { registrarEnvioHumano } from "./sincronizarWhatsapp.js";
 
 /** Confere o cabeçalho X-Hub-Signature-256 enviado pela Meta. */
 export function assinaturaValida(corpoBruto, cabecalho, segredo) {
@@ -101,7 +102,14 @@ export async function processarWebhookWhatsapp(payload, campanha) {
  * Respostas que chegam pelo webhook da UAZap; `numeroId` é o número que recebeu a mensagem. Como na Evolution,
  * contato novo é avaliado: quem chamou por conta própria e é cliente entra, e conversa pessoal fica de fora.
  */
-export function processarWebhookUazap(payload, campanha, numeroId = null, opcoes = {}) {
+export async function processarWebhookUazap(payload, campanha, numeroId = null, opcoes = {}) {
+  // Você respondeu pelo celular num número de agente: a conversa passa a ser sua e a IA para nela.
+  const envio = extrairEnvioHumanoUazap(payload);
+  if (envio) {
+    const agente = await agenteDoNumero(numeroId);
+    if (agente) await registrarEnvioHumano(agente, numeroId, envio);
+    return 0;
+  }
   return registrarMensagemWhatsappWeb(extrairMensagemUazap(payload), campanha, (m) => baixarAudioUazap(numeroId, m), {
     numeroId, avaliarNovo: avaliarContato, buscar: (filtro) => buscarMensagensUazap(numeroId, filtro), ...opcoes,
   });

@@ -73,6 +73,7 @@ import { dashboardDoPainel } from "./dashboard.js";
 import { metaDoMes, salvarMetaDoMes } from "./vendas/metaDoMes.js";
 import * as agentes from "./respostas/agentes.js";
 import * as crm from "./respostas/crmAgente.js";
+import * as sincronizar from "./respostas/sincronizarWhatsapp.js";
 import { previaDoFollowup, previsaoDoFollowup, registrosDeFollowup } from "./respostas/followup.js";
 import { fotoDoLead } from "./respostas/fotos.js";
 import { enviarParaNumero, rascunhoParaNumero } from "./respostas/conversarComNumero.js";
@@ -2830,8 +2831,13 @@ app.get("/api/agentes/:id", comErro(async (req) => {
   const conversas = (await conversasAvaliadas()).filter((c) => c.agente_id === a.id)
     .map((c) => ({ ...c, agente: agentes.andamentoDoAgente(c) }));
   const porEstado = Object.fromEntries(Object.keys(agentes.ANDAMENTOS).map((k) => [k, conversas.filter((c) => c.agente.estado === k).length]));
-  return { agente: await agenteNoPainel(a, { completo: true }), conversas, porEstado };
+  return { agente: await agenteNoPainel(a, { completo: true }), conversas, porEstado, sincronizacao: await sincronizar.andamentoDaSincronizacao(a.id) };
 }));
+
+// Puxa as conversas que já estão no WhatsApp do agente e para a IA onde você já atendeu pelo celular.
+// Cada chamada roda um pedaço (a Vercel corta em poucos minutos): o painel chama de novo até `acabou`.
+app.post("/api/agentes/:id/sincronizar", comErro(async (req) =>
+  sincronizar.sincronizarAgente(Number(req.params.id), { recomecar: req.body?.recomecar === true })));
 
 app.post("/api/agentes/:id/arquivos", comErro(async (req) => {
   await agentes.adicionarArquivo(Number(req.params.id), req.body?.nome, req.body?.texto);

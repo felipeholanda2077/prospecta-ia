@@ -8945,7 +8945,7 @@ function desenharAgente() {
     </div>
     <div class="ig-painel" data-ag-painel="acompanhar" ${abaAgente === "acompanhar" ? "" : "hidden"}>${htmlAcompanhamento()}</div>
     <div data-ag-painel="treinamento" ${abaAgente === "treinamento" ? "" : "hidden"}>${formularioAgente(a)}</div>
-    <div data-ag-painel="whatsapp" style="display:grid;gap:16px" ${abaAgente === "whatsapp" ? "" : "hidden"}>${formularioNumero(a)}${htmlCrmExterno(a)}</div>
+    <div data-ag-painel="whatsapp" style="display:grid;gap:16px" ${abaAgente === "whatsapp" ? "" : "hidden"}>${formularioNumero(a)}${htmlSincronizar(a)}${htmlCrmExterno(a)}</div>
   </div>`;
 }
 
@@ -9049,6 +9049,23 @@ function formularioNumero(a) {
   </form>`;
 }
 
+/** Sincronização: as conversas que já estão no WhatsApp do agente entram no CRM, e onde você já atendeu a IA fica parada. */
+function htmlSincronizar(a) {
+  const s = detalheAgente?.sincronizacao;
+  const resumo = !s ? "Ainda não sincronizado."
+    : s.acabou ? `Última sincronização em ${dataHora(s.fim)}: ${s.conversas} conversas lidas, ${s.novas} novas no CRM, ${s.importadas} mensagens importadas e ${s.pausadas} com a IA parada porque você já tinha atendido.${s.erros ? ` ${s.erros} conversas deram erro (${esc(s.ultimoErro ?? "")}).` : ""}`
+    : `Sincronização pela metade: ${s.conversas} conversas lidas até agora. Clique para continuar.`;
+  return `<div class="cartao cartao-corpo" style="display:grid;gap:12px">
+    <div><h3 style="margin:0">Sincronizar conversas do WhatsApp</h3>
+      <p class="muted" style="margin:4px 0 0">Puxa as conversas que já estão no número do agente (as últimas 60 mensagens de cada uma) para o CRM. Onde você já respondeu pelo celular, a IA fica parada e a conversa é sua; nas outras, o agente segue atendendo as mensagens novas. Depois disso, sempre que você responder alguém pelo celular, a IA para naquela conversa sozinha.</p></div>
+    <p class="muted" style="margin:0;font-size:13px" id="ag-sync-resumo">${resumo}</p>
+    <div style="display:flex;gap:8px;flex-wrap:wrap">
+      <button type="button" class="btn primario sm" data-ag-sincronizar="${s && !s.acabou ? "continuar" : "inicio"}" ${a.numeros.length ? "" : "disabled"}>${ic("refresh", "sm")}${s && !s.acabou ? "Continuar sincronização" : s ? "Sincronizar de novo" : "Sincronizar agora"}</button>
+      ${a.numeros.length ? "" : `<span class="muted" style="font-size:13px">Escolha o número do agente primeiro.</span>`}
+    </div>
+  </div>`;
+}
+
 /** O CRM externo do agente: o link e os logins de quem acompanha as conversas dele (o dono do agente). */
 function htmlCrmExterno(a) {
   return `<div class="cartao cartao-corpo" style="display:grid;gap:14px">
@@ -9088,9 +9105,26 @@ function htmlArquivosAgente(arquivos) {
 }
 
 $("#view-agentes").addEventListener("click", async (ev) => {
-  const el = ev.target.closest("[data-ag-desenho],[data-ag-novo],[data-ag-abrir],[data-ag-voltar],[data-ag-aba],[data-ag-filtro],[data-ag-fechou],[data-ag-excluir],[data-ag-tirar-arquivo],[data-abrir-conversa],[data-ag-copiar],[data-ag-gerar-senha],[data-ag-tirar-acesso]");
+  const el = ev.target.closest("[data-ag-desenho],[data-ag-novo],[data-ag-abrir],[data-ag-voltar],[data-ag-aba],[data-ag-filtro],[data-ag-fechou],[data-ag-excluir],[data-ag-tirar-arquivo],[data-abrir-conversa],[data-ag-copiar],[data-ag-gerar-senha],[data-ag-tirar-acesso],[data-ag-sincronizar]");
   if (!el) return;
   const d = el.dataset;
+  if (d.agSincronizar) {
+    el.disabled = true;
+    const agente = agenteAberto;
+    try {
+      let r = null;
+      do {
+        r = await post(`/api/agentes/${agente}/sincronizar`, { recomecar: !r && d.agSincronizar === "inicio" });
+        const alvo = $("#ag-sync-resumo");
+        if (alvo) alvo.textContent = `Sincronizando… ${r.conversas}${r.total ? ` de ${r.total}` : ""} conversas lidas, ${r.pausadas} com a IA parada.`;
+      } while (!r.acabou && agenteAberto === agente);
+      avisar(`Sincronizado: ${r.conversas} conversas, ${r.pausadas} com a IA parada porque você já atendeu`, "ok", 7000);
+    } catch (e) {
+      avisar(e.message, "perigo");
+    }
+    if (agenteAberto === agente) return abrirAgente(agente);
+    return;
+  }
   if (d.agDesenho) {
     $("#form-agente").avatar.value = d.agDesenho;
     $$("[data-ag-desenho]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.agDesenho === d.agDesenho)));

@@ -1581,6 +1581,37 @@ export async function leadDoAgente(agenteId, telefones) {
   );
 }
 
+/**
+ * Mensagem recebida que veio da sincronização do WhatsApp (o histórico que já estava no celular): entra lida, com a
+ * data real e sem passar pela IA. Retorna o id, ou null se ela já estava registrada.
+ */
+export async function importarRecebida({ lead_id, origem_id, de, texto, quando }) {
+  const linha = await um(
+    `INSERT INTO respostas (lead_id, canal, origem_id, de, texto, classificacao, resumo, lida, recebida_em)
+     VALUES ($1, 'whatsapp', $2, $3, $4, 'outro', 'Importada do WhatsApp (sincronização)', true, $5)
+     ON CONFLICT (origem_id) DO NOTHING RETURNING id`,
+    [lead_id, origem_id, de, texto, new Date(quando).toISOString()]
+  );
+  return linha?.id ?? null;
+}
+
+/**
+ * Mensagem enviada pelo número (por você no celular ou por outro sistema) que veio da sincronização. Não entra de
+ * novo se o id dela já existe, nem se o sistema já tinha mandado o mesmo texto para essa conversa.
+ */
+export async function importarEnviada({ lead_id, destino, corpo, quando, message_id, numero_wa = null }) {
+  const existe = await um(
+    `SELECT 1 AS x FROM mensagens WHERE lead_id = $1 AND (message_id = $2 OR (corpo = $3 AND status = 'enviada')) LIMIT 1`,
+    [lead_id, message_id, corpo]
+  );
+  if (existe) return null;
+  return (await um(
+    `INSERT INTO mensagens (lead_id, canal, destino, corpo, status, tipo, etapa, message_id, enviada_em, numero_wa)
+     VALUES ($1, 'whatsapp', $2, $3, 'enviada', 'importada', 0, $4, $5, $6) RETURNING id`,
+    [lead_id, normalizarContato(destino), corpo, message_id, new Date(quando).toISOString(), numero_wa]
+  )).id;
+}
+
 /** Números de um agente, lidos um por vez (em sequência, para não pesar no banco). */
 export async function numerosDoAgente(agenteId) {
   const n = async (sql) => (await um(sql, [agenteId])).n;
