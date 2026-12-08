@@ -74,6 +74,7 @@ import { metaDoMes, salvarMetaDoMes } from "./vendas/metaDoMes.js";
 import * as agentes from "./respostas/agentes.js";
 import * as crm from "./respostas/crmAgente.js";
 import * as sincronizar from "./respostas/sincronizarWhatsapp.js";
+import * as metaAds from "./vendas/metaAds.js";
 import { previaDoFollowup, previsaoDoFollowup, registrosDeFollowup } from "./respostas/followup.js";
 import { fotoDoLead } from "./respostas/fotos.js";
 import { enviarParaNumero, rascunhoParaNumero } from "./respostas/conversarComNumero.js";
@@ -86,6 +87,8 @@ import { dadosDoMapa, localizarEmpresas } from "./vendas/mapaClientes.js";
 export const app = express();
 app.set("trust proxy", true);
 // Guarda o corpo bruto: a assinatura do webhook do WhatsApp é calculada sobre ele.
+// A imagem do anúncio da Meta vem em base64 no corpo: só essa rota aceita corpo maior.
+app.use("/api/meta-ads/anuncios", express.json({ limit: "4mb" }));
 app.use(express.json({ limit: "1mb", verify: (req, res, buf) => (req.corpoBruto = buf) }));
 app.use(express.urlencoded({ extended: false }));
 
@@ -2858,6 +2861,17 @@ app.delete("/api/agentes/:id/acessos/:acesso", comErro(async (req) => {
   await db.excluirAcessoDoCrm(Number(req.params.id), Number(req.params.acesso));
   return { acessos: await db.acessosDoAgente(Number(req.params.id)) };
 }));
+
+// ---------- Anúncios pagos na Meta (conta de anúncios do Business Manager) ----------
+app.get("/api/meta-ads", comErro(async () => metaAds.estado()));
+app.post("/api/meta-ads/conectar", comErro(async (req) => metaAds.conectar({ token: req.body?.token, contaId: req.body?.contaId })));
+app.delete("/api/meta-ads", comErro(async () => {
+  await metaAds.desconectar();
+  return { ok: true };
+}));
+app.get("/api/meta-ads/anuncios", comErro(async (req) => ({ campanhas: await metaAds.campanhas({ agenteId: req.query.agente ?? null }) })));
+app.post("/api/meta-ads/anuncios", comErro(async (req) => ({ campanha: await metaAds.criarAnuncio(req.body ?? {}) })));
+app.post("/api/meta-ads/anuncios/:id/situacao", comErro(async (req) => metaAds.mudarSituacao(req.params.id, req.body?.ativa === true)));
 
 // Conversa de agente que virou venda (ou que volta a ficar aberta).
 app.post("/api/agentes/conversas/:leadId/fechou", comErro(async (req) => {
