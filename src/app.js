@@ -75,6 +75,7 @@ import * as agentes from "./respostas/agentes.js";
 import * as crm from "./respostas/crmAgente.js";
 import * as sincronizar from "./respostas/sincronizarWhatsapp.js";
 import * as metaAds from "./vendas/metaAds.js";
+import * as prospeccaoAgente from "./respostas/prospeccaoAgente.js";
 import { previaDoFollowup, previsaoDoFollowup, registrosDeFollowup } from "./respostas/followup.js";
 import { fotoDoLead } from "./respostas/fotos.js";
 import { enviarParaNumero, rascunhoParaNumero } from "./respostas/conversarComNumero.js";
@@ -2860,6 +2861,13 @@ app.post("/api/agentes/:id/acessos", comErro(async (req) => {
 app.delete("/api/agentes/:id/acessos/:acesso", comErro(async (req) => {
   await db.excluirAcessoDoCrm(Number(req.params.id), Number(req.params.acesso));
   return { acessos: await db.acessosDoAgente(Number(req.params.id)) };
+}));
+
+// Prospecção do agente: procura empresas e perfis para o cliente dele e manda a primeira mensagem pelo número do agente.
+app.get("/api/agentes/:id/prospeccao", comErro(async (req) => prospeccaoAgente.painel(Number(req.params.id))));
+app.put("/api/agentes/:id/prospeccao", comErro(async (req) => {
+  await prospeccaoAgente.salvarConfig(Number(req.params.id), req.body ?? {});
+  return prospeccaoAgente.painel(Number(req.params.id));
 }));
 
 // ---------- Anúncios pagos na Meta (conta de anúncios do Business Manager) ----------

@@ -454,10 +454,10 @@ export async function fotoDoContato(destino, { numeroId, grande = false } = {}) 
  * já que muita empresa usa WhatsApp Business no número fixo).
  * Retorna [{ consulta, existe, numero }], com o número no formato que o WhatsApp usa.
  */
-export async function verificarNumeros(lista) {
+export async function verificarNumeros(lista, { numeroId = null } = {}) {
   const unicos = [...new Set(lista.map((n) => String(n).replace(/\D/g, "")).filter(Boolean))];
   if (!unicos.length) return [];
-  const dados = await chamar(null, "/chat/check", { method: "POST", corpo: { numbers: unicos } });
+  const dados = await chamar(numeroId, "/chat/check", { method: "POST", corpo: { numbers: unicos } });
   return (Array.isArray(dados) ? dados : []).map((r) => ({
     consulta: String(r.query ?? ""),
     existe: Boolean(r.isInWhatsapp),

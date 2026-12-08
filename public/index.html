@@ -8998,14 +8998,16 @@ function desenharAgente() {
   const aba = (id, icone, texto) => `<button type="button" class="ig-aba" role="tab" data-ag-aba="${id}" aria-selected="${abaAgente === id}">${ic(icone)}${texto}</button>`;
   $("#ag-conteudo").innerHTML = `<div class="ig-painel">${cabecalhoAgente(a)}${avisos}
     <div class="ig-abas" role="tablist" aria-label="Seções do agente" id="ag-abas">
-      ${aba("acompanhar", "message", "Acompanhar")}${aba("treinamento", "spark", "Treinamento")}${aba("whatsapp", "phone", "WhatsApp e CRM")}${aba("anuncios", "target", "Anúncios")}
+      ${aba("acompanhar", "message", "Acompanhar")}${aba("treinamento", "spark", "Treinamento")}${aba("whatsapp", "phone", "WhatsApp e CRM")}${aba("prospeccao", "search", "Prospecção")}${aba("anuncios", "target", "Anúncios")}
     </div>
     <div class="ig-painel" data-ag-painel="acompanhar" ${abaAgente === "acompanhar" ? "" : "hidden"}>${htmlAcompanhamento()}</div>
     <div data-ag-painel="treinamento" ${abaAgente === "treinamento" ? "" : "hidden"}>${formularioAgente(a)}</div>
     <div data-ag-painel="whatsapp" style="display:grid;gap:16px" ${abaAgente === "whatsapp" ? "" : "hidden"}>${formularioNumero(a)}${htmlSincronizar(a)}${htmlCrmExterno(a)}</div>
+    <div data-ag-painel="prospeccao" style="display:grid;gap:16px" ${abaAgente === "prospeccao" ? "" : "hidden"}><div id="ag-prospeccao"><p class="muted">Carregando…</p></div></div>
     <div data-ag-painel="anuncios" style="display:grid;gap:16px" ${abaAgente === "anuncios" ? "" : "hidden"}><div id="ag-anuncios"><p class="muted">Carregando…</p></div></div>
   </div>`;
   if (abaAgente === "anuncios") carregarAnunciosAgente();
+  if (abaAgente === "prospeccao") carregarProspeccaoAgente();
 }
 
 function htmlAcompanhamento() {
@@ -9107,6 +9109,97 @@ function formularioNumero(a) {
     <div><button class="btn primario" type="submit">${ic("check")}Salvar número</button></div>
   </form>`;
 }
+
+// ---------- Prospecção do agente: contatos para o cliente dele, pelo número do agente ----------
+const SITUACAO_PROSPECTO = { fila: ["", "Na fila"], enviado: ["ok", "Mensagem enviada"], ignorado: ["", "Ignorado"], erro: ["perigo", "Erro"], sem_whatsapp: ["", "Sem WhatsApp"] };
+const GRUPOS_PROSPECCAO = { frota: "Empresas com frota", revenda: "Lojas e revendas de veículos", pessoa: "Perfis do Instagram" };
+
+async function carregarProspeccaoAgente() {
+  const alvo = $("#ag-prospeccao");
+  if (!alvo || !detalheAgente) return;
+  const a = detalheAgente.agente;
+  try {
+    const d = await api(`/api/agentes/${a.id}/prospeccao`);
+    if (agenteAberto !== a.id) return;
+    const c = d.config;
+    const r = d.resumo;
+    const usados = new Set(c.categorias.map((x) => x.grupo));
+    alvo.innerHTML = `<div class="ind-grade">
+        <div class="ind acc"><b>${r.fila ?? 0}</b><span>Na fila</span></div>
+        <div class="ind ok"><b>${r.enviado ?? 0}</b><span>Mensagens enviadas</span></div>
+        <div class="ind"><b>${r.hoje ?? 0} de ${c.porDia}</b><span>Enviadas hoje</span></div>
+        <div class="ind ${r.erro ? "perigo" : ""}"><b>${r.erro ?? 0}</b><span>Com erro</span></div>
+      </div>
+      <form class="cartao cartao-corpo" id="form-prospeccao" style="display:grid;gap:16px">
+        <div class="ag-secao"><h4>Prospecção para o cliente do agente</h4><p class="muted">O sistema procura empresas no Google Maps e perfis comerciais no Instagram nas cidades e ramos abaixo, confere quem tem WhatsApp e manda a primeira mensagem pelo número do agente ${esc(a.nome)}, uma por vez, no horário comercial (seg. a sex.). Quem responder cai na conversa do agente, que atende sozinho. O Instagram não deixa mandar direct para quem nunca falou com a conta: de lá vêm os perfis comerciais com WhatsApp na bio.</p></div>
+        <label class="chave ag-chave"><input type="checkbox" name="ligada" ${c.ligada ? "checked" : ""}><div><b>Prospecção ligada</b><span>${c.ligada ? (d.proximaEm ? `Próxima mensagem a partir de ${dataHora(d.proximaEm)}` : "Manda na próxima rodada do horário comercial") : "Nada é procurado nem enviado"}</span></div></label>
+        <div class="campo"><label for="pr-cidades">Cidades e regiões (uma por linha)</label><textarea id="pr-cidades" name="cidades" style="min-height:140px">${esc(c.cidades.join("\n"))}</textarea></div>
+        <div class="campo"><span class="rotulo">Ramos para procurar</span>
+          <div id="pr-categorias" style="display:grid;gap:8px">${c.categorias.map((x) => linhaCategoria(x)).join("")}</div>
+          <div><button type="button" class="btn sm" data-pr-mais>${ic("plus", "sm")}Adicionar ramo</button></div></div>
+        ${Object.entries(GRUPOS_PROSPECCAO).map(([g, nome]) => `<div class="campo"><label for="pr-msg-${g}">Primeira mensagem: ${esc(nome)}${usados.has(g) ? "" : " (nenhum ramo usa)"}</label>
+          <textarea id="pr-msg-${g}" name="msg_${g}" style="min-height:100px">${esc(c.mensagens[g] ?? "")}</textarea></div>`).join("")}
+        <span class="muted" style="font-size:12.5px">Nas mensagens, {nome} vira o nome da empresa, {cidade} a cidade e {ramo} o ramo buscado.</span>
+        <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px">
+          <div class="campo"><label for="pr-dia">Mensagens por dia (no máximo)</label><input id="pr-dia" name="porDia" type="number" min="1" max="60" value="${c.porDia}"></div>
+          <div class="campo"><label for="pr-min">Intervalo mínimo (min)</label><input id="pr-min" name="intervaloMin" type="number" min="3" max="240" value="${c.intervaloMin}"></div>
+          <div class="campo"><label for="pr-max">Intervalo máximo (min)</label><input id="pr-max" name="intervaloMax" type="number" min="3" max="480" value="${c.intervaloMax}"></div>
+          <div class="campo"><label for="pr-ini">Começa às (h)</label><input id="pr-ini" name="horaInicio" type="number" min="0" max="23" value="${c.horaInicio}"></div>
+          <div class="campo"><label for="pr-fim">Para às (h)</label><input id="pr-fim" name="horaFim" type="number" min="1" max="24" value="${c.horaFim}"></div>
+        </div>
+        <div class="alerta atencao" style="margin:0">${ic("alert")}<div>Mensagem para quem nunca falou com o número pode fazer o WhatsApp restringir o número se muita gente bloquear ou denunciar. Comece com poucas por dia (10 a 20) e intervalos longos, e use mensagens curtas e pessoais.</div></div>
+        <div class="ag-salvar"><button class="btn primario" type="submit">${ic("check")}Salvar prospecção</button></div>
+      </form>
+      <div class="cartao cartao-corpo" style="display:grid;gap:8px"><h3 style="margin:0">Últimos contatos</h3>
+        ${d.ultimos.length ? d.ultimos.map((p) => {
+          const [cor, rotulo] = SITUACAO_PROSPECTO[p.status] ?? ["", p.status];
+          return `<div class="dash-servico" style="flex-wrap:wrap;gap:8px"><span style="flex:1 1 240px">${esc(p.nome)} <span class="muted">+${esc(p.telefone)}</span>
+            <small>${esc(p.categoria ?? "")} · ${esc(p.cidade ?? "")} · ${p.fonte === "instagram" ? "Instagram" : "Google Maps"}${p.enviado_em ? ` · enviada ${dataHora(p.enviado_em)}` : ""}${p.erro ? ` · ${esc(p.erro)}` : ""}</small></span>
+            <span class="pilula ${cor}">${esc(rotulo)}</span>${p.lead_id ? `<button type="button" class="btn sm" data-abrir-conversa="${p.lead_id}">${ic("message", "sm")}Conversa</button>` : ""}</div>`;
+        }).join("") : `<p class="muted" style="margin:0">Nenhum contato ainda. Ligue a prospecção: a primeira busca acontece na próxima rodada do horário comercial.</p>`}
+      </div>`;
+  } catch (e) {
+    alvo.innerHTML = `<div class="alerta perigo">${ic("alert")}<div>${esc(e.message)}</div></div>`;
+  }
+}
+
+function linhaCategoria(x) {
+  return `<div class="pr-cat" style="display:grid;grid-template-columns:minmax(160px,2fr) minmax(150px,1.2fr) minmax(130px,1fr) auto;gap:8px;align-items:center">
+    <input aria-label="Ramo" data-pr="termo" value="${esc(x.termo)}" placeholder="Ex.: transportadora">
+    <select aria-label="Grupo" data-pr="grupo">${Object.entries(GRUPOS_PROSPECCAO).map(([g, n]) => `<option value="${g}" ${g === x.grupo ? "selected" : ""}>${esc(n)}</option>`).join("")}</select>
+    <select aria-label="Onde procurar" data-pr="fonte"><option value="maps" ${x.fonte !== "instagram" ? "selected" : ""}>Google Maps</option><option value="instagram" ${x.fonte === "instagram" ? "selected" : ""}>Instagram</option></select>
+    <button type="button" class="btn fantasma sm" data-pr-tirar aria-label="Remover ramo">${ic("x", "sm")}</button></div>`;
+}
+
+$("#view-agentes").addEventListener("click", (ev) => {
+  const tirar = ev.target.closest("[data-pr-tirar]");
+  if (tirar) {
+    tirar.closest(".pr-cat").outerHTML = "";
+    return;
+  }
+  if (ev.target.closest("[data-pr-mais]")) $("#pr-categorias").insertAdjacentHTML("beforeend", linhaCategoria({ termo: "", grupo: "frota", fonte: "maps" }));
+});
+$("#view-agentes").addEventListener("submit", async (ev) => {
+  if (ev.target.id !== "form-prospeccao") return;
+  ev.preventDefault();
+  const f = ev.target;
+  const btn = ev.submitter;
+  btn.disabled = true;
+  try {
+    const dados = {
+      ligada: f.ligada.checked, cidades: f.cidades.value, porDia: f.porDia.value, intervaloMin: f.intervaloMin.value, intervaloMax: f.intervaloMax.value,
+      horaInicio: f.horaInicio.value, horaFim: f.horaFim.value,
+      categorias: $$("#pr-categorias .pr-cat").map((l) => ({ termo: l.querySelector("[data-pr=termo]").value, grupo: l.querySelector("[data-pr=grupo]").value, fonte: l.querySelector("[data-pr=fonte]").value })),
+      mensagens: Object.fromEntries([...f.querySelectorAll("textarea[name^=msg_]")].map((t) => [t.name.slice(4), t.value])),
+    };
+    await api(`/api/agentes/${agenteAberto}/prospeccao`, { method: "PUT", body: JSON.stringify(dados) });
+    avisar(dados.ligada ? "Prospecção salva e ligada: começa na próxima rodada do horário comercial" : "Prospecção salva (desligada)", "ok", 6000);
+    carregarProspeccaoAgente();
+  } catch (e) {
+    avisar(e.message, "perigo", 9000);
+    btn.disabled = false;
+  }
+});
 
 // ---------- Anúncios da Meta do agente ----------
 const LUGARES_OESTE_SP = ["Barueri", "Carapicuíba", "Osasco", "Santana de Parnaíba", "Jandira", "Itapevi", "São Roque", "Indaiatuba", "Centro de SP", "Zona Sul de SP", "Zona Oeste de SP"];
@@ -9343,6 +9436,7 @@ $("#view-agentes").addEventListener("click", async (ev) => {
     $$("[data-ag-aba]").forEach((b) => b.setAttribute("aria-selected", String(b.dataset.agAba === abaAgente)));
     $$("[data-ag-painel]").forEach((p) => (p.hidden = p.dataset.agPainel !== abaAgente));
     if (abaAgente === "anuncios") carregarAnunciosAgente();
+    if (abaAgente === "prospeccao") carregarProspeccaoAgente();
     return;
   }
   if (d.agFiltro) {

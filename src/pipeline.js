@@ -38,6 +38,7 @@ import { semAgendamento } from "./ia/resposta.js";
 import { semSiteProprio, semSiteConfirmado, potencialDaEmpresa } from "./analise/prioridade.js";
 import { verificarRespostasEmail } from "./respostas/email.js";
 import { numerosComAgente } from "./respostas/agentes.js";
+import * as prospeccaoAgente from "./respostas/prospeccaoAgente.js";
 import { followupsDeInteressados, previasParaInteressados } from "./respostas/followup.js";
 import { encerrarRecusasAbertas } from "./respostas/processar.js";
 import { rodadaDeReativacao } from "./respostas/reativacao.js";
@@ -2079,6 +2080,13 @@ async function rodada(campanha) {
     });
   }
   resultado.envio = await enviar(campanha, { ate, distribuir: Boolean(campanha.automacao?.ativo) });
+  // Prospecção dos agentes (para o cliente de cada agente, pelo número dele): procura contatos e manda a próxima.
+  if (!semTempo(ate)) {
+    resultado.prospeccaoAgentes = await prospeccaoAgente.rodada().catch((e) => {
+      log(`⚠️  Falha na prospecção dos agentes: ${e.message}`);
+      return { erro: e.message };
+    });
+  }
   // Fotos de perfil das empresas das conversas: salva as que faltam e renova as de 7 dias, poucas por rodada.
   if (!semTempo(ate)) {
     resultado.fotos = await salvarFotosDasEmpresas().catch((e) => {

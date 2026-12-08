@@ -910,7 +910,7 @@ export async function enviadasHoje(canal = null, { primeiroContato = false, nume
   return (
     await um(
       `SELECT count(*)::int AS n FROM mensagens
-        WHERE status = 'enviada' AND tipo <> 'resposta' AND ($2::text IS NULL OR canal = $2::text)
+        WHERE status = 'enviada' AND tipo NOT IN ('resposta', 'importada', 'prospeccao_agente') AND ($2::text IS NULL OR canal = $2::text)
           AND ($3::boolean IS FALSE OR etapa <= 1)
           AND ($4::text IS NULL OR COALESCE(numero_wa, 'principal') = $4::text)
           AND (enviada_em AT TIME ZONE $1::text)::date = (now() AT TIME ZONE $1::text)::date`,
@@ -1611,6 +1611,40 @@ export async function importarEnviada({ lead_id, destino, corpo, quando, message
     [lead_id, normalizarContato(destino), corpo, message_id, new Date(quando).toISOString(), numero_wa]
   )).id;
 }
+
+// ---------- Prospecção dos agentes: empresas e perfis achados para o cliente do agente ----------
+
+/** Guarda um contato achado para o agente prospectar. Retorna o id, ou null se o telefone já estava na lista dele. */
+export async function inserirProspecto(p) {
+  const linha = await um(
+    `INSERT INTO agente_prospectos (agente_id, chave, nome, telefone, cidade, categoria, grupo, fonte, status)
+     VALUES ($1, $2, $3, $4, $5, $6, $7, $8, $9) ON CONFLICT (agente_id, telefone) DO NOTHING RETURNING id`,
+    [p.agente_id, p.chave ?? null, p.nome, p.telefone, p.cidade ?? null, p.categoria ?? null, p.grupo ?? null, p.fonte ?? null, p.status ?? "fila"]
+  );
+  return linha?.id ?? null;
+}
+export const proximoProspecto = (agenteId) =>
+  um("SELECT * FROM agente_prospectos WHERE agente_id = $1 AND status = 'fila' ORDER BY id LIMIT 1", [agenteId]);
+export async function atualizarProspecto(id, { status, lead_id = null, erro = null }) {
+  await q(
+    `UPDATE agente_prospectos SET status = $2, lead_id = COALESCE($3, lead_id), erro = $4,
+            enviado_em = CASE WHEN $2 = 'enviado' THEN now() ELSE enviado_em END WHERE id = $1`,
+    [id, status, lead_id, erro]
+  );
+}
+/** Quantos contatos de cada situação o agente tem, e quantos saíram hoje. */
+export async function resumoDosProspectos(agenteId) {
+  const linhas = await q("SELECT status, count(*)::int AS n FROM agente_prospectos WHERE agente_id = $1 GROUP BY status", [agenteId]);
+  const hoje = await um(
+    `SELECT count(*)::int AS n FROM agente_prospectos WHERE agente_id = $1 AND status = 'enviado'
+        AND (enviado_em AT TIME ZONE $2::text)::date = (now() AT TIME ZONE $2::text)::date`,
+    [agenteId, config.timezone]
+  );
+  return { ...Object.fromEntries(linhas.map((l) => [l.status, l.n])), hoje: hoje.n };
+}
+export const ultimosProspectos = (agenteId, limite = 30) =>
+  q(`SELECT id, nome, telefone, cidade, categoria, grupo, fonte, status, erro, lead_id, criado_em, enviado_em
+       FROM agente_prospectos WHERE agente_id = $1 ORDER BY COALESCE(enviado_em, criado_em) DESC, id DESC LIMIT $2`, [agenteId, limite]);
 
 /** Números de um agente, lidos um por vez (em sequência, para não pesar no banco). */
 export async function numerosDoAgente(agenteId) {
