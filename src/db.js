@@ -897,11 +897,11 @@ export async function resumoDosDirects() {
 export async function historicoConversa(leadId) {
   return q(
     `SELECT 'nos' AS autor, canal, assunto, corpo AS texto, enviada_em AS quando, etapa, destino AS contato, tipo, followup,
-            numero_wa, entrega, erro
+            numero_wa, entrega, erro, message_id AS msg_id
        FROM mensagens WHERE lead_id = $1 AND status = 'enviada'
      UNION ALL
      SELECT 'lead' AS autor, canal, assunto, texto, recebida_em AS quando, NULL AS etapa, de AS contato, classificacao AS tipo, NULL AS followup,
-            NULL AS numero_wa, NULL AS entrega, NULL AS erro
+            NULL AS numero_wa, NULL AS entrega, NULL AS erro, origem_id AS msg_id
        FROM respostas WHERE lead_id = $1 AND classificacao IS DISTINCT FROM 'automatica'
      ORDER BY quando`,
     [leadId]
@@ -1660,6 +1660,21 @@ export async function importarEnviada({ lead_id, destino, corpo, quando, message
     [lead_id, normalizarContato(destino), corpo, message_id, new Date(quando).toISOString(), numero_wa]
   )).id;
 }
+
+// ---------- Mídias das conversas de WhatsApp ----------
+
+/** Guarda a referência de uma mídia (só uma vez por mensagem). */
+export async function registrarMidia({ lead_id, message_id, numero_wa = null, tipo, mime = null, nome = null, dados = null }) {
+  if (!lead_id || !message_id || !tipo) return null;
+  const linha = await um(
+    `INSERT INTO midias_conversa (lead_id, message_id, numero_wa, tipo, mime, nome, dados) VALUES ($1, $2, $3, $4, $5, $6, $7)
+     ON CONFLICT (message_id) DO NOTHING RETURNING id`,
+    [lead_id, String(message_id), numero_wa, tipo, mime, nome, dados ? JSON.stringify(dados) : null]
+  );
+  return linha?.id ?? null;
+}
+export const midiasDaConversa = (leadId) => q(`SELECT * FROM midias_conversa WHERE lead_id = $1`, [leadId]);
+export const buscarMidia = (id) => um(`SELECT * FROM midias_conversa WHERE id = $1`, [id]);
 
 // ---------- Prospecção dos agentes: empresas e perfis achados para o cliente do agente ----------
 

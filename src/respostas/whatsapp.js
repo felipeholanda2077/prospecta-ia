@@ -145,6 +145,7 @@ async function registrarMensagemWhatsappWeb(m, campanha, baixar = null, { avalia
   const agente = await agenteDoNumero(numeroId);
   const conversaDaProspeccao = lead && !lead.agente_id && (lead.numero_wa || PRINCIPAL) === numeroId;
   if (agente && !conversaDaProspeccao) return registrarMensagemDoAgente(m, agente, campanha, baixar, numeroId, responderAgente);
+  if (m.soMidia) return 0; // foto, figurinha etc. sem texto: só as conversas dos agentes guardam (o CRM mostra)
   if (lead?.agente_id) lead = null; // contato de um agente que escreveu em outro número
   // A resposta da IA sai pelo mesmo número em que a empresa escreveu.
   if (lead && numeroId && lead.numero_wa !== numeroId) {
@@ -203,6 +204,7 @@ async function registrarMensagemDoAgente(m, agente, campanha, baixar, numeroId, 
     await db.atualizarLead(lead.id, { numero_wa: numeroId });
     lead.numero_wa = numeroId;
   }
+  if (m.midia) await db.registrarMidia({ lead_id: lead.id, message_id: m.id, numero_wa: numeroId, ...m.midia });
   let forcarHumano = null;
   if (m.audio && !m.texto) ({ texto: m.texto, forcarHumano } = await textoDoAudio(m, baixar));
   else if (m.audio) m.texto = `[áudio] ${m.texto}`;

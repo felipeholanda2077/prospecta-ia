@@ -279,7 +279,42 @@
   .num.atencao .bolinha { background: var(--warn-soft); color: var(--warn); }
 
   /* Conversas */
-  .crm { display: grid; grid-template-columns: 360px 1fr; gap: 16px; align-items: stretch; height: calc(100vh - 300px); min-height: 520px; }
+  .crm { display: grid; grid-template-columns: 340px 1fr; gap: 16px; align-items: stretch; height: calc(100vh - 250px); min-height: 600px; }
+  /* Conversa aberta no computador: os números do topo saem e a conversa ocupa a tela. */
+  body.com-conversa-pc .principal { max-width: none; }
+  body.com-conversa-pc #numeros { display: none; }
+  body.com-conversa-pc .crm { height: calc(100vh - 150px); }
+  /* Tela cheia: só a lista e a conversa. */
+  body.imersivo .lateral, body.imersivo .topo, body.imersivo #avisos, body.imersivo #numeros, body.imersivo .rodape-app, body.imersivo .barra-celular { display: none !important; }
+  body.imersivo .app { grid-template-columns: minmax(0, 1fr); }
+  body.imersivo .principal { max-width: none; padding: 12px; }
+  body.imersivo .crm { height: calc(100vh - 24px); }
+  .msgs { background-image: radial-gradient(circle at 1px 1px, rgba(0,0,0,.045) 1px, transparent 0); background-size: 22px 22px; }
+  .bolha .midia { display: block; margin: -2px -6px 6px; }
+  .bolha .midia-img { display: block; max-width: min(360px, 100%); max-height: 420px; border-radius: 10px; cursor: zoom-in; background: var(--surface-2); min-width: 120px; min-height: 80px; object-fit: cover; }
+  .bolha .midia-video { display: block; width: min(380px, 100%); max-height: 440px; border-radius: 10px; background: #000; }
+  .bolha audio { display: block; width: min(320px, 70vw); height: 42px; }
+  .bolha.figurinha { background: transparent !important; box-shadow: none; padding: 0; }
+  .bolha .midia-fig { display: block; width: 150px; height: 150px; object-fit: contain; }
+  .bolha .doc { display: flex; gap: 10px; align-items: center; padding: 10px 12px; border-radius: 10px; background: rgba(0,0,0,.05); color: inherit; text-decoration: none; min-width: 220px; }
+  .bolha .doc:hover { background: rgba(0,0,0,.09); }
+  .bolha .doc b { display: block; font-size: 14px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; max-width: 240px; }
+  .bolha .doc small { margin: 0; text-align: left; }
+  .bolha .doc .ext { width: 38px; height: 44px; border-radius: 6px; background: var(--accent); color: #fff; display: grid; place-items: center; font-size: 10.5px; font-weight: 800; text-transform: uppercase; flex: none; }
+  .bolha .mapa { display: grid; gap: 4px; color: inherit; text-decoration: none; }
+  .bolha .mapa .pino { display: grid; place-items: center; height: 110px; width: min(280px, 100%); border-radius: 10px; background: linear-gradient(135deg, #d9f2e3, #cfe3f7); color: #0b6; }
+  .bolha .transcricao { display: block; font-size: 13px; color: var(--muted); font-style: italic; margin-top: 4px; }
+  .bolha .indisponivel { display: inline-flex; gap: 6px; align-items: center; font-size: 13px; color: var(--muted); }
+  .visor { position: fixed; inset: 0; z-index: 100; background: rgba(0,0,0,.86); display: grid; place-items: center; padding: 24px; cursor: zoom-out; }
+  .visor img { max-width: 100%; max-height: 100%; border-radius: 8px; }
+  .carregando-sync { display: grid; gap: 10px; padding: 14px; border-radius: var(--radius-sm); background: var(--accent-soft); color: var(--accent-text); }
+  .carregando-sync .linha-sync { display: flex; gap: 10px; align-items: center; font-weight: 600; font-size: 14px; }
+  .barra { height: 8px; border-radius: 999px; background: rgba(0,0,0,.08); overflow: hidden; position: relative; }
+  .barra > i { position: absolute; inset: 0 auto 0 0; border-radius: inherit; background: var(--accent); transition: width .4s ease; }
+  .barra.indeterminada > i { width: 35% !important; animation: vaivem 1.3s ease-in-out infinite; }
+  @keyframes vaivem { 0% { left: -35%; } 100% { left: 100%; } }
+  .gira { width: 18px; height: 18px; border-radius: 50%; border: 2.5px solid currentColor; border-right-color: transparent; animation: girar .8s linear infinite; flex: none; }
+  @keyframes girar { to { transform: rotate(360deg); } }
   .lado-lista { display: flex; flex-direction: column; overflow: hidden; }
   .lado-lista .cab { padding: 14px; display: grid; gap: 10px; border-bottom: 1px solid var(--border); }
   .busca { position: relative; }
@@ -304,8 +339,8 @@
   .painel-topo .nome b { display: block; }
   .painel-topo .nome small { color: var(--muted); display: block; }
   .painel-acoes { display: flex; gap: 10px; flex-wrap: wrap; align-items: center; }
-  .msgs { flex: 1; background: var(--chat); padding: 18px; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
-  .bolha { max-width: 76%; padding: 8px 12px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 14.5px; box-shadow: 0 1px 1px rgba(0,0,0,.08); color: var(--text); }
+  .msgs { flex: 1; background-color: var(--chat); padding: 22px 6%; display: flex; flex-direction: column; gap: 8px; overflow: auto; }
+  .bolha { max-width: 70%; padding: 8px 12px; border-radius: 12px; white-space: pre-wrap; overflow-wrap: anywhere; font-size: 15px; box-shadow: 0 1px 1px rgba(0,0,0,.08); color: var(--text); }
   .bolha.lead { background: var(--surface); align-self: flex-start; border-top-left-radius: 4px; }
   .bolha.nos { background: var(--bolha); align-self: flex-end; border-top-right-radius: 4px; }
   .bolha.agendada { background: transparent; border: 1px dashed var(--subtle); align-self: flex-end; color: var(--muted); }
@@ -401,6 +436,10 @@
     .crm.com-conversa .lado-lista { display: none; }
     .crm:not(.com-conversa) .painel { display: none; }
     .painel { min-height: 75vh; }
+    body.imersivo .crm { height: auto; }
+    [data-imersivo] { display: none !important; }
+    .msgs { padding: 16px 12px; }
+    .bolha { max-width: 85%; }
     .voltar { display: inline-flex; }
     .nav-inferior { display: grid; grid-template-columns: repeat(6, 1fr); position: fixed; left: 0; right: 0; bottom: 0; z-index: 20; background: var(--surface);
                     border-top: 1px solid var(--border); padding: 6px 6px calc(6px + env(safe-area-inset-bottom)); }
@@ -669,6 +708,9 @@ const ICONES = {
   moon: '<path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/>',
   refresh: '<path d="M21 12a9 9 0 0 1-15.5 6.2L3 16"/><path d="M3 12a9 9 0 0 1 15.5-6.2L21 8"/><path d="M21 3v5h-5M3 21v-5h5"/>',
   plus: '<path d="M12 5v14M5 12h14"/>',
+  expand: '<path d="M15 3h6v6M9 21H3v-6M21 3l-7 7M3 21l7-7"/>',
+  shrink: '<path d="M4 14h6v6M20 10h-6V4M14 10l7-7M3 21l7-7"/>',
+  play: '<path d="m6 3 14 9-14 9z"/>',
   pin: '<path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/>',
   target: '<circle cx="12" cy="12" r="10"/><circle cx="12" cy="12" r="6"/><circle cx="12" cy="12" r="2"/>',
   megaphone: '<path d="m3 11 18-5v12L3 14v-3z"/><path d="M11.6 16.8a3 3 0 1 1-5.8-1.6"/>',
@@ -867,6 +909,8 @@ function desenharIdentidade() {
 
 function irPara(id) {
   pagina = id;
+  if (id !== "conversas") document.body.classList.remove("com-conversa-pc", "imersivo");
+  else if (aberta && !noCelular()) document.body.classList.add("com-conversa-pc");
   $$("[data-ir]").forEach((b) => (b.closest(".menu, .nav-inferior") ? (b.dataset.ir === id ? b.setAttribute("aria-current", "page") : b.removeAttribute("aria-current")) : null));
   $$("[data-pagina]").forEach((s) => (s.hidden = s.dataset.pagina !== id));
   $("#titulo-pagina").textContent = PAGINAS[id][0];
@@ -943,7 +987,7 @@ function desenharLista() {
       <span class="avatar">${inicial(c.nome)}${fotoCliente(c.id)}</span>
       <span class="meio">
         <span class="linha"><b>${esc(c.nome)}</b><small>${quandoCurto(u?.quando)}</small></span>
-        <span class="previa">${u ? `${u.autor === "nos" ? "✓ " : ""}${esc(u.texto.replace(/\s+/g, " "))}` : ""}</span>
+        <span class="previa">${u ? `${u.autor === "nos" ? "✓ " : ""}${esc(previaDoTexto(u.texto).replace(/\s+/g, " "))}` : ""}</span>
         <span class="linha"><span class="pilula ${cor}">${rotulo}</span>${c.nao_lidas ? `<span class="badge azul">${c.nao_lidas}</span>` : ""}</span>
       </span></button>`;
   }).join("") : `<div class="vazio" style="padding:30px 10px"><p>${dados.conversas.length ? "Nada encontrado com esse filtro." : "As conversas aparecem aqui."}</p></div>`;
@@ -965,12 +1009,15 @@ async function abrir(id, { atualizar = false } = {}) {
     const dia = new Date(m.quando).toDateString();
     if (dia !== diaAnterior) partes.push(`<div class="dia">${dia === new Date().toDateString() ? "Hoje" : new Date(m.quando).toLocaleDateString("pt-BR", { weekday: "short", day: "2-digit", month: "2-digit" })}</div>`);
     diaAnterior = dia;
-    partes.push(`<div class="bolha ${m.autor}">${esc(m.texto)}<small>${hora(m.quando)}${m.autor === "nos" ? " ✓✓" : ""}</small></div>`);
+    partes.push(bolhaDaMensagem(m));
   }
   for (const m of d.agendadas) partes.push(`<div class="bolha agendada">${esc(m.texto)}<small>${ic("clock", "sm")} sai ${dataHora(m.agendada_para)}</small></div>`);
   const msgs = partes.join("") || `<div class="vazio"><p>Sem mensagens.</p></div>`;
   if (atualizar && $("#msgs")) {
     const caixa = $("#msgs");
+    // Nada mudou: não redesenha (um áudio ou vídeo tocando continua tocando).
+    if (caixa.dataset.conteudo === msgs) return;
+    caixa.dataset.conteudo = msgs;
     const noFim = caixa.scrollHeight - caixa.scrollTop - caixa.clientHeight < 40;
     caixa.innerHTML = msgs;
     if (noFim) caixa.scrollTop = caixa.scrollHeight;
@@ -984,6 +1031,7 @@ async function abrir(id, { atualizar = false } = {}) {
       <div class="nome"><b>${esc(d.lead.nome)}</b><small>${d.lead.whatsapp ? `+${esc(d.lead.whatsapp)}` : ""}</small></div>
       <span class="pilula ${cor}">${rotulo}</span>
       <div class="painel-acoes">
+      <button class="btn fantasma sm" type="button" data-imersivo title="Conversa em tela cheia" aria-label="Conversa em tela cheia">${ic(document.body.classList.contains("imersivo") ? "shrink" : "expand", "sm")}</button>
       ${d.iaPausada
         ? `<button class="btn sm primario" type="button" data-continua>${ic("spark", "sm")}Agente continua</button>`
         : `<button class="btn sm" type="button" data-assumir>${ic("users", "sm")}Assumir conversa</button>`}
@@ -1000,7 +1048,11 @@ async function abrir(id, { atualizar = false } = {}) {
       <span class="dica">Sai pelo WhatsApp do agente, em horário comercial. Ao responder, a IA para nesta conversa até você clicar em "Agente continua".</span>
     </form>`;
   const caixa = $("#msgs");
+  caixa.dataset.conteudo = msgs;
   caixa.scrollTop = caixa.scrollHeight;
+  // As fotos carregam depois: mantém a conversa no fim enquanto elas aparecem.
+  caixa.querySelectorAll("img").forEach((img) => img.addEventListener("load", () => { if (caixa.scrollHeight - caixa.scrollTop - caixa.clientHeight < 400) caixa.scrollTop = caixa.scrollHeight; }, { once: true }));
+  document.body.classList.toggle("com-conversa-pc", !noCelular());
   if (noCelular()) {
     document.body.classList.add("conversa-aberta");
     if (!history.state?.conversa) history.pushState({ conversa: id }, "");
@@ -1011,6 +1063,7 @@ const noCelular = () => matchMedia("(max-width: 900px)").matches;
 /** Fecha a conversa aberta e volta para a lista (no celular, também pelo botão voltar do aparelho). */
 function fecharConversa() {
   aberta = null;
+  document.body.classList.remove("com-conversa-pc", "imersivo");
   document.body.classList.remove("conversa-aberta");
   desenharLista();
   desenharPainelVazio();
@@ -1021,6 +1074,48 @@ document.addEventListener("input", (ev) => {
   ev.target.style.height = "auto";
   ev.target.style.height = `${Math.min(ev.target.scrollHeight + 2, 180)}px`;
 });
+
+// ---------- Mídia nas mensagens (áudio, foto, vídeo, documento, figurinha, localização) ----------
+const ROTULOS_DE_MIDIA = /^\[(áudio|imagem|vídeo|documento|figurinha|localização|contato|mídia)\]\s*/i;
+const EMOJI_DA_MIDIA = { "[áudio]": "🎤 Áudio", "[imagem]": "📷 Foto", "[vídeo]": "🎥 Vídeo", "[documento]": "📄 Documento", "[figurinha]": "💟 Figurinha", "[localização]": "📍 Localização", "[contato]": "👤 Contato" };
+/** Prévia da lista: os rótulos viram ícone e nome ("📷 Foto"). */
+const previaDoTexto = (t) => String(t ?? "").replace(ROTULOS_DE_MIDIA, (r) => `${EMOJI_DA_MIDIA[r.trim().toLowerCase()] ?? r.trim()} `);
+const extensao = (nome, mime) => (String(nome ?? "").match(/\.([a-z0-9]{1,5})$/i)?.[1] ?? String(mime ?? "").split("/")[1]?.split(/[;+.-]/)[0] ?? "arq").slice(0, 4);
+const indisponivel = (rotulo) => `<span class="indisponivel">${ic("alert", "sm")}${rotulo} indisponível</span>`;
+
+function htmlDaMidia(x) {
+  const src = `/api/crm/midia/${x.id}`;
+  if (x.tipo === "imagem") return `<span class="midia"><img class="midia-img" src="${src}" alt="Foto" loading="lazy" data-ampliar data-rotulo="Foto"></span>`;
+  if (x.tipo === "figurinha") return `<img class="midia-fig" src="${src}" alt="Figurinha" loading="lazy" data-rotulo="Figurinha">`;
+  if (x.tipo === "audio") return `<span class="midia"><audio controls preload="none" src="${src}" data-rotulo="Áudio"></audio></span>`;
+  if (x.tipo === "video") return `<span class="midia"><video class="midia-video" controls preload="metadata" src="${src}#t=0.1" data-rotulo="Vídeo"></video></span>`;
+  if (x.tipo === "documento") return `<a class="doc midia" href="${src}" target="_blank" rel="noopener"><span class="ext">${esc(extensao(x.nome, x.mime))}</span><span><b>${esc(x.nome || "Documento")}</b><small>Toque para abrir</small></span></a>`;
+  if (x.tipo === "localizacao" && x.dados?.lat != null) {
+    return `<a class="mapa midia" href="https://www.google.com/maps?q=${x.dados.lat},${x.dados.lng}" target="_blank" rel="noopener"><span class="pino">${ic("pin", "lg")}</span><b>${esc(x.dados.local || "Localização")}</b></a>`;
+  }
+  return "";
+}
+
+// Arquivo que a UAZap não entrega mais (apagado do celular, ou link vencido): troca pelo aviso.
+document.addEventListener("error", (ev) => {
+  const el = ev.target;
+  if (el?.dataset?.rotulo && el.closest?.(".bolha")) el.closest(".midia, .midia-fig")?.replaceWith(Object.assign(document.createElement("span"), { className: "midia", innerHTML: indisponivel(el.dataset.rotulo) }));
+}, true);
+
+/** Uma mensagem da conversa: a mídia (quando tem) e o texto ou a legenda. */
+function bolhaDaMensagem(m) {
+  const x = m.midia;
+  let texto = esc(m.texto);
+  let extra = "";
+  if (x) {
+    const resto = String(m.texto ?? "").replace(ROTULOS_DE_MIDIA, "").trim();
+    // Áudio: o texto é a transcrição (para a IA ler); aparece pequeno embaixo do player.
+    if (x.tipo === "audio") { texto = ""; if (resto && !/não foi possível transcrever/i.test(resto)) extra = `<span class="transcricao">“${esc(resto)}”</span>`; }
+    else texto = x.tipo === "localizacao" ? "" : esc(resto);
+  }
+  const rodape = `<small>${hora(m.quando)}${m.autor === "nos" ? " ✓✓" : ""}</small>`;
+  return `<div class="bolha ${m.autor}${x?.tipo === "figurinha" ? " figurinha" : ""}">${x ? htmlDaMidia(x) : ""}${texto}${extra}${rodape}</div>`;
+}
 
 /** Por que a IA está parada nesta conversa, em linguagem de gente. */
 function motivoDaPausa(pausa) {
@@ -1283,14 +1378,28 @@ async function carregarSincronizacao() {
 
 function desenharSincronizacao(s) {
   const resumo = !s ? "Ainda não sincronizado."
-    : s.acabou ? `Última sincronização em ${dataHora(s.fim)}: ${s.conversas} conversas lidas, ${s.novas} novas aqui no CRM, ${s.importadas} mensagens trazidas e ${s.pausadas} com a IA parada porque você já tinha atendido.${s.erros ? ` ${s.erros} conversas deram erro.` : ""}`
+    : s.acabou ? `Última sincronização em ${dataHora(s.fim)}: ${s.conversas} conversas lidas, ${s.novas} novas aqui no CRM, ${s.importadas} mensagens trazidas e ${s.pausadas} com a IA desligada.${s.erros ? ` ${s.erros} conversas deram erro.` : ""}`
     : `Sincronização pela metade: ${s.conversas} conversas lidas até agora. Clique para continuar.`;
   $("#wa-sync").innerHTML = `<div class="cartao formulario">
     <div class="acoes" style="justify-content:space-between"><div><h3>Sincronizar conversas do WhatsApp</h3>
-      <p class="dica">Traz para cá as conversas que já estão no número (as últimas 60 mensagens de cada uma). Onde você já respondeu pelo celular, a IA fica parada e a conversa é sua; nas outras, a IA segue atendendo as mensagens novas. Depois disso, sempre que você responder alguém pelo celular, a IA para naquela conversa sozinha.</p></div>
+      <p class="dica">Traz para cá todas as conversas que já estão no número (as últimas 100 mensagens de cada uma, com áudios, fotos, vídeos e documentos). Todas elas entram com a IA desligada: a conversa é sua até você clicar em "Agente continua" nela. Contatos novos que escreverem depois são atendidos pela IA normalmente, e se você responder alguém pelo celular a IA para naquela conversa sozinha.</p></div>
       <span class="pilula ${s?.acabou ? "ok" : s ? "atencao" : ""}">${s?.acabou ? "Sincronizado" : s ? "Pela metade" : "Não sincronizado"}</span></div>
     <p class="dica" id="sync-resumo">${resumo}</p>
+    <div id="sync-carregando" hidden></div>
     <div class="acoes"><button class="btn primario" type="button" data-sincronizar="${s && !s.acabou ? "continuar" : "inicio"}" ${sincronizando ? "disabled" : ""}>${ic("refresh", "sm")}${s && !s.acabou ? "Continuar sincronização" : s ? "Sincronizar de novo" : "Sincronizar agora"}</button></div>
+  </div>`;
+}
+
+/** O carregamento da sincronização: barra (com a porcentagem quando a UAZap informa o total) e o que já entrou. */
+function mostrarCarregamento(r) {
+  const caixa = $("#sync-carregando");
+  if (!caixa) return;
+  const pct = r?.total ? Math.min(100, Math.round((r.conversas / r.total) * 100)) : null;
+  caixa.hidden = false;
+  caixa.innerHTML = `<div class="carregando-sync" role="status" aria-live="polite">
+    <div class="linha-sync"><span class="gira"></span><span>${!r ? "Conectando ao WhatsApp e buscando as conversas…" : `Sincronizando… ${r.conversas}${r.total ? ` de ${r.total}` : ""} conversas${pct != null ? ` (${pct}%)` : ""}`}</span></div>
+    <div class="barra ${pct == null ? "indeterminada" : ""}"><i style="width:${pct ?? 0}%"></i></div>
+    <small>${r ? `${r.importadas} mensagens trazidas · ${r.pausadas} conversas com a IA desligada${r.erros ? ` · ${r.erros} com erro` : ""}` : "Pode levar alguns minutos se o número tiver muitas conversas. Não feche esta tela."}</small>
   </div>`;
 }
 
@@ -1298,14 +1407,15 @@ async function sincronizarAgora(modo, botao) {
   if (sincronizando) return;
   sincronizando = true;
   botao.disabled = true;
+  botao.innerHTML = `<span class="gira"></span>Sincronizando…`;
+  mostrarCarregamento(null);
   try {
     let r = null;
     do {
       r = await post("/api/crm/sincronizar", { recomecar: !r && modo === "inicio" });
-      const alvo = $("#sync-resumo");
-      if (alvo) alvo.textContent = `Sincronizando… ${r.conversas}${r.total ? ` de ${r.total}` : ""} conversas lidas, ${r.pausadas} com a IA parada.`;
+      mostrarCarregamento(r);
     } while (!r.acabou);
-    avisar(`Pronto: ${r.conversas} conversas sincronizadas, ${r.pausadas} com a IA parada porque você já atendeu`);
+    avisar(`Pronto: ${r.conversas} conversas sincronizadas, todas com a IA desligada`);
     dados = null;
     carregarConversas().catch(() => {});
   } catch (e) {
@@ -1375,6 +1485,24 @@ async function carregarProspeccao() {
 }
 
 document.addEventListener("click", (ev) => {
+  if (ev.target.closest("[data-imersivo]")) {
+    const ligar = !document.body.classList.contains("imersivo");
+    document.body.classList.toggle("imersivo", ligar);
+    $$("[data-imersivo]").forEach((b) => { b.innerHTML = ic(ligar ? "shrink" : "expand", "sm"); });
+    const caixa = $("#msgs");
+    if (caixa) caixa.scrollTop = caixa.scrollHeight;
+    return;
+  }
+  const foto = ev.target.closest("[data-ampliar]");
+  if (foto) {
+    const visor = document.createElement("div");
+    visor.className = "visor";
+    visor.innerHTML = `<img src="${foto.src}" alt="Foto ampliada">`;
+    visor.addEventListener("click", () => visor.remove());
+    document.body.append(visor);
+    return;
+  }
+  if (ev.target.closest(".visor")) return;
   const tirar = ev.target.closest("[data-pr-tirar]");
   if (tirar) { tirar.closest(".pr-cat").outerHTML = ""; return; }
   if (ev.target.closest("[data-pr-mais]")) $("#pr-categorias").insertAdjacentHTML("beforeend", linhaCategoria({ termo: "", grupo: "frota", fonte: "maps" }));
@@ -1670,6 +1798,10 @@ document.addEventListener("submit", async (ev) => {
 
 // No computador, Enter envia e Shift+Enter quebra a linha; no celular, Enter quebra a linha e o botão envia.
 document.addEventListener("keydown", (ev) => {
+  if (ev.key === "Escape") {
+    if ($(".visor")) return $(".visor").remove();
+    if (document.body.classList.contains("imersivo")) return $("[data-imersivo]")?.click();
+  }
   if (ev.target.name === "texto" && ev.key === "Enter" && !ev.shiftKey && !matchMedia("(pointer: coarse)").matches) {
     ev.preventDefault();
     ev.target.form.requestSubmit();

@@ -8,8 +8,9 @@ import { pausarIA, iaPausada } from "./processar.js";
 // atendeu pelo celular. Roda em partes (a Vercel corta em poucos minutos): o painel chama de novo até acabar.
 
 export const MOTIVO_HUMANO = "atendimento humano: você já conversou com este contato pelo celular";
+export const MOTIVO_SINCRONIZADA = "conversa que já estava no WhatsApp (sincronização): a IA fica desligada nela";
 const POR_VEZ = 20;
-const MENSAGENS_POR_CONVERSA = 60;
+const MENSAGENS_POR_CONVERSA = 100;
 const chaveDoAndamento = (agenteId) => `sync_whatsapp:${agenteId}`;
 
 const lerAndamento = async (agenteId) => {
@@ -31,10 +32,12 @@ async function conversaDoContato(agente, numeroId, { telefone, nome }) {
   return { lead: await db.buscarLead(id), nova: true };
 }
 
-/** Grava as mensagens de uma conversa e para a IA se alguém já respondeu pelo celular. */
+/**
+ * Grava as mensagens de uma conversa (com as mídias) e desliga a IA nela: toda conversa que já estava no WhatsApp
+ * fica com você até clicar em "Agente continua". Conversa sem mensagem nenhuma também entra (vazia e desligada).
+ */
 export async function sincronizarConversa(agente, numeroId, conversa, { buscar = uazap.mensagensDaConversa } = {}) {
   const mensagens = await buscar(numeroId, conversa.chatid, { limite: MENSAGENS_POR_CONVERSA });
-  if (!mensagens.length) return { importadas: 0, pausada: false, nova: false };
   const { lead, nova } = await conversaDoContato(agente, numeroId, conversa);
   let importadas = 0;
   for (const m of mensagens) {
@@ -42,10 +45,11 @@ export async function sincronizarConversa(agente, numeroId, conversa, { buscar =
       ? await db.importarEnviada({ lead_id: lead.id, destino: conversa.telefone, corpo: m.texto, quando: m.quando, message_id: m.id, numero_wa: numeroId })
       : await db.importarRecebida({ lead_id: lead.id, origem_id: m.id, de: conversa.telefone, texto: m.texto, quando: m.quando });
     if (id) importadas++;
+    if (m.midia) await db.registrarMidia({ lead_id: lead.id, message_id: m.id, numero_wa: numeroId, ...m.midia });
   }
   let pausada = false;
-  if (mensagens.some((m) => m.humano) && !(await iaPausada(lead.id))) {
-    await pausarIA(lead.id, MOTIVO_HUMANO);
+  if (!(await iaPausada(lead.id))) {
+    await pausarIA(lead.id, mensagens.some((m) => m.humano) ? MOTIVO_HUMANO : MOTIVO_SINCRONIZADA);
     pausada = true;
   }
   return { importadas, pausada, nova };
@@ -109,6 +113,7 @@ export async function registrarEnvioHumano(agente, numeroId, envio) {
   if (envio.texto) {
     await db.importarEnviada({ lead_id: lead.id, destino: envio.para, corpo: envio.texto, quando: envio.quando, message_id: envio.id, numero_wa: numeroId });
   }
+  if (envio.midia && envio.id) await db.registrarMidia({ lead_id: lead.id, message_id: envio.id, numero_wa: numeroId, ...envio.midia });
   const pausa = await iaPausada(lead.id);
   if (!pausa) await pausarIA(lead.id, MOTIVO_HUMANO);
   return lead;

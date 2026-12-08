@@ -330,8 +330,40 @@ export async function listarConversas(numeroId, { limite = 25, deslocamento = 0 
   };
 }
 
+/**
+ * A mídia de uma mensagem da UAZap, ou null: { tipo, mime, nome, dados }. tipo: audio | imagem | video | documento |
+ * figurinha | localizacao | contato. O arquivo fica na UAZap (baixado por /message/download quando alguém abre).
+ */
+export function midiaDaMensagemUazap(m) {
+  const tipoBruto = `${m?.messageType ?? ""} ${m?.mediaType ?? ""}`;
+  const c = typeof m?.content === "object" && m.content ? m.content : {};
+  const tipo = /sticker/i.test(tipoBruto) ? "figurinha" : /audio|ptt/i.test(tipoBruto) ? "audio" : /image/i.test(tipoBruto) ? "imagem"
+    : /video/i.test(tipoBruto) ? "video" : /document/i.test(tipoBruto) ? "documento" : /location/i.test(tipoBruto) ? "localizacao"
+    : /contact|vcard/i.test(tipoBruto) ? "contato" : null;
+  if (!tipo) return null;
+  const dados = {};
+  const lat = Number(c.degreesLatitude ?? c.latitude), lng = Number(c.degreesLongitude ?? c.longitude);
+  if (tipo === "localizacao" && Number.isFinite(lat) && Number.isFinite(lng)) Object.assign(dados, { lat, lng, local: c.name || c.address || null });
+  if (Number(c.seconds)) dados.segundos = Number(c.seconds);
+  if (tipo === "contato") dados.contato = c.displayName || null;
+  if (/ptt/i.test(tipoBruto) || c.PTT) dados.voz = true;
+  return {
+    tipo, mime: c.mimetype || m.mimetype || null, nome: c.fileName || c.title || m.fileName || null,
+    dados: Object.keys(dados).length ? dados : null,
+  };
+}
+
+/** Link (temporário, da UAZap) do arquivo de uma mensagem com mídia. Áudio vem em MP3, que todo navegador toca. */
+export async function linkDaMidia(numeroId, messageId, { tipo } = {}) {
+  const dados = await chamar(numeroId, "/message/download", {
+    method: "POST", corpo: { id: messageId, return_link: true, return_base64: false, ...(tipo === "audio" ? { generate_mp3: true } : {}) },
+  });
+  if (!dados?.fileURL) throw new Error("a UAZap não devolveu o arquivo desta mensagem");
+  return { url: dados.fileURL, mime: dados.mimetype || null };
+}
+
 const ROTULO_DA_MIDIA = [
-  [/audio|ptt/i, "[áudio]"], [/image|sticker/i, "[imagem]"], [/video/i, "[vídeo]"], [/document/i, "[documento]"],
+  [/sticker/i, "[figurinha]"], [/audio|ptt/i, "[áudio]"], [/image/i, "[imagem]"], [/video/i, "[vídeo]"], [/document/i, "[documento]"],
   [/location/i, "[localização]"], [/contact|vcard/i, "[contato]"],
 ];
 
@@ -347,7 +379,7 @@ export async function mensagensDaConversa(numeroId, chatid, { limite = 60 } = {}
       const texto = String(m.text ?? "").trim() || ROTULO_DA_MIDIA.find(([re]) => re.test(tipo))?.[1] || "";
       return {
         id: String(m.messageid ?? m.id ?? ""), deMim: Boolean(m.fromMe), humano: Boolean(m.fromMe) && !m.wasSentByApi,
-        texto, quando: emSegundos(m.messageTimestamp) * 1000,
+        texto, quando: emSegundos(m.messageTimestamp) * 1000, midia: midiaDaMensagemUazap(m),
       };
     })
     .filter((m) => m.id && m.texto && m.quando)
@@ -365,7 +397,9 @@ export function extrairEnvioHumanoUazap(payload) {
   const para = telefoneDaConversa({ wa_chatid: m.chatid, phone: payload.chat?.phone, wa_isGroup: m.isGroup })
     ?? telefoneDaConversa({ wa_chatid: payload.chat?.wa_chatid });
   if (!para) return null;
-  return { id: String(m.messageid ?? m.id ?? ""), para, texto: String(m.text ?? "").trim(), quando: emSegundos(m.messageTimestamp) * 1000 || Date.now() };
+  const midia = midiaDaMensagemUazap(m);
+  const texto = String(m.text ?? "").trim() || (midia ? ROTULO_DA_MIDIA.find(([re]) => re.test(`${m.messageType ?? ""} ${m.mediaType ?? ""}`))?.[1] ?? "" : "");
+  return { id: String(m.messageid ?? m.id ?? ""), para, texto, quando: emSegundos(m.messageTimestamp) * 1000 || Date.now(), midia };
 }
 
 /** Aponta o webhook da instância para este sistema (só mensagens recebidas de contatos). */
@@ -494,12 +528,19 @@ export function extrairMensagemUazap(payload) {
   // Cartão de contato: o vCard pode vir em campos diferentes conforme a versão da UAZap.
   const vcard = [m.vcard, m.content?.vcard, m.content?.displayName && m.content?.vcard, typeof m.content === "string" ? m.content : null]
     .find((v) => /BEGIN:VCARD/i.test(String(v ?? "")));
-  if (!texto && !audio && !vcard) return null;
+  // Foto, vídeo, documento, figurinha, localização: entram na conversa com um rótulo e a mídia junto (o CRM mostra).
+  const midia = midiaDaMensagemUazap(m);
+  if (!texto && !audio && !vcard && !midia) return null;
   // O número vem no JID (5511999999999@s.whatsapp.net). Com o WhatsApp novo a conversa pode vir como @lid,
   // com o telefone em sender_pn; JIDs @lid sem telefone nenhum são ignorados.
   const jid = [m.chatid, m.sender, m.sender_pn, payload.chat?.wa_chatid].find((j) => /@s\.whatsapp\.net$/.test(String(j ?? "")));
   if (!jid) return null;
-  const r = { id: String(m.messageid ?? m.id), de: jid.split("@")[0].split(":")[0], texto, nome: m.senderName ?? null };
+  const r = { id: String(m.messageid ?? m.id), de: jid.split("@")[0].split(":")[0], texto, nome: m.senderName ?? null, ...(midia ? { midia } : {}) };
+  if (midia && !audio && !vcard && !texto) {
+    const rotulo = ROTULO_DA_MIDIA.find(([re]) => re.test(`${m.messageType ?? ""} ${m.mediaType ?? ""}`))?.[1] ?? "[mídia]";
+    const local = midia.dados?.local ? ` ${midia.dados.local}` : "";
+    return { ...r, texto: `${rotulo}${local}`, soMidia: true };
+  }
   if (vcard) return { ...r, texto: /BEGIN:VCARD/i.test(texto) ? "" : texto, vcards: [vcard] };
   return audio && !texto ? { ...r, audio: true } : r;
 }

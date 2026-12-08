@@ -818,10 +818,44 @@ app.get("/api/crm/conversas/:leadId", rotaCrm(async (req) => {
   return {
     lead: { id: lead.id, nome: lead.nome, whatsapp: lead.whatsapp, status: lead.status },
     iaPausada: (await iaPausada(lead.id)) || null,
-    mensagens: (await db.historicoConversa(lead.id)).map(({ autor, texto, quando }) => ({ autor, texto, quando })),
+    mensagens: await mensagensComMidia(lead.id),
     agendadas: (await db.agendadasDaConversa(lead.id)).map(({ id, texto, agendada_para }) => ({ id, texto, agendada_para })),
   };
 }));
+
+/** As mensagens da conversa para o CRM, cada uma com a mídia dela (áudio, foto, vídeo...) quando tem. */
+async function mensagensComMidia(leadId) {
+  const midias = new Map((await db.midiasDaConversa(leadId)).map((x) => [x.message_id, x]));
+  return (await db.historicoConversa(leadId)).map(({ autor, texto, quando, msg_id }) => {
+    const x = msg_id ? midias.get(msg_id) : null;
+    let dados = null;
+    try { dados = x?.dados ? JSON.parse(x.dados) : null; } catch {}
+    return { autor, texto, quando, ...(x ? { midia: { id: x.id, tipo: x.tipo, mime: x.mime, nome: x.nome, dados } } : {}) };
+  });
+}
+
+// O arquivo de uma mídia da conversa: pede o link à UAZap (guardado por algumas horas) e redireciona para ele.
+const LINK_DA_MIDIA_MS = 12 * 3600_000;
+app.get("/api/crm/midia/:id", async (req, res) => {
+  try {
+    const x = await db.buscarMidia(Number(req.params.id));
+    if (!x) return res.status(404).json({ erro: "Mídia não encontrada" });
+    await crm.conversaDoAgente(req.crm.agente.id, x.lead_id); // só a dona da conversa abre
+    const chave = `midia_link:${x.id}`;
+    let salvo = null;
+    try { salvo = JSON.parse((await db.lerEstado(chave)) || "null"); } catch {}
+    if (!salvo || Date.now() - salvo.quando > LINK_DA_MIDIA_MS) {
+      const numero = x.numero_wa || req.crm.agente.numeros[0];
+      const { url } = await uazap.linkDaMidia(numero, x.message_id, { tipo: x.tipo });
+      salvo = { url, quando: Date.now() };
+      await db.gravarEstado(chave, JSON.stringify(salvo));
+    }
+    res.set("Cache-Control", "private, max-age=3600");
+    res.redirect(302, salvo.url);
+  } catch (e) {
+    res.status(404).json({ erro: `Não deu para abrir este arquivo: ${e.message}` });
+  }
+});
 
 // Responder pelo CRM: a mensagem sai pelo WhatsApp do agente, e o agente para nesta conversa até "Agente continua".
 app.post("/api/crm/conversas/:leadId/responder", rotaCrm(async (req) => {
