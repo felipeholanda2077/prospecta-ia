@@ -330,6 +330,18 @@ app.get("/previa/:token", (req, res, next) => {
   res.set({ ...SEM_CACHE, "Referrer-Policy": "no-referrer" }).type("html").send(fs.readFileSync(arquivo, "utf8"));
 });
 
+// Fotos e arquivos de uma prévia feita à mão, em config/previas/assets/<nome>/ (só imagens, nome simples, sem subpastas).
+const TIPOS_DE_ARQUIVO_DA_PREVIA = { webp: "image/webp", jpg: "image/jpeg", png: "image/png", svg: "image/svg+xml", avif: "image/avif" };
+app.get("/previa/:nome/a/:arquivo", (req, res, next) => {
+  const nome = String(req.params.nome ?? "");
+  const arquivo = String(req.params.arquivo ?? "");
+  const m = /^[a-z0-9][a-z0-9-]{0,80}\.(webp|jpg|png|svg|avif)$/.exec(arquivo);
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(nome) || !m) return next();
+  const caminho = path.join(PASTA_PREVIAS, "assets", nome, arquivo);
+  if (!fs.existsSync(caminho)) return res.sendStatus(404);
+  res.set({ "Content-Type": TIPOS_DE_ARQUIVO_DA_PREVIA[m[1]], "Cache-Control": "public, max-age=604800", "X-Robots-Tag": "noindex" }).send(fs.readFileSync(caminho));
+});
+
 // Rascunho de como ficaria o site da empresa, montado na hora com os dados públicos dela (nenhum outro lead aparece).
 app.get("/previa/:token", async (req, res) => {
   const lead = await db.buscarLeadPorToken(String(req.params.token ?? ""));

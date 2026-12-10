@@ -1,0 +1,789 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Toca do Lobo Doceria | Bolos, copos da felicidade e brownies em Cotia</title>
+<meta name="description" content="Toca do Lobo Doceria em Cotia: bolos, copos da felicidade, bolos no pote, brownies recheados e brigadeiros feitos à mão. Peça pelo WhatsApp ou visite a loja no Jd Petrópolis.">
+<meta name="theme-color" content="#f7b32b">
+<link rel="icon" href="/previa/tocadolobo/a/logo-circ.webp">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wdth,wght@12..96,75..100,300..800&display=swap" rel="stylesheet">
+<link rel="preload" as="image" href="/previa/tocadolobo/a/bolo-real.webp">
+<style>
+:root{
+  --mel:#f7b32b;--mel2:#ffcf5c;--mel3:#fff0c4;
+  --choco:#2a140e;--choco2:#45231a;--cacau:#7a4a33;
+  --estudio:#ecebe6;--branco:#fff;--morango:#d9402f;--verde:#1f9d55;
+  --f:'Bricolage Grotesque',system-ui,sans-serif;
+  --raio:26px;--ease:cubic-bezier(.2,.8,.2,1);
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
+body{font-family:var(--f);font-optical-sizing:auto;background:var(--mel);color:var(--choco);font-size:17px;line-height:1.55;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button,input,select,textarea{font:inherit;color:inherit}
+button{background:none;border:0;cursor:pointer}
+:focus-visible{outline:3px solid var(--choco);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1240px,92vw);margin:0 auto}
+h1,h2,h3{font-weight:800;line-height:.98;letter-spacing:-.025em;font-variation-settings:"opsz" 96}
+h2{font-size:clamp(2.5rem,5.6vw,4.8rem)}
+.sub{font-size:1.12rem;max-width:46ch;opacity:.86}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:56px;padding:0 26px;border-radius:999px;font-weight:700;font-size:1rem;white-space:nowrap;transition:transform .25s var(--ease),background .25s,box-shadow .25s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn:active{transform:scale(.97)}
+.b-choco{background:var(--choco);color:var(--mel3)}
+.b-choco:hover{background:var(--choco2);transform:translateY(-2px)}
+.b-mel{background:var(--mel);color:var(--choco)}
+.b-mel:hover{background:var(--mel2);transform:translateY(-2px)}
+.b-linha{box-shadow:inset 0 0 0 2px currentColor}
+.b-linha:hover{transform:translateY(-2px)}
+.b-wa{background:var(--verde);color:#fff}
+.b-wa:hover{background:#178547;transform:translateY(-2px)}
+
+/* ===== topo ===== */
+.topo{position:fixed;inset:0 0 auto;z-index:60;transition:background .4s,box-shadow .4s,transform .4s var(--ease)}
+.topo.s{background:rgba(247,179,43,.88);backdrop-filter:blur(14px) saturate(1.3);-webkit-backdrop-filter:blur(14px) saturate(1.3);box-shadow:0 1px 0 #2a140e1a}
+.topo .wrap{height:78px;display:flex;align-items:center;justify-content:space-between;gap:20px}
+.topo .logo img{height:50px;width:auto}
+.topo nav{display:flex;align-items:center;gap:28px;font-weight:600;font-size:.98rem}
+.topo nav a.l{position:relative}
+.topo nav a.l::after{content:"";position:absolute;left:0;right:0;bottom:-4px;height:2px;background:currentColor;transform:scaleX(0);transform-origin:left;transition:transform .3s var(--ease)}
+.topo nav a.l:hover::after{transform:none}
+.sacola-btn{position:relative;display:inline-flex;align-items:center;gap:9px;height:46px;padding:0 18px;border-radius:999px;background:var(--choco);color:var(--mel3);font-weight:700;font-size:.95rem}
+.sacola-btn svg{width:19px;height:19px}
+.sacola-btn .n{position:absolute;top:-6px;right:-6px;min-width:22px;height:22px;padding:0 6px;border-radius:11px;background:var(--morango);color:#fff;font-size:.74rem;display:grid;place-items:center;transform:scale(0)}
+@media(max-width:960px){.topo nav a.l{display:none}.topo .logo img{height:42px}}
+@media(max-width:520px){.sacola-btn .t{display:none}.sacola-btn{width:46px;padding:0;justify-content:center}}
+
+/* ===== hero 3D ===== */
+.hero{position:relative;height:460vh;background:radial-gradient(120% 80% at 80% 10%,#ffc94d 0%,var(--mel) 55%)}
+.hero .fixo{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+.hero .grade{height:100%;display:grid;grid-template-columns:1fr minmax(0,1.04fr);gap:clamp(28px,4vw,64px);align-items:center;padding-top:78px}
+.hero h1{font-size:clamp(2.9rem,5.4vw,5.5rem);margin-bottom:22px}
+.hero h1 .pal{display:inline-block;will-change:transform}
+.hero .acoes{display:flex;gap:12px;flex-wrap:wrap;margin-top:30px}
+.etapas{margin-top:34px;max-width:440px;min-height:150px;position:relative;padding-top:26px}
+.etapa{position:absolute;top:26px;left:0;right:0;opacity:0;pointer-events:none}
+.etapa.v{pointer-events:auto}
+.etapa b{display:block;font-size:1.5rem;font-weight:800;letter-spacing:-.015em;margin-bottom:6px}
+.etapa p{opacity:.8}
+.trilho{position:absolute;top:0;left:0;display:flex;gap:6px;width:min(440px,100%)}
+.trilho i{flex:1;height:4px;border-radius:2px;background:#2a140e26;overflow:hidden;position:relative}
+.trilho i::after{content:"";position:absolute;inset:0;background:var(--choco);transform:scaleX(var(--x,0));transform-origin:left}
+.estudio{position:relative;height:min(84svh,800px);aspect-ratio:4/5;max-width:100%;justify-self:center;border-radius:34px;overflow:hidden;background:radial-gradient(90% 70% at 50% 30%,#f6f5f2 0%,#e9e7e2 60%,#dfdcd5 100%);box-shadow:0 50px 90px -40px #6b3a0a99,0 0 0 1px #2a140e14}
+.estudio canvas{position:absolute;inset:0;width:100%!important;height:100%!important;touch-action:pan-y}
+.estudio .real{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 52%;--r:0%;-webkit-mask-image:linear-gradient(104deg,#000 calc(var(--r) - 1.5%),transparent var(--r));mask-image:linear-gradient(104deg,#000 calc(var(--r) - 1.5%),transparent var(--r));will-change:mask-image,transform}
+.faca{position:absolute;top:-10%;left:0;width:3px;height:120%;background:#fff;box-shadow:0 0 14px 4px #fff,0 0 40px 10px #ffe7a0aa;border-radius:2px;opacity:0;pointer-events:none;will-change:transform}
+.estudio .selo{position:absolute;left:18px;bottom:18px;display:flex;align-items:center;gap:8px;background:#fff;border-radius:999px;padding:8px 14px 8px 8px;font-weight:700;font-size:.85rem;opacity:0;transform:translateY(10px);box-shadow:0 10px 24px -12px #0005}
+.estudio .selo i{width:22px;height:22px;border-radius:50%;background:var(--mel);display:grid;place-items:center}
+.estudio .selo svg{width:13px;height:13px}
+.rotulo{position:absolute;left:0;top:0;display:flex;align-items:center;gap:8px;font-weight:700;font-size:.86rem;white-space:nowrap;opacity:0;pointer-events:none;will-change:transform}
+.rotulo::before{content:"";width:28px;height:2px;background:var(--choco);border-radius:1px}
+.rotulo span{background:#fff;padding:6px 12px;border-radius:999px;box-shadow:0 8px 18px -10px #0006}
+.dica-rolar{position:absolute;left:4vw;bottom:26px;display:flex;flex-direction:column;align-items:center;gap:6px;font-size:.8rem;font-weight:700;color:#2a140eaa}
+.dica-rolar i{width:22px;height:34px;border:2px solid currentColor;border-radius:12px;position:relative}
+.dica-rolar i::after{content:"";position:absolute;left:50%;top:6px;width:4px;height:7px;margin-left:-2px;border-radius:2px;background:currentColor;animation:rola 1.6s infinite}
+@keyframes rola{60%{transform:translateY(9px);opacity:0}100%{opacity:0}}
+.carregando{position:absolute;inset:0;display:grid;place-items:center;font-weight:700;color:#2a140e88;font-size:.9rem;transition:opacity .5s}
+@media(max-width:960px){
+  .hero{height:420vh}
+  .hero .grade{grid-template-columns:1fr;grid-template-rows:auto 1fr auto;gap:14px;padding-top:92px;padding-bottom:18px;align-items:stretch}
+  .hero h1{font-size:clamp(2.1rem,8.6vw,3.2rem);margin:0}
+  .hero .txt{display:contents}
+  .hero h1{order:1}.estudio{order:2}.etapas{order:3}
+  .hero .acoes,.hero .sub,.dica-rolar{display:none}
+  .estudio{height:auto;width:100%;max-height:none;aspect-ratio:auto;min-height:0;align-self:stretch;border-radius:28px}
+  .etapas{margin:0;min-height:112px;max-width:none;padding-top:18px}.etapa{top:18px}
+  .etapa b{font-size:1.2rem;margin-bottom:2px}.etapa p{font-size:.95rem}
+  .trilho{width:100%}
+  .rotulo{font-size:.76rem}.rotulo::before{width:16px}
+}
+
+/* ===== faixa ===== */
+.faixa{background:var(--choco);color:var(--mel);overflow:hidden;padding:26px 0;position:relative;z-index:2}
+.faixa .corre{display:flex;gap:44px;white-space:nowrap;width:max-content;will-change:transform}
+.faixa span{font-size:clamp(1.6rem,3.4vw,2.8rem);font-weight:800;letter-spacing:-.02em;display:flex;align-items:center;gap:44px}
+.faixa span::after{content:"";width:18px;height:18px;border-radius:50%;background:radial-gradient(circle at 35% 35%,#8a5a3c,#3b2016 70%);box-shadow:0 0 0 3px #f7b32b33}
+
+/* ===== seções claras ===== */
+.claro{background:var(--estudio);position:relative;z-index:2}
+.cab{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:40px}
+.cab .sub{margin-top:14px}
+
+/* queridinhos */
+.queridos{padding:110px 0 90px}
+.setas{display:flex;gap:10px}
+.setas button{width:56px;height:56px;border-radius:50%;background:#fff;display:grid;place-items:center;box-shadow:0 0 0 1px #2a140e1f;transition:background .2s}
+.setas button:hover{background:var(--mel)}
+.setas svg{width:22px;height:22px}
+.esteira{--pad:max(4vw,calc((100vw - 1240px)/2));display:flex;gap:22px;overflow-x:auto;scroll-snap-type:x mandatory;scroll-padding-inline:var(--pad);padding:20px var(--pad) 40px;scrollbar-width:none;perspective:1200px}
+.esteira::-webkit-scrollbar{display:none}
+.card{flex:0 0 clamp(260px,26vw,340px);scroll-snap-align:start;background:#fff;border-radius:var(--raio);overflow:hidden;transform-style:preserve-3d;will-change:transform;box-shadow:0 30px 50px -36px #2a140e77;position:relative}
+.card .foto{aspect-ratio:1;overflow:hidden;background:#f6f5f2}
+.card .foto img{width:100%;height:100%;object-fit:cover;transform:scale(1.02);transition:transform .7s var(--ease)}
+.card:hover .foto img{transform:scale(1.08)}
+.card .info{padding:18px 20px 20px;display:flex;flex-direction:column;gap:4px}
+.card h3{font-size:1.2rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;font-variation-settings:"opsz" 24}
+.card .preco{display:flex;align-items:center;justify-content:space-between;margin-top:12px}
+.card .preco strong{font-size:1.45rem;font-weight:800;letter-spacing:-.02em}
+.selo-vend{position:absolute;top:14px;left:14px;background:var(--choco);color:var(--mel);font-size:.76rem;font-weight:700;padding:6px 11px;border-radius:999px;transform:translateZ(40px)}
+.mais{width:46px;height:46px;border-radius:50%;background:var(--mel);display:grid;place-items:center;transition:transform .25s var(--ease),background .2s}
+.mais:hover{background:var(--mel2);transform:rotate(90deg)}
+.mais svg{width:20px;height:20px}
+
+/* cardápio */
+.cardapio{padding:40px 0 120px}
+.abas{position:sticky;top:86px;z-index:20;display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:8px;background:#fff;border-radius:999px;box-shadow:0 14px 30px -22px #2a140e88;margin-bottom:34px;width:max-content;max-width:100%}
+.abas::-webkit-scrollbar{display:none}
+.aba{position:relative;padding:11px 18px;border-radius:999px;font-weight:700;font-size:.95rem;white-space:nowrap;z-index:1;transition:color .3s}
+.aba[aria-selected=true]{color:var(--mel3)}
+.aba .pilula{position:absolute;inset:0;border-radius:999px;background:var(--choco);z-index:-1}
+.itens{display:grid;grid-template-columns:repeat(2,1fr);gap:16px}
+.item{display:grid;grid-template-columns:112px 1fr;gap:18px;align-items:center;background:#fff;border-radius:22px;padding:12px 16px 12px 12px;transition:box-shadow .3s}
+.item:hover{box-shadow:0 20px 36px -26px #2a140e88}
+.item img{width:112px;height:112px;border-radius:16px;object-fit:cover}
+.item h3{font-size:1.08rem;font-weight:700;letter-spacing:-.01em;line-height:1.2;font-variation-settings:"opsz" 24}
+.item p{font-size:.9rem;opacity:.7;margin-top:4px;line-height:1.4;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.item .pe{display:flex;align-items:center;justify-content:space-between;margin-top:10px}
+.item .pe strong{font-size:1.15rem;font-weight:800}
+.item .tag{font-size:.72rem;font-weight:700;background:var(--mel3);padding:3px 8px;border-radius:999px;margin-left:6px;vertical-align:middle}
+.item .mais{width:40px;height:40px}
+@media(max-width:860px){.itens{grid-template-columns:1fr}.item{grid-template-columns:92px 1fr}.item img{width:92px;height:92px}.abas{top:84px}}
+.apps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin-top:40px;font-weight:600}
+.apps a{padding:10px 16px;border-radius:999px;background:#fff;font-weight:700;font-size:.92rem;box-shadow:0 0 0 1px #2a140e1a;transition:background .2s}
+.apps a:hover{background:var(--mel)}
+
+/* festival de fatias */
+.festival{background:var(--choco);color:var(--mel3);padding:120px 0;position:relative;z-index:2;overflow:hidden}
+.festival .grade{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}
+.festival h2{color:var(--mel)}
+.roda-box{position:relative;aspect-ratio:1;max-width:560px;width:100%;justify-self:center}
+.roda{width:100%;height:100%;overflow:visible}
+.roda .fatia{cursor:pointer;transition:filter .3s}
+.roda .fatia:hover{filter:brightness(1.12)}
+.roda .fatia:focus{outline:none}.roda .fatia:focus-visible{filter:brightness(1.25)}
+.roda-centro{position:absolute;left:50%;top:50%;width:38%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;background:var(--choco);display:grid;place-items:center;text-align:center;box-shadow:0 0 0 8px #2a140e,0 0 0 9px #f7b32b44;pointer-events:none}
+.roda-centro small{display:block;font-size:.78rem;font-weight:600;opacity:.75}
+.roda-centro b{display:block;font-size:clamp(1.4rem,2.6vw,2.1rem);font-weight:800;color:var(--mel);line-height:1;margin:4px 0}
+.escolhas{display:flex;flex-direction:column;gap:10px;margin:28px 0}
+.escolha{display:flex;align-items:center;justify-content:space-between;gap:12px;border:1.5px dashed #f7b32b55;border-radius:16px;padding:14px 16px;min-height:58px;font-weight:700}
+.escolha.cheia{border-style:solid;background:#f7b32b14}
+.escolha .x{width:30px;height:30px;border-radius:50%;background:#ffffff14;display:grid;place-items:center}
+.calda{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:26px;align-items:center}
+.calda span{font-weight:600;margin-right:6px;opacity:.85}
+.calda label{cursor:pointer}
+.calda input{position:absolute;opacity:0;pointer-events:none}
+.calda label span.op{display:inline-block;padding:9px 16px;border-radius:999px;box-shadow:inset 0 0 0 1.5px #f7b32b66;font-weight:700;margin:0;opacity:1;transition:background .2s,color .2s}
+.calda input:checked+span.op{background:var(--mel);color:var(--choco)}
+.calda input:focus-visible+span.op{outline:3px solid var(--mel3);outline-offset:2px}
+.festival .nota{font-size:.9rem;opacity:.65;margin-top:18px}
+.vitrine-foto{margin-top:90px;border-radius:30px;overflow:hidden;position:relative;height:min(70vh,620px)}
+.vitrine-foto img{width:100%;height:120%;object-fit:cover;will-change:transform}
+.vitrine-foto figcaption{position:absolute;left:24px;bottom:24px;background:var(--mel);color:var(--choco);font-weight:800;padding:12px 18px;border-radius:16px;font-size:1.05rem;max-width:calc(100% - 48px)}
+@media(max-width:960px){.festival .grade{grid-template-columns:1fr;gap:40px}.festival{padding:90px 0}}
+
+/* natal */
+.natal{background:#fff;padding:120px 0;position:relative;z-index:2;overflow:hidden}
+.natal .grade{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.natal .fotos{display:grid;grid-template-columns:1fr 1fr;gap:16px;align-items:end}
+.natal .fotos figure{border-radius:26px;overflow:hidden;position:relative}
+.natal .fotos figure:first-child{aspect-ratio:4/5}
+.natal .fotos figure:last-child{aspect-ratio:4/5;margin-bottom:60px}
+.natal .fotos img{width:100%;height:100%;object-fit:cover}
+.natal .fotos figcaption{position:absolute;left:12px;bottom:12px;background:#fff;font-weight:700;font-size:.84rem;padding:6px 12px;border-radius:999px}
+.contagem{display:flex;gap:12px;margin:26px 0 30px}
+.contagem div{background:var(--estudio);border-radius:18px;padding:14px 18px;min-width:92px;text-align:center}
+.contagem b{display:block;font-size:2.4rem;font-weight:800;line-height:1;letter-spacing:-.03em}
+.contagem small{font-weight:600;opacity:.7;font-size:.82rem}
+.natal ul{list-style:none;display:flex;flex-direction:column;gap:12px;margin:22px 0 4px}
+.natal li{display:flex;gap:12px;align-items:flex-start}
+.natal li::before{content:"";flex:none;width:10px;height:10px;border-radius:50%;background:var(--mel);margin-top:9px}
+@media(max-width:960px){.natal .grade{grid-template-columns:1fr}.natal{padding:90px 0}}
+
+/* galeria */
+.galeria{background:var(--mel);padding:120px 0 110px;position:relative;z-index:2;overflow:hidden}
+.linha-g{display:flex;gap:18px;width:max-content;will-change:transform}
+.linha-g+.linha-g{margin-top:18px}
+.linha-g figure{height:clamp(220px,30vw,360px);border-radius:24px;overflow:hidden;flex:none;background:#fff}
+.linha-g img{height:100%;width:auto;object-fit:cover}
+.galeria .cab{margin-bottom:50px}
+.galeria .rodape{display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;margin-top:56px}
+
+/* visite */
+.visite{background:var(--estudio);padding:120px 0;position:relative;z-index:2}
+.visite .caixa{display:grid;grid-template-columns:.85fr 1.15fr;gap:22px}
+.fachada{border-radius:30px;overflow:hidden;position:relative;min-height:520px}
+.fachada img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.painel-v{background:#fff;border-radius:30px;padding:clamp(26px,4vw,48px);display:flex;flex-direction:column;gap:22px}
+.aberto{display:inline-flex;align-items:center;gap:10px;font-weight:800;font-size:1.05rem}
+.aberto i{width:12px;height:12px;border-radius:50%;background:#aaa}
+.aberto.on i{background:var(--verde);box-shadow:0 0 0 0 #1f9d5599;animation:pulsa 1.8s infinite}
+@keyframes pulsa{70%{box-shadow:0 0 0 10px #1f9d5500}100%{box-shadow:0 0 0 0 #1f9d5500}}
+.semana{display:grid;grid-template-columns:repeat(7,1fr);gap:6px}
+.semana div{text-align:center;border-radius:14px;padding:12px 4px;background:var(--estudio);font-weight:700;font-size:.85rem}
+.semana div small{display:block;font-weight:600;opacity:.65;font-size:.72rem;margin-top:2px}
+.semana div.fechado{opacity:.45}
+.semana div.hoje{background:var(--choco);color:var(--mel)}
+.mapa{border-radius:20px;overflow:hidden;height:240px;background:var(--estudio)}
+.mapa iframe{width:100%;height:100%;border:0}
+.visite address{font-style:normal;font-weight:600;font-size:1.08rem}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chips span{background:var(--mel3);font-weight:700;font-size:.85rem;padding:7px 12px;border-radius:999px}
+.semana-txt{display:none;font-weight:600;opacity:.75;margin-top:-10px}
+@media(max-width:960px){.visite .caixa{grid-template-columns:1fr}.fachada{min-height:420px}.semana{gap:4px}.semana div{padding:10px 2px;font-size:.8rem}.semana div small{display:none}.semana-txt{display:block}}
+
+footer{background:var(--choco);color:#fff0c4cc;padding:60px 0 120px;position:relative;z-index:2}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:30px;flex-wrap:wrap}
+footer img{width:86px;height:86px;border-radius:50%}
+footer .marca{display:flex;gap:18px;align-items:center}
+footer .marca b{display:block;color:var(--mel);font-size:1.3rem;font-weight:800}
+footer .lk{display:flex;gap:18px;flex-wrap:wrap;font-weight:600}
+footer .lk a:hover{color:var(--mel)}
+footer .ass{width:100%;border-top:1px solid #fff0c41f;padding-top:22px;font-size:.85rem;opacity:.7;display:flex;justify-content:space-between;flex-wrap:wrap;gap:10px}
+@media(min-width:961px){footer{padding-bottom:60px}}
+
+/* sacola */
+.fundo{position:fixed;inset:0;background:#2a140e80;z-index:80;opacity:0;pointer-events:none;backdrop-filter:blur(3px)}
+.gaveta{position:fixed;top:10px;right:10px;bottom:10px;width:min(440px,calc(100vw - 20px));background:#fff;border-radius:28px;z-index:85;display:flex;flex-direction:column;transform:translateX(110%);overflow:hidden;box-shadow:0 30px 80px -20px #0007}
+.g-topo{display:flex;justify-content:space-between;align-items:center;padding:22px 24px 14px}
+.g-topo h3{font-size:1.8rem}
+.g-topo button{width:44px;height:44px;border-radius:50%;background:var(--estudio);font-size:1.3rem;display:grid;place-items:center}
+.g-lista{flex:1;overflow:auto;padding:4px 24px}
+.g-item{display:grid;grid-template-columns:64px 1fr auto;gap:12px;align-items:center;padding:12px 0;border-bottom:1px solid #2a140e14}
+.g-item img{width:64px;height:64px;border-radius:14px;object-fit:cover}
+.g-item b{display:block;font-weight:700;font-size:.95rem;line-height:1.25}
+.g-item small{opacity:.65;font-weight:600}
+.g-item .q{display:flex;align-items:center;gap:4px;margin-top:6px}
+.g-item .q button{width:28px;height:28px;border-radius:50%;background:var(--estudio);font-weight:800;display:grid;place-items:center}
+.g-item .q output{min-width:20px;text-align:center;font-weight:700;font-size:.9rem}
+.g-item .v{font-weight:800}
+.g-vazio{text-align:center;padding:50px 10px;opacity:.75;font-weight:600}
+.g-fim{padding:16px 24px 22px;border-top:1px solid #2a140e14;background:#fff}
+.g-total{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:14px}
+.g-total b{font-size:2rem;font-weight:800;letter-spacing:-.02em}
+.modo{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:10px}
+.modo label{display:flex;gap:8px;align-items:center;padding:12px;border-radius:14px;box-shadow:inset 0 0 0 1.5px #2a140e22;font-weight:700;font-size:.9rem;cursor:pointer}
+.modo label:has(input:checked){box-shadow:inset 0 0 0 2px var(--choco);background:var(--mel3)}
+.modo input{accent-color:var(--choco)}
+.g-fim input[type=text]{width:100%;height:50px;border-radius:14px;border:0;box-shadow:inset 0 0 0 1.5px #2a140e22;padding:0 14px;margin-bottom:8px;outline:0}
+.g-fim input[type=text]:focus{box-shadow:inset 0 0 0 2px var(--choco)}
+.g-fim .btn{width:100%}
+.g-fim .obs{font-size:.8rem;opacity:.65;margin:-2px 0 10px}
+.voa{position:fixed;z-index:95;width:64px;height:64px;border-radius:16px;object-fit:cover;pointer-events:none;box-shadow:0 14px 30px #0005}
+
+.barra-cel{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:70;display:none;gap:8px;transform:translateY(140%)}
+.barra-cel button,.barra-cel a{flex:1;height:56px;border-radius:999px;display:flex;align-items:center;justify-content:center;gap:9px;font-weight:700;box-shadow:0 16px 30px -12px #0008}
+.barra-cel svg{width:20px;height:20px}
+.barra-cel .s{background:var(--choco);color:var(--mel3)}
+.barra-cel .w{background:var(--verde);color:#fff;flex:.85}
+@media(max-width:960px){.barra-cel{display:flex}}
+.aviso{position:fixed;left:50%;bottom:96px;z-index:96;background:var(--choco);color:var(--mel3);padding:12px 20px;border-radius:999px;font-weight:700;font-size:.9rem;opacity:0;transform:translate(-50%,16px);pointer-events:none;max-width:90vw;text-align:center}
+@media(min-width:961px){.aviso{bottom:30px}}
+
+@media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="topo" id="topo">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Toca do Lobo Doceria, início"><img src="/previa/tocadolobo/a/logo.webp" alt="Toca do Lobo Doceria" width="364" height="223"></a>
+    <nav>
+      <a class="l" href="#cardapio">Cardápio</a>
+      <a class="l" href="#festival">Festival de Fatias</a>
+      <a class="l" href="#natal">Natal</a>
+      <a class="l" href="#visite">Visite a Toca</a>
+      <button class="sacola-btn" id="abreSacola" aria-label="Abrir minha sacola"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="t">Minha sacola</span><span class="n" id="qtdTopo">0</span></button>
+    </nav>
+  </div>
+</header>
+
+<section class="hero" id="inicio">
+  <div class="fixo">
+    <div class="wrap grade">
+      <div class="txt">
+        <h1 id="titulo">A sua próxima vontade de doce tem endereço.</h1>
+        <p class="sub">Confeitaria artesanal em Cotia. Bolos, copos da felicidade, brownies e brigadeiros feitos à mão, com aquele gosto que você reconhece de longe.</p>
+        <div class="acoes">
+          <a class="btn b-choco" href="#cardapio">Ver o cardápio</a>
+          <a class="btn b-linha" id="waHero" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+        </div>
+        <div class="etapas" id="etapas">
+          <div class="etapa" data-i="0"><b>Role e veja o bolo nascer</b><p>Camada por camada, do jeito que a gente monta aqui na Toca.</p></div>
+          <div class="etapa" data-i="1"><b>Quatro camadas de capricho</b><p>Massa de chocolate fofinha, brigadeiro cremoso, creme de maracujá e ganache com brigadeiros.</p></div>
+          <div class="etapa" data-i="2"><b>Corta uma fatia?</b><p>Recheio generoso do começo ao fim. É por isso que a fatia some rápido.</p></div>
+          <div class="etapa" data-i="3"><b>Agora, o de verdade.</b><p>Bolo de brigadeiro com maracujá, feito na Toca e fotografado na nossa bancada.</p></div>
+          <div class="trilho" id="trilho"><i></i><i></i><i></i><i></i></div>
+        </div>
+      </div>
+      <div class="estudio" id="estudio">
+        <div class="carregando" id="carregando">Assando o bolo...</div>
+        <img class="real" id="real" src="/previa/tocadolobo/a/bolo-real.webp" srcset="/previa/tocadolobo/a/bolo-real-m.webp 540w, /previa/tocadolobo/a/bolo-real.webp 1080w" sizes="(max-width:960px) 92vw, 640px" alt="Bolo de brigadeiro com creme de maracujá e brigadeiros por cima, da Toca do Lobo">
+        <div class="faca" id="faca"></div>
+        <div class="selo" id="selo"><i><svg viewBox="0 0 24 24" fill="none" stroke="#2a140e" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="m5 12 5 5 9-10"/></svg></i>Foto real do bolo da Toca</div>
+      </div>
+    </div>
+    <div class="dica-rolar" id="dicaRolar"><i></i>role</div>
+  </div>
+</section>
+
+<div class="faixa" aria-hidden="true"><div class="corre" id="faixa"></div></div>
+
+<section class="claro queridos" id="queridos">
+  <div class="wrap cab">
+    <div><h2>Os queridinhos<br>da Toca</h2><p class="sub">Os mais pedidos da semana. Toque no mais e eles vão pra sua sacola.</p></div>
+    <div class="setas"><button id="esq" aria-label="Anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M15 5l-7 7 7 7"/></svg></button><button id="dir" aria-label="Próximo"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M9 5l7 7-7 7"/></svg></button></div>
+  </div>
+  <div class="esteira" id="esteira"></div>
+</section>
+
+<section class="claro cardapio" id="cardapio">
+  <div class="wrap">
+    <div class="cab"><div><h2>Cardápio</h2><p class="sub">Tudo que sai da nossa cozinha todos os dias. Monte o pedido aqui e envie pelo WhatsApp.</p></div></div>
+    <div class="abas" role="tablist" id="abas"></div>
+    <div class="itens" id="itens"></div>
+    <div class="apps"><span>Prefere aplicativo? A Toca também está no</span><a href="https://www.ifood.com.br/delivery/cotia-sp/toca-do-lobo-doceria-jardim-petropolis/39be7b5f-56ec-4d68-abde-b07070420eb5" target="_blank" rel="noopener">iFood</a><a href="https://oia.99app.com/dlp9/VfYhPs" target="_blank" rel="noopener">99Food</a><a href="https://instadelivery.com.br/tocadolobodoceria" target="_blank" rel="noopener">Entrega própria</a></div>
+  </div>
+</section>
+
+<section class="festival" id="festival">
+  <div class="wrap">
+    <div class="grade">
+      <div class="roda-box">
+        <svg class="roda" id="roda" viewBox="-220 -220 440 440" role="group" aria-label="Escolha até duas fatias"></svg>
+        <div class="roda-centro"><div><small>Festival de Fatias</small><b id="centroPreco">R$ 25</b><small id="centroTxt">a fatia</small></div></div>
+      </div>
+      <div>
+        <h2>Festival de Fatias</h2>
+        <p class="sub" style="margin-top:16px">Nos fins de semana de festival, a vitrine enche de bolos em fatia. Escolha suas favoritas na roda: uma sai por R$ 25 e duas saem por R$ 45, com calda grátis.</p>
+        <div class="escolhas" id="escolhas"></div>
+        <div class="calda"><span>Calda grátis:</span>
+          <label><input type="radio" name="calda" value="chocolate" checked><span class="op">Chocolate</span></label>
+          <label><input type="radio" name="calda" value="leite Ninho"><span class="op">Leite Ninho</span></label>
+        </div>
+        <a class="btn b-mel" id="reservar" target="_blank" rel="noopener">Reservar minhas fatias</a>
+        <p class="nota">O festival acontece em datas especiais, com delivery e loja física. Reserve pelo WhatsApp e a gente avisa a próxima data.</p>
+      </div>
+    </div>
+    <figure class="vitrine-foto" id="vitrineFoto"><img src="/previa/tocadolobo/a/vitrine.webp" alt="Vitrine da Toca do Lobo cheia de bolos em fatia" loading="lazy"><figcaption>Vitrine de dia de festival</figcaption></figure>
+  </div>
+</section>
+
+<section class="natal" id="natal">
+  <div class="wrap grade">
+    <div>
+      <h2>Natal com gosto de Toca</h2>
+      <p class="sub" style="margin-top:16px">O cardápio natalino chegou para adoçar a ceia e reunir a família em volta da mesa.</p>
+      <ul>
+        <li><span><b>Pudim de leite</b>, cremoso e super lisinho, com calda de caramelo.</span></li>
+        <li><span><b>Sobremesas de maracujá</b>, com brownie, brigadeiro e aquele azedinho que equilibra tudo.</span></li>
+        <li><span><b>Encomendas para a ceia</b>, combinadas direto com a gente.</span></li>
+      </ul>
+      <div class="contagem" id="contagem"></div>
+      <div style="display:flex;gap:12px;flex-wrap:wrap">
+        <a class="btn b-choco" id="waNatal" target="_blank" rel="noopener">Encomendar para o Natal</a>
+        <a class="btn b-linha" href="https://canva.link/3ag473o7opojfqd" target="_blank" rel="noopener">Ver o cardápio de Natal</a>
+      </div>
+    </div>
+    <div class="fotos">
+      <figure><img src="/previa/tocadolobo/a/pudim.webp" alt="Pudim de leite com calda de caramelo" loading="lazy"><figcaption>Pudim natalino</figcaption></figure>
+      <figure><img src="/previa/tocadolobo/a/copo-brig-maracuja.webp" alt="Sobremesa de brownie com maracujá e brigadeiros" loading="lazy"><figcaption>Maracujá com brigadeiro</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section class="galeria" id="galeria">
+  <div class="wrap cab"><div><h2>Feito à mão,<br>para a sua festa</h2><p class="sub">Bandejas de brigadeiro, morangos com recheio, travessas e caixas de presente. É só contar a ocasião que a gente monta.</p></div></div>
+  <div class="linha-g" id="linhaA"></div>
+  <div class="linha-g" id="linhaB"></div>
+  <div class="wrap rodape"><p class="sub" style="opacity:1;font-weight:600">Aniversário, chá, festa da firma ou presente de última hora.</p><a class="btn b-choco" id="waFesta" target="_blank" rel="noopener">Pedir um orçamento</a></div>
+</section>
+
+<section class="visite" id="visite">
+  <div class="wrap">
+    <div class="cab"><div><h2>Visite a Toca</h2></div></div>
+    <div class="caixa">
+      <figure class="fachada"><img src="/previa/tocadolobo/a/fachada.webp" alt="Fachada amarela da Toca do Lobo Doceria" loading="lazy"></figure>
+      <div class="painel-v">
+        <div class="aberto" id="aberto"><i></i><span>...</span></div>
+        <div class="semana" id="semana"></div>
+        <p class="semana-txt">Quarta a domingo, das 13h às 20h</p>
+        <address>Rua das Macieiras, 190<br>Jd Petrópolis, Cotia, SP</address>
+        <div class="chips"><span>Delivery próprio</span><span>Retirada no balcão</span><span>Aceita VR e VA</span></div>
+        <div class="mapa"><iframe title="Mapa da Toca do Lobo Doceria" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Rua+das+Macieiras,+190,+Jardim+Petr%C3%B3polis,+Cotia+SP&output=embed"></iframe></div>
+        <div style="display:flex;gap:10px;flex-wrap:wrap"><a class="btn b-choco" href="https://maps.app.goo.gl/WmdCLDF1ghS7iYPY8" target="_blank" rel="noopener">Como chegar</a><a class="btn b-wa" id="waVisite" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <div class="marca"><img src="/previa/tocadolobo/a/logo-circ.webp" alt="" loading="lazy"><div><b>Você reconhece,<br>tem gosto de Toca do Lobo!</b></div></div>
+    <div class="lk"><a href="https://www.instagram.com/tocadolobodoceria/" target="_blank" rel="noopener">Instagram</a><a href="https://www.tiktok.com/@tocadolobodoceria" target="_blank" rel="noopener">TikTok</a><a href="https://www.ifood.com.br/delivery/cotia-sp/toca-do-lobo-doceria-jardim-petropolis/39be7b5f-56ec-4d68-abde-b07070420eb5" target="_blank" rel="noopener">iFood</a><a href="#cardapio">Cardápio</a></div>
+    <div class="ass"><span>Toca do Lobo Doceria, Rua das Macieiras, 190, Jd Petrópolis, Cotia. Quarta a domingo, 13h às 20h.</span><span>Prévia de site criada pela Ascend Digital</span></div>
+  </div>
+</footer>
+
+<div class="fundo" id="fundo"></div>
+<aside class="gaveta" id="gaveta" aria-label="Minha sacola" aria-hidden="true">
+  <div class="g-topo"><h3>Minha sacola</h3><button id="fechaSacola" aria-label="Fechar">×</button></div>
+  <div class="g-lista" id="gLista"></div>
+  <div class="g-fim" id="gFim">
+    <div class="g-total"><span id="gQtd">0 itens</span><b id="gTotal">R$ 0,00</b></div>
+    <div class="modo">
+      <label><input type="radio" name="modo" value="retirar" checked>Retirar na loja</label>
+      <label><input type="radio" name="modo" value="entrega">Delivery</label>
+    </div>
+    <input type="text" id="nome" placeholder="Seu nome" autocomplete="name">
+    <input type="text" id="endereco" placeholder="Endereço para entrega" autocomplete="street-address" hidden>
+    <p class="obs" id="obs">Retirada na Rua das Macieiras, 190, de quarta a domingo, 13h às 20h.</p>
+    <a class="btn b-wa" id="enviar" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>Enviar pedido no WhatsApp</a>
+  </div>
+</aside>
+<div class="barra-cel" id="barraCel">
+  <button class="s" id="abreSacola2"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 8h14l-1.2 11.2a2 2 0 0 1-2 1.8H8.2a2 2 0 0 1-2-1.8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span id="celTot">Sacola vazia</span></button>
+  <a class="w" id="waCel" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm5.3 14.1c-.2.6-1.3 1.2-1.8 1.2-.5.1-1 .2-3.3-.7-2.8-1.1-4.5-3.9-4.7-4.1-.1-.2-1.1-1.5-1.1-2.8s.7-2 1-2.3c.2-.3.5-.3.7-.3h.5c.2 0 .4 0 .6.5l.8 2c.1.2.1.4 0 .5l-.4.6-.4.4c-.1.1-.3.3-.1.6.2.3.8 1.3 1.7 2.1 1.2 1 2.1 1.3 2.4 1.5.3.1.5.1.6-.1l.9-1c.2-.3.4-.2.6-.1l1.9.9c.3.1.5.2.5.3.1.1.1.7-.1 1.2Z"/></svg>WhatsApp</a>
+</div>
+<div class="aviso" id="aviso"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/motion@15.0.2/dist/motion.js"></script>
+<script type="importmap">{"imports":{"three":"https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js","three/addons/":"https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"}}</script>
+
+<script>
+/* ======== dados e interface (sem 3D) ======== */
+(function(){
+const M=window.Motion||{};
+const animate=M.animate||((el,kf)=>{try{Object.assign(el.style,{})}catch(e){}return{finished:Promise.resolve(),stop(){}}});
+const stagger=M.stagger||(()=>0);
+const A="/previa/tocadolobo/a/";
+const WA="5511912575578";
+const wa=t=>`https://wa.me/${WA}?text=${encodeURIComponent(t)}`;
+const R=v=>"R$ "+v.toFixed(2).replace(".",",");
+const $=s=>document.querySelector(s);
+const reduz=matchMedia("(prefers-reduced-motion: reduce)").matches;
+window.__toca={animate,reduz};
+
+const P=[
+ {id:"copo-trufado-morango",nome:"Copo Brownie Trufado com Morangos",cat:"copos",p:26.9,d:"O mais pedido da loja: brownie, trufado cremoso e morangos fresquinhos. 200ml.",top:1},
+ {id:"copo-turbinado",nome:"Copo Brownie Turbinado",cat:"copos",p:27.9,d:"Brownie perfeito, brigadeiro preto cremoso e camadas de mousse. 200ml.",top:1},
+ {id:"copo-ferrero",nome:"Copo Ferrero Rocher",cat:"copos",p:29.9,d:"Brigadeiro 50% cacau, Nutella de verdade, xerém de castanhas e brownie. 200ml."},
+ {id:"ninho-duplo-morango",nome:"Copo Ninho Duplo com Morangos",cat:"copos",p:25.9,d:"Mousse de leite Ninho, brigadeiro de Ninho e morangos frescos. 200ml."},
+ {id:"ninho-duplo-uvas",nome:"Copo Ninho Duplo com Uvas",cat:"copos",p:25.9,d:"Mousse de leite Ninho, brigadeiro de Ninho e uvas Thompson. 200ml."},
+ {id:"trufado-uvas",nome:"Copo Brownie Trufado com Uvas",cat:"copos",p:25.9,d:"Para quem ama uva: brownie, trufado e uvas sem caroço. 200ml."},
+ {id:"pote-ninho-nutella",nome:"Bolo no Pote Ninho com Nutella",cat:"potes",p:19,d:"Recheio cremoso de leite Ninho, massa branca fofinha e Nutella. 220ml.",top:1},
+ {id:"pote-ninho-morango",nome:"Bolo no Pote Ninho com Morangos",cat:"potes",p:18,d:"Massa branca, creme de Ninho e morangos selecionados. 220ml.",top:1},
+ {id:"pote-chocolate-morango",nome:"Bolo no Pote Chocolate com Morangos",cat:"potes",p:18,d:"Massa de chocolate famosa, morangos frescos e brigadeiro. 220ml."},
+ {id:"pote-brigadeiro",nome:"Bolo no Pote Brigadeiro Cremoso",cat:"potes",p:18,d:"Massa de chocolate fofinha com camadas de brigadeiro. 220ml."},
+ {id:"pote-abacaxi",nome:"Bolo no Pote Abacaxi com Ninho",cat:"potes",p:18,d:"Massa de baunilha, creme de Ninho e abacaxi caramelizado.",novo:1},
+ {id:"brownie-ninho-nutella",nome:"Brownie Recheado Ninho com Nutella",cat:"brownies",p:18.5,d:"Brownie com casquinha crocante, recheado de brigadeiro de Ninho e Nutella.",top:1},
+ {id:"brownie-choconinho",nome:"Brownie Recheado de Choconinho",cat:"brownies",p:16,d:"Brownie perfeito com os recheios de brigadeiro preto e de Ninho.",top:1},
+ {id:"brownie-brigadeiro",nome:"Brownie Recheado de Brigadeiro",cat:"brownies",p:16,d:"O clássico que nunca falha: brownie com brigadeiro cremoso."},
+ {id:"brownie-tradicional",nome:"Brownie Tradicional",cat:"brownies",p:10,d:"Casquinha crocante por fora, massa molhadinha por dentro."},
+ {id:"brownie-afogado",nome:"Brownie Afogado",cat:"brownies",p:19.9,d:"Brownie afogado em creme de leite Ninho, leve e suave. Pote 220ml."},
+ {id:"brownie-chocolatudo",nome:"Brownie Chocolatudo",cat:"brownies",p:20.9,d:"Para quem ama chocolate: brownies cobertos de brigadeiro. Pote 220ml."},
+ {id:"caixa-brigadeiro-ninho",nome:"Caixa de Brigadeiros de Ninho",cat:"brigadeiros",p:17,d:"Quatro brigadeiros de leite Ninho, super cremosos.",novo:1},
+ {id:"brigadeirao-uvas",nome:"Brigadeirão de Uvas",cat:"brigadeiros",p:15.9,d:"Brigadeiro de Ninho com uvas Thompson e granulado ao leite.",novo:1},
+ {id:"coxinha-ninho-nutella",nome:"Coxinha de Morango Ninho com Nutella",cat:"brigadeiros",p:17.9,d:"Morango suculento envolvido em brigadeiro de Ninho e Nutella."},
+ {id:"mil-folhas",nome:"Mil Folhas de Morango",cat:"especiais",p:26.9,d:"Mousse de Ninho, folhado italiano que derrete na boca e morangos. 250ml.",top:1},
+ {id:"bolo-gelado-coco",nome:"Bolo Gelado de Coco",cat:"especiais",p:16,d:"O clássico de festa, com o toque especial da Toca."},
+ {id:"empadao",nome:"Empadão de Frango com Catupiry",cat:"salgados",p:26,d:"Massa amanteigada que derrete na boca e recheio cremoso de frango.",novo:1}
+];
+const CATS=[["tudo","Tudo"],["copos","Copos da felicidade"],["potes","Bolos no pote"],["brownies","Brownies"],["brigadeiros","Brigadeiros"],["especiais","Mil folhas e gelados"],["salgados","Salgados"]];
+const prod=id=>P.find(x=>x.id===id);
+const icMais='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>';
+
+/* links de WhatsApp */
+$("#waHero").href=wa("Olá, Toca do Lobo! Vim pelo site e quero fazer um pedido.");
+$("#waCel").href=wa("Olá, Toca do Lobo! Vim pelo site.");
+$("#waVisite").href=wa("Olá, Toca do Lobo! Vim pelo site e tenho uma dúvida.");
+$("#waNatal").href=wa("Olá, Toca do Lobo! Quero fazer uma encomenda para o Natal.");
+$("#waFesta").href=wa("Olá, Toca do Lobo! Quero um orçamento de doces para uma festa.");
+
+/* topo */
+const topo=$("#topo"),heroEl=$("#inicio");addEventListener("scroll",()=>{topo.classList.toggle("s",scrollY>30);const v=scrollY>heroEl.offsetHeight-innerHeight*.6?"1":"";if($("#barraCel").dataset.v!==v)$("#barraCel").dataset.v=v},{passive:true});
+
+/* faixa */
+const nomesFaixa=["Copos da felicidade","Bolos no pote","Brownies recheados","Brigadeiros","Mil folhas","Coxinhas de morango","Bolos de festa"];
+$("#faixa").innerHTML=[...nomesFaixa,...nomesFaixa,...nomesFaixa].map(n=>`<span>${n}</span>`).join("");
+(function(){const el=$("#faixa");let x=0,v=0,ly=scrollY,last=performance.now();
+ function f(t){const dt=Math.min(50,t-last);last=t;const dy=scrollY-ly;ly=scrollY;v+=(dy*0.04-v)*0.1;x-=(0.045+Math.abs(v)*0.12)*dt*(v<0?-1:1)*(reduz?0:1);const w=el.scrollWidth/3;if(x<-w)x+=w;if(x>0)x-=w;el.style.transform=`translate3d(${x}px,0,0)`;requestAnimationFrame(f)}requestAnimationFrame(f)})();
+
+/* queridinhos */
+const tops=P.filter(x=>x.top);
+$("#esteira").innerHTML=tops.map((x,i)=>`<article class="card" data-id="${x.id}">${i<3?'<span class="selo-vend">Mais vendido</span>':""}<div class="foto"><img src="${A+x.id}.webp" alt="${x.nome}" loading="lazy"></div><div class="info"><h3>${x.nome}</h3><div class="preco"><strong>${R(x.p)}</strong><button class="mais" data-add="${x.id}" aria-label="Pôr ${x.nome} na sacola">${icMais}</button></div></div></article>`).join("");
+const est=$("#esteira");
+$("#esq").onclick=()=>est.scrollBy({left:-est.clientWidth*.7,behavior:"smooth"});
+$("#dir").onclick=()=>est.scrollBy({left:est.clientWidth*.7,behavior:"smooth"});
+if(matchMedia("(hover:hover)").matches&&!reduz){
+ est.querySelectorAll(".card").forEach(c=>{
+  c.addEventListener("pointermove",e=>{const r=c.getBoundingClientRect(),x=(e.clientX-r.left)/r.width-.5,y=(e.clientY-r.top)/r.height-.5;animate(c,{rotateY:x*14,rotateX:-y*12,y:-6},{type:"spring",stiffness:260,damping:22})});
+  c.addEventListener("pointerleave",()=>animate(c,{rotateY:0,rotateX:0,y:0},{type:"spring",stiffness:200,damping:18}));
+ });
+}
+
+/* cardápio */
+let cat="tudo";
+$("#abas").innerHTML=CATS.map(([k,t])=>`<button class="aba" role="tab" data-c="${k}" aria-selected="${k===cat}">${k===cat?'<span class="pilula"></span>':""}${t}</button>`).join("");
+function itensHTML(){return P.filter(x=>cat==="tudo"||x.cat===cat).map(x=>`<article class="item" data-id="${x.id}"><img src="${A+x.id}.webp" alt="${x.nome}" loading="lazy" width="112" height="112"><div><h3>${x.nome}${x.novo?'<span class="tag">Novidade</span>':""}</h3><p>${x.d}</p><div class="pe"><strong>${R(x.p)}</strong><button class="mais" data-add="${x.id}" aria-label="Pôr ${x.nome} na sacola">${icMais}</button></div></div></article>`).join("")}
+$("#itens").innerHTML=itensHTML();
+$("#abas").onclick=async e=>{const b=e.target.closest(".aba");if(!b||b.dataset.c===cat)return;
+ const old=$("#abas .pilula");const from=old&&old.parentElement.getBoundingClientRect();
+ cat=b.dataset.c;document.querySelectorAll(".aba").forEach(a=>a.setAttribute("aria-selected",a===b));
+ if(old)old.remove();const pil=document.createElement("span");pil.className="pilula";b.prepend(pil);
+ if(from&&!reduz){const to=b.getBoundingClientRect();animate(pil,{x:[from.left-to.left,0],scaleX:[from.width/to.width,1]},{type:"spring",stiffness:380,damping:32})}
+ b.scrollIntoView({block:"nearest",inline:"center",behavior:"smooth"});
+ const box=$("#itens");if(!reduz&&box.children.length){try{await animate([...box.children],{opacity:0,y:8},{duration:.14}).finished}catch(e){}}
+ box.innerHTML=itensHTML();if(!reduz)animate([...box.children],{opacity:[0,1],y:[14,0]},{duration:.4,delay:stagger(.035),ease:[.2,.8,.2,1]});
+};
+
+/* sacola */
+let S={};try{S=JSON.parse(localStorage.getItem("toca_sacola")||"{}")}catch(e){}
+const salva=()=>{try{localStorage.setItem("toca_sacola",JSON.stringify(S))}catch(e){}};
+const total=()=>Object.entries(S).reduce((a,[id,q])=>a+(prod(id)?prod(id).p*q:0),0);
+const qtd=()=>Object.values(S).reduce((a,b)=>a+b,0);
+function aviso(t){const e=$("#aviso");e.textContent=t;animate(e,{opacity:[0,1],x:"-50%",y:[16,0]},{duration:.3});clearTimeout(e._t);e._t=setTimeout(()=>animate(e,{opacity:0,y:10},{duration:.3}),2000)}
+function voa(img){if(!img||reduz)return;const a=img.getBoundingClientRect(),alvo=(innerWidth<=960?$("#abreSacola2"):$("#abreSacola")).getBoundingClientRect();const v=document.createElement("img");v.src=img.currentSrc||img.src;v.className="voa";v.style.left=a.left+a.width/2-32+"px";v.style.top=a.top+a.height/2-32+"px";document.body.appendChild(v);const dx=alvo.left+alvo.width/2-(a.left+a.width/2),dy=alvo.top+alvo.height/2-(a.top+a.height/2);animate(v,{x:[0,dx*.45,dx],y:[0,dy*.45-120,dy],scale:[1,1.1,.25],rotate:[0,-12,8],opacity:[1,1,.4]},{duration:.8,ease:[.4,0,.3,1]}).finished.then(()=>v.remove())}
+function muda(id,d,img){S[id]=(S[id]||0)+d;if(S[id]<=0)delete S[id];salva();atualiza(d>0);if(d>0){voa(img);aviso(`${prod(id).nome} na sacola`)}}
+document.addEventListener("click",e=>{const b=e.target.closest("[data-add]");if(!b)return;const card=b.closest(".card,.item");muda(b.dataset.add,1,card&&card.querySelector("img"))});
+function atualiza(pulo){
+ const n=qtd(),t=total();const q=$("#qtdTopo");q.textContent=n;animate(q,{scale:n?1:0},{type:"spring",stiffness:500,damping:22});
+ if(pulo)animate("#abreSacola",{scale:[1,1.12,1],rotate:[0,-6,0]},{duration:.45});
+ $("#celTot").textContent=n?`Sacola · ${R(t)}`.replace(" · ",": "):"Sacola vazia";
+ const L=$("#gLista");L.innerHTML=n?Object.entries(S).map(([id,q])=>{const x=prod(id);return x?`<div class="g-item"><img src="${A+id}.webp" alt=""><div><b>${x.nome}</b><small>${R(x.p)} cada</small><div class="q"><button data-g="${id}" data-d="-1" aria-label="Tirar um">−</button><output>${q}</output><button data-g="${id}" data-d="1" aria-label="Pôr mais um">+</button></div></div><div class="v">${R(x.p*q)}</div></div>`:""}).join(""):`<div class="g-vazio">Sua sacola está vazia.<br>Que tal começar pelos copos da felicidade?</div>`;
+ $("#gFim").style.display=n?"":"none";$("#gQtd").textContent=n+(n===1?" item":" itens");$("#gTotal").textContent=R(t);link();
+}
+$("#gLista").onclick=e=>{const b=e.target.closest("[data-g]");if(b)muda(b.dataset.g,+b.dataset.d)};
+const gav=$("#gaveta"),fundo=$("#fundo");
+function abre(){gav.setAttribute("aria-hidden","false");animate(gav,{x:["110%","0%"]},{type:"spring",stiffness:260,damping:30});animate(fundo,{opacity:1},{duration:.3});fundo.style.pointerEvents="auto"}
+function fecha(){gav.setAttribute("aria-hidden","true");animate(gav,{x:"110%"},{duration:.35,ease:[.4,0,.2,1]});animate(fundo,{opacity:0},{duration:.3});fundo.style.pointerEvents="none"}
+$("#abreSacola").onclick=abre;$("#abreSacola2").onclick=abre;$("#fechaSacola").onclick=fecha;fundo.onclick=fecha;addEventListener("keydown",e=>{if(e.key==="Escape")fecha()});
+document.querySelectorAll("input[name=modo]").forEach(r=>r.onchange=()=>{const ent=$("input[name=modo]:checked").value==="entrega";$("#endereco").hidden=!ent;$("#obs").textContent=ent?"Entrega própria da Toca. A taxa é combinada pelo WhatsApp conforme o bairro.":"Retirada na Rua das Macieiras, 190, de quarta a domingo, 13h às 20h.";link()});
+["#nome","#endereco"].forEach(s=>$(s).oninput=link);
+function link(){const ent=$("input[name=modo]:checked").value==="entrega";const l=Object.entries(S).map(([id,q])=>`• ${q}x ${prod(id).nome} = ${R(prod(id).p*q)}`);let m=`Olá, Toca do Lobo! Quero fazer um pedido pelo site:\n\n${l.join("\n")}\n\nTotal: ${R(total())}\n`;const nm=$("#nome").value.trim();if(nm)m+=`Nome: ${nm}\n`;m+=ent?`Quero delivery no endereço: ${$("#endereco").value.trim()||"vou mandar aqui"}`:"Vou retirar na loja";$("#enviar").href=wa(m)}
+atualiza(false);
+const bc=$("#barraCel");new MutationObserver(()=>animate(bc,{y:bc.dataset.v?"0%":"140%"},{type:"spring",stiffness:300,damping:30})).observe(bc,{attributes:true,attributeFilter:["data-v"]});
+
+/* festival: roda de fatias */
+const SAB=[["Leite Ninho com Morangos","#f3e2c4","#e2453a"],["Matilda","#3a1d13","#6b3a24"],["Kinder Bueno","#e9cf9e","#6b3a24"],["Frutas Vermelhas com Ninho","#b62a3c","#f3e2c4"],["Ferrero Rocher","#7b4a2a","#d9a441"],["Prestígio","#f4f1ea","#3a1d13"],["Maracujá com Brigadeiro","#f2c230","#3a1d13"],["Doce de Leite com Nozes","#c98b4a","#7b4a2a"]];
+const roda=$("#roda");const n8=SAB.length;let esc=[];
+const arco=(i,r0,r1)=>{const a0=-Math.PI/2+i*2*Math.PI/n8+.012,a1=a0+2*Math.PI/n8-.024;const p=(r,a)=>`${(r*Math.cos(a)).toFixed(2)} ${(r*Math.sin(a)).toFixed(2)}`;return `M${p(r0,a0)} L${p(r1,a0)} A${r1} ${r1} 0 0 1 ${p(r1,a1)} L${p(r0,a1)} A${r0} ${r0} 0 0 0 ${p(r0,a0)}Z`};
+let defs="<defs>";SAB.forEach(([n,c1,c2],i)=>{defs+=`<pattern id="pt${i}" width="18" height="18" patternUnits="userSpaceOnUse" patternTransform="rotate(${i*23})"><rect width="18" height="18" fill="${c1}"/><circle cx="5" cy="5" r="2.2" fill="${c2}" opacity=".55"/><circle cx="14" cy="12" r="1.6" fill="${c2}" opacity=".4"/></pattern>`});defs+=`<radialGradient id="luz"><stop offset="55%" stop-color="#fff" stop-opacity="0"/><stop offset="100%" stop-color="#000" stop-opacity=".28"/></radialGradient></defs>`;
+roda.innerHTML=defs+SAB.map(([n],i)=>{const am=-Math.PI/2+(i+.5)*2*Math.PI/n8;const lx=170*Math.cos(am),ly=170*Math.sin(am);return `<g class="fatia" data-i="${i}" tabindex="0" role="button" aria-pressed="false" aria-label="${n}"><path d="${arco(i,88,205)}" fill="url(#pt${i})"/><path d="${arco(i,88,205)}" fill="url(#luz)"/><path d="${arco(i,196,206)}" fill="#2a140e" opacity=".35"/><text x="${lx.toFixed(1)}" y="${ly.toFixed(1)}" text-anchor="middle" dominant-baseline="middle" font-size="12.5" font-weight="800" fill="${["#3a1d13","#f7b32b","#3a1d13","#fff","#fff","#3a1d13","#3a1d13","#2a140e"][i]}" transform="rotate(${(am*180/Math.PI+90+(Math.sin(am)>0?180:0)).toFixed(1)} ${lx.toFixed(1)} ${ly.toFixed(1)})" style="pointer-events:none;font-family:var(--f)">${n.length>16?n.split(" ").slice(0,2).join(" "):n}</text></g>`}).join("");
+const fat=[...roda.querySelectorAll(".fatia")];
+function pinta(){fat.forEach((g,i)=>{const on=esc.includes(i);g.setAttribute("aria-pressed",on);const am=-Math.PI/2+(i+.5)*2*Math.PI/n8;animate(g,{x:on?Math.cos(am)*22:0,y:on?Math.sin(am)*22:0,scale:on?1.04:1,opacity:esc.length===2&&!on?.45:1},{type:"spring",stiffness:320,damping:20})});
+ $("#escolhas").innerHTML=[0,1].map(k=>esc[k]!==undefined?`<div class="escolha cheia"><span>${SAB[esc[k]][0]}</span><button class="x" data-tira="${k}" aria-label="Tirar fatia">×</button></div>`:`<div class="escolha"><span style="opacity:.6">${k===0?"Toque numa fatia da roda":"Escolha a segunda e pague R$ 45 nas duas"}</span></div>`).join("");
+ $("#centroPreco").textContent=esc.length===2?"R$ 45":esc.length===1?"R$ 25":"R$ 25";$("#centroTxt").textContent=esc.length===2?"as duas fatias":esc.length===1?"1 fatia escolhida":"a fatia";
+ const calda=document.querySelector("input[name=calda]:checked").value;
+ $("#reservar").href=wa(esc.length?`Olá, Toca do Lobo! Quero reservar no Festival de Fatias:\n${esc.map(i=>"• "+SAB[i][0]).join("\n")}\nCalda grátis de ${calda}.\n${esc.length===2?"Combo 2 por R$ 45,00":"1 fatia por R$ 25,00"}\nMe avisa a próxima data?`:"Olá, Toca do Lobo! Quero saber a próxima data do Festival de Fatias.");
+}
+function toca(i){const k=esc.indexOf(i);if(k>=0)esc.splice(k,1);else{if(esc.length===2)esc.shift();esc.push(i)}pinta()}
+fat.forEach((g,i)=>{g.onclick=()=>toca(i);g.onkeydown=e=>{if(e.key==="Enter"||e.key===" "){e.preventDefault();toca(i)}}});
+$("#escolhas").onclick=e=>{const b=e.target.closest("[data-tira]");if(b){esc.splice(+b.dataset.tira,1);pinta()}};
+document.querySelectorAll("input[name=calda]").forEach(r=>r.onchange=pinta);
+pinta();
+if(M.inView&&!reduz){roda.style.opacity=0;M.inView("#roda",()=>{animate(roda,{rotate:[-120,0],scale:[.7,1],opacity:[0,1]},{type:"spring",stiffness:90,damping:16})},{amount:.35})}
+
+/* natal: contagem */
+(function(){const agora=new Date();let natal=new Date(agora.getFullYear(),11,25);if(agora>new Date(agora.getFullYear(),11,25,23,59))natal=new Date(agora.getFullYear()+1,11,25);const ms=natal-agora;const d=Math.max(0,Math.floor(ms/864e5)),h=Math.max(0,Math.floor(ms/36e5)%24);$("#contagem").innerHTML=`<div><b>${d}</b><small>dias</small></div><div><b>${h}</b><small>horas</small></div><div style="background:var(--mel3);text-align:left;display:flex;align-items:center;max-width:220px"><small style="opacity:1;font-weight:700">para o Natal. Encomende com antecedência.</small></div>`})();
+
+/* galeria com rolagem */
+const GA=["bandeja-morangos","bolo-nuvem","caixa-brigadeiros","mil-folhas-travessa","morango-coberto","ferrero-bolo"],GB=["bandeja-brigadeiros","tabua","cookie","bolo-vulcao","copo-mao","brigadeirao-uvas"];
+const alts={"bandeja-morangos":"Bandeja de brigadeiros com morangos","bolo-nuvem":"Bolo nuvem coberto de chantilly","caixa-brigadeiros":"Caixa com brigadeiros","mil-folhas-travessa":"Travessa de mil folhas com morangos","morango-coberto":"Morango coberto com chocolate branco","ferrero-bolo":"Bolo com brigadeiros e fita amarela","bandeja-brigadeiros":"Bandeja de brigadeiros sortidos","tabua":"Tábua de doces com frutas e Nutella","cookie":"Cookie recheado","bolo-vulcao":"Bolo de cenoura vulcão com chocolate","copo-mao":"Copo da felicidade sendo servido","brigadeirao-uvas":"Brigadeirão de uvas aberto"};
+const fig=a=>a.map(n=>`<figure><img src="${A+n}.webp" alt="${alts[n]}" loading="lazy"></figure>`).join("");
+$("#linhaA").innerHTML=fig(GA)+fig(GA);$("#linhaB").innerHTML=fig(GB)+fig(GB);
+if(M.scroll&&!reduz){
+ M.scroll(p=>{$("#linhaA").style.transform=`translate3d(${-p*38}%,0,0)`;$("#linhaB").style.transform=`translate3d(${-50+p*38}%,0,0)`},{target:$("#galeria"),offset:["start end","end start"]});
+ M.scroll(p=>{$("#vitrineFoto img").style.transform=`translate3d(0,${-p*16}%,0)`},{target:$("#vitrineFoto"),offset:["start end","end start"]});
+ document.querySelectorAll("section h2").forEach(h=>{if(h.closest(".hero"))return;h.style.opacity=0;M.inView(h,()=>{animate(h,{opacity:[0,1],y:[34,0]},{duration:.9,ease:[.2,.8,.2,1]})},{amount:.5})});
+}
+
+/* horário ao vivo */
+const HOR={0:[13,20],3:[13,20],4:[13,20],5:[13,20],6:[13,20]};
+const DIAS=["Dom","Seg","Ter","Qua","Qui","Sex","Sáb"];
+function horario(){const f=new Intl.DateTimeFormat("en-US",{timeZone:"America/Sao_Paulo",weekday:"short",hour:"2-digit",minute:"2-digit",hourCycle:"h23"}).formatToParts(new Date());const g=t=>f.find(p=>p.type===t).value;const w=["Sun","Mon","Tue","Wed","Thu","Fri","Sat"].indexOf(g("weekday")),m=+g("hour")*60+ +g("minute");const h=HOR[w];const on=h&&m>=h[0]*60&&m<h[1]*60;
+ let txt;if(on)txt=`Aberto agora, até as 20h`;else if(h&&m<h[0]*60)txt=`Fechado agora, abre hoje às 13h`;else{let k=1;while(!HOR[(w+k)%7])k++;const nd=(w+k)%7;txt=`Fechado agora, abre ${k===1?"amanhã":["domingo","segunda","terça","quarta","quinta","sexta","sábado"][nd]} às 13h`}
+ const a=$("#aberto");a.classList.toggle("on",!!on);a.lastElementChild.textContent=txt;
+ $("#semana").innerHTML=[1,2,3,4,5,6,0].map(d=>`<div class="${HOR[d]?"":"fechado"} ${d===w?"hoje":""}">${DIAS[d]}<small>${HOR[d]?"13h às 20h":"fechado"}</small></div>`).join("")}
+horario();setInterval(horario,60000);
+
+/* título do hero: palavras entram uma a uma */
+const t=$("#titulo");t.innerHTML=t.textContent.split(" ").map(w=>`<span class="pal">${w}</span>`).join(" ");
+if(!reduz)animate("#titulo .pal",{opacity:[0,1],y:[40,0],rotate:[4,0]},{delay:stagger(.06,{startDelay:.15}),duration:.8,ease:[.2,.8,.2,1]});
+})();
+</script>
+
+<script type="module">
+/* ======== bolo 3D que vira o bolo de verdade ======== */
+import * as THREE from "three";
+import { RoomEnvironment } from "three/addons/environments/RoomEnvironment.js";
+const M=window.Motion||{};
+const {animate,reduz}=window.__toca;
+const faca=document.getElementById("faca");const estudio=document.getElementById("estudio"),real=document.getElementById("real"),selo=document.getElementById("selo"),car=document.getElementById("carregando");
+const etapas=[...document.querySelectorAll(".etapa")],trilho=[...document.querySelectorAll("#trilho i")];
+const hero=document.getElementById("inicio");
+const cel=()=>innerWidth<=960;
+
+let renderer;
+try{renderer=new THREE.WebGLRenderer({antialias:true,alpha:true,powerPreference:"high-performance"})}catch(e){renderer=null}
+if(!renderer){car.remove();real.style.setProperty("--r","160%");selo.style.opacity=1;selo.style.transform="none";etapas.forEach((e,k)=>{e.style.opacity=k===3?1:0});throw new Error("sem webgl")}
+renderer.setPixelRatio(Math.min(devicePixelRatio,cel()?1.75:2));
+renderer.outputColorSpace=THREE.SRGBColorSpace;
+renderer.toneMapping=THREE.ACESFilmicToneMapping;renderer.toneMappingExposure=1.05;
+renderer.shadowMap.enabled=true;renderer.shadowMap.type=THREE.PCFSoftShadowMap;
+estudio.insertBefore(renderer.domElement,real);
+
+const scene=new THREE.Scene();
+const pm=new THREE.PMREMGenerator(renderer);
+scene.environment=pm.fromScene(new RoomEnvironment(),0.04).texture;scene.environmentIntensity=.55;
+const cam=new THREE.PerspectiveCamera(26,1,.1,100);
+
+/* luzes */
+const sol=new THREE.DirectionalLight(0xfff1dc,2.4);sol.position.set(-3.5,6.5,4.5);sol.castShadow=true;
+sol.shadow.mapSize.set(1024,1024);sol.shadow.camera.left=-3;sol.shadow.camera.right=3;sol.shadow.camera.top=3;sol.shadow.camera.bottom=-3;sol.shadow.camera.near=1;sol.shadow.camera.far=20;sol.shadow.radius=6;sol.shadow.bias=-.0008;sol.shadow.normalBias=.02;
+scene.add(sol);
+const contra=new THREE.DirectionalLight(0xffe0b0,1.1);contra.position.set(4,3,-4);scene.add(contra);
+scene.add(new THREE.HemisphereLight(0xffffff,0xd8cfc0,.55));
+
+/* texturas desenhadas na hora */
+function tela(w,h,fn){const c=document.createElement("canvas");c.width=w;c.height=h;fn(c.getContext("2d"),w,h);const t=new THREE.CanvasTexture(c);t.wrapS=t.wrapT=THREE.RepeatWrapping;t.colorSpace=THREE.SRGBColorSpace;t.anisotropy=4;return t}
+const rnd=(a,b)=>a+Math.random()*(b-a);
+const massaTex=tela(512,512,(g,w,h)=>{g.fillStyle="#52463f";g.fillRect(0,0,w,h);for(let i=0;i<11000;i++){const l=rnd(-24,30);g.fillStyle=`rgba(${84+l},${72+l},${68+l},${rnd(.35,.9)})`;const r=rnd(.6,2.6);g.beginPath();g.arc(rnd(0,w),rnd(0,h),r,0,7);g.fill()}for(let i=0;i<1400;i++){g.fillStyle="rgba(20,10,8,.55)";g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(.6,1.8),0,7);g.fill()}});
+massaTex.repeat.set(3.2,3.2);
+const maracujaTex=tela(512,512,(g,w,h)=>{const gr=g.createLinearGradient(0,0,0,h);gr.addColorStop(0,"#e9be3e");gr.addColorStop(1,"#dfb232");g.fillStyle=gr;g.fillRect(0,0,w,h);for(let i=0;i<2600;i++){g.fillStyle=`rgba(255,${rnd(200,235)|0},${rnd(70,120)|0},${rnd(.15,.4)})`;g.beginPath();g.arc(rnd(0,w),rnd(0,h),rnd(1,4),0,7);g.fill()}for(let i=0;i<380;i++){g.fillStyle=`rgba(25,15,8,${rnd(.55,.9)})`;g.save();g.translate(rnd(0,w),rnd(0,h));g.rotate(rnd(0,3.14));g.beginPath();g.ellipse(0,0,rnd(1,2.2),rnd(.6,1.2),0,0,7);g.fill();g.restore()}});
+maracujaTex.repeat.set(2,2);
+const brigTex=tela(256,256,(g,w,h)=>{g.fillStyle="#5a3c2f";g.fillRect(0,0,w,h);for(let i=0;i<1500;i++){const l=rnd(-14,14);g.fillStyle=`rgba(${90+l},${60+l},${47+l},.5)`;g.fillRect(rnd(0,w),rnd(0,h),rnd(1,3),rnd(1,3))}});
+const baseTex=tela(1024,1024,(g,w,h)=>{g.fillStyle="#fbfbf9";g.fillRect(0,0,w,h);g.translate(w/2,h/2);g.strokeStyle="rgba(150,145,135,.5)";g.lineWidth=2.2;for(let k=0;k<48;k++){g.save();g.rotate(k*Math.PI*2/48);g.beginPath();g.moveTo(0,h*.36);g.lineTo(16,h*.42);g.lineTo(0,h*.48);g.lineTo(-16,h*.42);g.closePath();g.stroke();g.beginPath();g.moveTo(0,h*.38);g.lineTo(0,h*.46);g.stroke();g.restore()}g.beginPath();g.arc(0,0,h*.345,0,7);g.stroke();g.beginPath();g.arc(0,0,h*.49,0,7);g.stroke()});
+baseTex.wrapS=baseTex.wrapT=THREE.ClampToEdgeWrapping;
+
+/* materiais */
+const mMassa=new THREE.MeshStandardMaterial({map:massaTex,bumpMap:massaTex,bumpScale:4,roughness:.98,metalness:0});
+const mBrig=new THREE.MeshPhysicalMaterial({map:brigTex,color:0xffffff,roughness:.42,clearcoat:.25,clearcoatRoughness:.5});
+const mMara=new THREE.MeshPhysicalMaterial({map:maracujaTex,bumpMap:maracujaTex,bumpScale:.6,roughness:.55,clearcoat:.15});
+const mGanache=new THREE.MeshPhysicalMaterial({color:0x5c3b29,roughness:.22,clearcoat:.9,clearcoatRoughness:.12});
+const mGran=new THREE.MeshStandardMaterial({color:0x3a1e12,roughness:.62});
+const mBola=new THREE.MeshStandardMaterial({color:0x2f170e,roughness:.7});
+const mBase=new THREE.MeshStandardMaterial({color:0xffffff,map:baseTex,bumpMap:baseTex,bumpScale:-1.2,roughness:.62});
+
+/* geometria: cada camada é uma fatia de disco extrudada (bolo inteiro menos a fatia + a fatia) */
+const RAIO=1,ABERTURA=.62,FRENTE=-Math.PI/2;
+function setor(r,a0,a1){const s=new THREE.Shape();s.moveTo(0,0);s.absarc(0,0,r,a0,a1,false);s.lineTo(0,0);return s}
+function peca(r,h,a0,a1,mat,bev,seg){const g=new THREE.ExtrudeGeometry(setor(r-bev,a0,a1),{depth:Math.max(.001,h-bev*2),bevelEnabled:bev>0,bevelThickness:bev,bevelSize:bev,bevelSegments:3,curveSegments:seg});g.rotateX(-Math.PI/2);g.translate(0,bev,0);const m=new THREE.Mesh(g,mat);m.castShadow=true;m.receiveShadow=true;return m}
+const CAMADAS=[
+ {h:.24,m:mMassa,nome:"Massa de chocolate",bev:.006},
+ {h:.24,m:mBrig,nome:"Brigadeiro cremoso",bev:.008},
+ {h:.24,m:mMassa,bev:.006},
+ {h:.21,m:mMara,nome:"Creme de maracujá",bev:.008},
+ {h:.24,m:mMassa,bev:.006},
+ {h:.27,m:mGanache,nome:"Ganache e brigadeiros",bev:.04}
+];
+const bolo=new THREE.Group();scene.add(bolo);
+const camadas=[];let y=0;
+const deslize=new THREE.Vector3();
+CAMADAS.forEach((c,i)=>{const g=new THREE.Group();const bev=c.bev||.012;
+ g.add(peca(RAIO,c.h,FRENTE+ABERTURA/2,FRENTE+Math.PI*2-ABERTURA/2,c.m,bev,96));
+ const w=new THREE.Group();w.add(peca(RAIO,c.h,FRENTE-ABERTURA/2,FRENTE+ABERTURA/2,c.m,bev,14));g.add(w);
+ g.userData={base:y,h:c.h,fatia:w,nome:c.nome};g.position.y=y;y+=c.h;bolo.add(g);camadas.push(g)});
+const ALTURA=y;
+/* granulado: caixinhas espalhadas em cima e cobrindo os brigadeiros */
+const topo=camadas[camadas.length-1];
+const caixa=new THREE.BoxGeometry(.042,.026,.042);
+function granulado(n){const im=new THREE.InstancedMesh(caixa,mGran,n);im.castShadow=true;im.receiveShadow=true;return im}
+const bolas=[];const CL=new THREE.Vector2(0,-.2);
+for(let k=0;k<5;k++){const a=Math.PI/2+k*Math.PI*2/5+.25;bolas.push(new THREE.Vector3(CL.x+Math.cos(a)*.3,0,CL.y+Math.sin(a)*.3))}
+const PB=110,RB=.19;
+const granB=granulado(bolas.length*PB);const tmp=new THREE.Object3D();let ii=0;
+const decor=new THREE.Group();topo.add(decor);decor.position.y=CAMADAS.at(-1).h;
+bolas.forEach((b,k)=>{const s=new THREE.Mesh(new THREE.SphereGeometry(RB*.93,32,24),mBola);s.position.set(b.x,RB*.85,b.z);s.castShadow=true;decor.add(s);
+ for(let j=0;j<PB;j++){const t=Math.acos(1-2*(j+.5)/PB),f=Math.PI*(1+Math.sqrt(5))*j;const n=new THREE.Vector3(Math.sin(t)*Math.cos(f),Math.cos(t),Math.sin(t)*Math.sin(f));
+  tmp.position.set(b.x+n.x*RB,RB*.85+n.y*RB,b.z+n.z*RB);tmp.lookAt(tmp.position.clone().add(n));tmp.rotateX(Math.PI/2);tmp.rotateY(rnd(0,3));tmp.scale.setScalar(rnd(.85,1.15));tmp.updateMatrix();granB.setMatrixAt(ii++,tmp.matrix)}});
+decor.add(granB);
+/* granulado solto em cima: o que cai na fatia vai junto com ela */
+const soltoP=[],soltoF=[];
+for(let i=0;i<900;i++){const r=Math.pow(Math.random(),.7)*.9,a=rnd(0,Math.PI*2);const x=Math.cos(a)*r,z=-Math.sin(a)*r;
+ if(bolas.some(b=>Math.hypot(b.x-x,b.z-z)<RB*1.05))continue;
+ let da=Math.atan2(Math.sin(a-FRENTE),Math.cos(a-FRENTE));const naFatia=Math.abs(da)<ABERTURA/2-.04&&r>.08;
+ (naFatia?soltoF:soltoP).push([x,z])}
+function espalha(lista,pai){const im=granulado(lista.length);lista.forEach(([x,z],i)=>{tmp.position.set(x,.012,z);tmp.rotation.set(rnd(-.25,.25),rnd(0,3.14),rnd(-.25,.25));tmp.scale.setScalar(rnd(.7,1.2));tmp.updateMatrix();im.setMatrixAt(i,tmp.matrix)});pai.add(im);return im}
+espalha(soltoP,decor);
+const decorF=new THREE.Group();decorF.position.y=CAMADAS.at(-1).h;topo.userData.fatia.add(decorF);espalha(soltoF,decorF);
+/* tábua de bolo branca e chão que recebe a sombra */
+const tabua=new THREE.Mesh(new THREE.CylinderGeometry(1.62,1.62,.045,128),[new THREE.MeshStandardMaterial({color:0xf2f0ec,roughness:.7}),mBase,mBase]);
+tabua.position.y=-.024;tabua.receiveShadow=true;tabua.castShadow=true;bolo.add(tabua);
+const chao=new THREE.Mesh(new THREE.PlaneGeometry(20,20),new THREE.ShadowMaterial({opacity:.16}));chao.rotation.x=-Math.PI/2;chao.position.y=-.047;chao.receiveShadow=true;scene.add(chao);
+bolo.position.y=0;
+
+/* rótulos das camadas */
+const rot=["Massa de chocolate","Brigadeiro cremoso","Creme de maracujá","Ganache e brigadeiros"].map(t=>{const d=document.createElement("div");d.className="rotulo";d.innerHTML=`<span>${t}</span>`;estudio.appendChild(d);return d});
+const rotCam=[0,1,3,5];
+
+/* entrada: as camadas caem uma a uma */
+const queda=camadas.map(()=>({v:reduz?0:4}));let quedaBolas={v:reduz?0:1};
+function entra(){if(reduz)return;camadas.forEach((c,i)=>{animate(queda[i],{v:0},{type:"spring",stiffness:120,damping:14,mass:1,delay:.25+i*.16})});animate(quedaBolas,{v:0},{type:"spring",stiffness:150,damping:9,delay:.25+camadas.length*.16+.05})}
+
+/* rolagem */
+let prog=0,alvo=0;
+const sm=(a,b,x)=>{const t=Math.min(1,Math.max(0,(x-a)/(b-a)));return t*t*(3-2*t)};
+const lerp=(a,b,t)=>a+(b-a)*t;
+function chaves(p,ks){for(let i=0;i<ks.length-1;i++){if(p<=ks[i+1][0]){const t=sm(ks[i][0],ks[i+1][0],p);return lerp(ks[i][1],ks[i+1][1],t)}}return ks.at(-1)[1]}
+if(M.scroll)M.scroll(p=>{alvo=p},{target:hero,offset:["start start","end end"]});
+else addEventListener("scroll",()=>{const r=hero.getBoundingClientRect();alvo=Math.min(1,Math.max(0,-r.top/(r.height-innerHeight)))},{passive:true});
+
+/* câmera que bate com a foto real */
+function tamanho(){const w=estudio.clientWidth,h=estudio.clientHeight;renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+new ResizeObserver(tamanho).observe(estudio);tamanho();
+
+let giro=0,ultimo=performance.now(),visivel=true,etapaAt=-1;
+new IntersectionObserver(es=>{visivel=es[0].isIntersecting},{rootMargin:"100px"}).observe(estudio);
+function etapaAtiva(i){if(i===etapaAt)return;const ant=etapaAt;etapaAt=i;etapas.forEach((e,k)=>{e.classList.toggle("v",k===i);if(k===i)animate(e,{opacity:[0,1],y:[18,0]},{duration:.55,ease:[.2,.8,.2,1]});else if(k===ant)animate(e,{opacity:0,y:-12},{duration:.25})})}
+const v3=new THREE.Vector3();
+const FINAL={rot:0,dist:6.9,elev:.53,y:.82,fov:26};
+window.__FINAL=FINAL;
+function quadro(t){
+ requestAnimationFrame(quadro);
+ const dt=Math.min(.05,(t-ultimo)/1000);ultimo=t;
+ if(!visivel)return;
+ prog+=(alvo-prog)*(reduz?1:Math.min(1,dt*7));
+ const p=prog;
+ const abre=sm(.08,.26,p)*(1-sm(.36,.48,p));
+ const corta=sm(.46,.57,p)*(1-sm(.64,.72,p));
+ const revela=sm(.8,.93,p);
+ const parado=1-sm(0,.06,p);
+ giro=(giro+dt*.35*parado)%(Math.PI*2);
+ const rotY=chaves(p,[[0,0],[.3,Math.PI*1.1],[.47,Math.PI*1.62],[.58,Math.PI*2+.62],[.68,Math.PI*2+.5],[.78,Math.PI*2+FINAL.rot]])+giro*parado;
+ bolo.rotation.y=rotY;
+ /* camadas: queda de entrada + explosão */
+ camadas.forEach((c,i)=>{c.position.y=c.userData.base+queda[i].v*(1+i*.35)+abre*i*.34;const f=c.userData.fatia;f.position.set(0,corta*.05*i,corta*.82);f.rotation.y=-corta*.1});
+ decor.position.y=CAMADAS.at(-1).h+quedaBolas.v*1.6;
+ /* câmera */
+ const asp=cam.aspect;const longe=Math.max(1,.8/asp);
+ const fim=sm(.68,.78,p);
+ const dist=lerp(lerp(lerp(7.4,9.4,abre),7.9,corta),FINAL.dist,fim)*longe;
+ const elev=chaves(p,[[0,.42],[.3,.22],[.47,.36],[.58,.5],[.68,.5],[.78,FINAL.elev],[1,FINAL.elev]]);
+ const alvoY=lerp(lerp(ALTURA*.5+abre*.85,ALTURA*.42,corta),FINAL.y,fim);
+ const alvoX=abre*.75*(asp<.7?.6:1)+corta*.35;
+ cam.position.set(alvoX,alvoY+Math.sin(elev)*dist,Math.cos(elev)*dist);cam.lookAt(alvoX,alvoY,0);
+ cam.fov=lerp(26,FINAL.fov,fim);cam.updateProjectionMatrix();
+ if(p<.93)renderer.render(scene,cam);
+ /* rótulos presos às camadas */
+ if(abre>.01)rot.forEach((d,k)=>{const c=camadas[rotCam[k]];v3.set(RAIO*1.03,c.position.y+c.userData.h*.5,0).project(cam);
+  const W=estudio.clientWidth;const x=Math.min((v3.x*.5+.5)*W+4,W-d.offsetWidth-10),yy=(-v3.y*.5+.5)*estudio.clientHeight;d.style.transform=`translate(${x}px,${yy-15}px)`;d.style.opacity=sm(.3,.9,abre)});
+ else rot.forEach(d=>d.style.opacity=0);
+ /* foto real */
+ const r=lerp(-12,112,revela);real.style.setProperty("--r",r+"%");faca.style.transform=`translateX(${(r/100)*estudio.clientWidth*1.18-estudio.clientWidth*.09}px) rotate(14deg)`;faca.style.opacity=revela>0&&revela<1?1:0;
+ renderer.domElement.style.opacity=1-sm(.9,.94,p);renderer.domElement.style.filter=revela>0?`blur(${revela*3}px)`:"";
+ selo.style.opacity=sm(.86,.94,p);selo.style.transform=`translateY(${(1-sm(.86,.94,p))*10}px)`;
+ document.getElementById("dicaRolar").style.opacity=1-sm(0,.05,p);
+ /* textos e trilho */
+ etapaAtiva(p<.1?0:p<.42?1:p<.72?2:3);
+ const seg=[[0,.1],[.1,.42],[.42,.72],[.72,.95]];trilho.forEach((e,k)=>e.style.setProperty("--x",sm(seg[k][0],seg[k][1],p)));
+}
+real.style.setProperty("--r","-12%");
+car.style.opacity=0;setTimeout(()=>car.remove(),600);
+entra();requestAnimationFrame(quadro);
+window.__bolo={set:p=>{alvo=prog=p}};
+</script>
+</body>
+</html>
