@@ -287,6 +287,46 @@ const COM_VALOR = /R\$\s*\d|\b\d+[\d.,]*\s*(reais|mil\b)|\b\d{1,3}\.\d{3}\b/i;
 export const temValor = (texto) => COM_VALOR.test(String(texto ?? ""));
 
 /** O vídeo e as telas não falam em valor: ele fica só na legenda. Retorna o que ainda citar. */
+// ---------- Padrão de qualidade do Reels: conferido antes de virar vídeo ----------
+const palavras = (t) => String(t ?? "").trim().split(/\s+/).filter(Boolean).length;
+const LIMITE_FALA = { capa: 14, impacto: 12, meme: 16, fatores: 14, cta: 22 };
+
+/**
+ * O que o roteiro do Reels tem fora do padrão (lista de frases para a IA corrigir; vazia = está bom).
+ * Mede o que estraga o vídeo: fala que não cabe na cena, tela com texto demais (estoura o layout),
+ * vídeo curto ou longo demais, ritmo repetido e o molde do explicador quebrado.
+ */
+export function problemasDoRoteiro(escrito, { formato = "reels", estrutura = "", comFelipe = false } = {}) {
+  const cenas = escrito?.slides ?? [];
+  if (formato !== "reels" || !cenas.length) return [];
+  const p = [];
+  const n = (i) => `cena ${i + 1} (${cenas[i].visual})`;
+  cenas.forEach((c, i) => {
+    if (!String(c.fala ?? "").trim()) p.push(`${n(i)} está sem fala: toda cena do Reels tem narração`);
+    else if (palavras(c.fala) > (LIMITE_FALA[c.visual] ?? 26)) p.push(`${n(i)}: fala com ${palavras(c.fala)} palavras, corte para até ${LIMITE_FALA[c.visual] ?? 26}`);
+    const maxTitulo = c.visual === "capa" ? 10 : c.visual === "fator" ? 3 : 8;
+    if (palavras(c.titulo) > maxTitulo) p.push(`${n(i)}: título com ${palavras(c.titulo)} palavras, use até ${maxTitulo}`);
+    if (palavras(c.texto) > 14) p.push(`${n(i)}: texto da tela com ${palavras(c.texto)} palavras, use até 14`);
+    if (i >= 2 && c.visual === cenas[i - 1].visual && c.visual === cenas[i - 2].visual && c.visual !== "fator") p.push(`cenas ${i - 1} a ${i + 1}: três "${c.visual}" seguidas, varie o visual`);
+  });
+  const total = cenas.reduce((t, c) => t + palavras(c.fala), 0);
+  // ~2,6 palavras por segundo: de 18 a 50 segundos de fala.
+  if (total < 45) p.push(`a narração inteira tem ${total} palavras: o vídeo fica curto demais, escreva de 70 a 120`);
+  if (total > 130) p.push(`a narração inteira tem ${total} palavras: o vídeo fica longo demais, corte para 70 a 120`);
+  if (cenas[0].visual !== "capa" && cenas[0].visual !== "impacto" && cenas[0].visual !== "meme") p.push("a primeira cena tem que ser o gancho (capa)");
+  if (cenas.at(-1).visual !== "cta") p.push("a última cena tem que ser a chamada (cta)");
+  if (comFelipe && cenas.length > 6) p.push(`com o Felipe na tela são no máximo 6 cenas, e saíram ${cenas.length}`);
+  if (/^explica_/.test(estrutura)) {
+    const fatores = cenas.find((c) => c.visual === "fatores");
+    const pontos = cenas.filter((c) => c.visual === "fator");
+    if (!fatores || pontos.length < 2) p.push('explicador sem o molde: falta a cena "fatores" e uma cena "fator" por ponto');
+    else if ((fatores.rotulos ?? []).length !== pontos.length) p.push(`a cena "fatores" anuncia ${(fatores.rotulos ?? []).length} pontos, mas há ${pontos.length} cenas "fator": têm que ser iguais e na mesma ordem`);
+    const diagramas = pontos.map((c) => c.diagrama).filter(Boolean);
+    if (new Set(diagramas).size < diagramas.length) p.push("cada cena \"fator\" usa um diagrama diferente");
+  }
+  return p;
+}
+
 export const valoresNasTelas = (post) => [post?.gancho, ...(post?.slides ?? []).flatMap((s) => [s.titulo, s.texto, s.destaque, s.fala, s.dado, ...(s.rotulos ?? [])])].filter(temValor);
 
 /** Última barreira, se a IA insistir: tira a frase da fala e troca o que está escrito na tela. */

@@ -50,6 +50,7 @@ async function gravar(item) {
   const pasta = await fs.mkdtemp(path.join(process.env.RUNNER_TEMP ?? "/tmp", `reels-${item.id}-`));
   await fs.mkdir(path.join(pasta, "assets"));
   await fs.copyFile(path.join(AQUI, "node_modules", "gsap", "dist", "gsap.min.js"), path.join(pasta, "assets", "gsap.min.js"));
+  await fs.copyFile(path.join(AQUI, "..", "public", "fluxdeck-logo.jpg"), path.join(pasta, "assets", "logo.jpg"));
   await baixar(pacote.som, path.join(pasta, "assets", "som.mp3"));
   const clipes = [];
   for (const c of pacote.clipes ?? []) {
@@ -57,7 +58,7 @@ async function gravar(item) {
     await baixar(c.link, path.join(pasta, nome));
     clipes.push({ ...c, arquivo: nome });
   }
-  const html = montarComposicao({ post: pacote.post, duracoes: pacote.duracoes, falas: pacote.falas, audio: "assets/som.mp3", clipes, empresa: pacote.empresa || "FluxDeck" });
+  const html = montarComposicao({ post: pacote.post, duracoes: pacote.duracoes, falas: pacote.falas, audio: "assets/som.mp3", clipes, empresa: pacote.empresa || "FluxDeck", logo: "assets/logo.jpg" });
   await fs.writeFile(path.join(pasta, "index.html"), html);
   const bruto = path.join(pasta, "bruto.mp4");
   const final = path.join(pasta, "final.mp4");

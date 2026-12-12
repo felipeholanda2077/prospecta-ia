@@ -103,3 +103,42 @@ test("gravador de Reels: só o workflow reels-hyperframes.yml deste repositório
   assert.equal(conferirClaims(certo), false); // o token do gravador não serve para os envios
   assert.equal(conferirClaims({ ...certo, workflow_ref: certo.workflow_ref.replace("reels-hyperframes", "envios") }, "reels-hyperframes.yml"), false);
 });
+
+test("logo de verdade no vídeo HyperFrames: no canto o vídeo todo e na assinatura", () => {
+  const html = montarComposicao({ post: { id: 7, dia: "2026-12-12", conteudo: explicador }, duracoes, falas, logo: "assets/logo.jpg" });
+  assert.ok((html.match(/<img src="assets\/logo\.jpg"/g) ?? []).length >= 3); // canto, comentário/perfil e assinatura
+  assert.match(html, /<div id="marca"><i class="ico img">/);
+});
+
+test("padrão do roteiro: aponta fala longa, tela cheia, vídeo curto e explicador sem molde", async () => {
+  const { problemasDoRoteiro } = await import("../src/ia/conteudo.js");
+  assert.deepEqual(problemasDoRoteiro({ slides: explicador.slides.map((s) => ({ ...s, fala: `${s.fala} ${"palavra ".repeat(3)}` })) }, { estrutura: "explica_decisao" }), []);
+  const ruim = explicador.slides.map((s, i) => (i === 2 ? { ...s, fala: "uma ".repeat(40), titulo: "Recompra de quem já comprou antes" } : i === 1 ? { ...s, rotulos: ["A", "B"] } : s));
+  const p = problemasDoRoteiro({ slides: ruim }, { estrutura: "explica_decisao" });
+  assert.ok(p.some((x) => /cena 3 \(fator\): fala com 40 palavras/.test(x)));
+  assert.ok(p.some((x) => /título com 6 palavras/.test(x)));
+  assert.ok(p.some((x) => /anuncia 2 pontos, mas há 3/.test(x)));
+  assert.ok(problemasDoRoteiro({ slides: explicador.slides.slice(0, 2).concat(explicador.slides.at(-1)) }).some((x) => /curto demais/.test(x)));
+  assert.deepEqual(problemasDoRoteiro({ slides: explicador.slides }, { formato: "carrossel" }), []);
+});
+
+test("voz dos Reels: a da Fish Audio só quando escolhida, e todas passam pelo tratamento de estúdio", async () => {
+  const fish = await import("../src/conteudo/fishaudio.js");
+  assert.equal(await fish.vozDosReels("feminina"), null); // sem chave: vozes grátis
+  await db.gravarConfig("fishaudio", { chave: "x", reels: { feminina: { id: "abc", nome: "Ana" } } });
+  assert.equal(await fish.vozDosReels("feminina"), null); // a chave não abre: não tenta a Fish
+  const { cifrar } = await import("../src/segredos.js");
+  await db.gravarConfig("fishaudio", { chave: cifrar("chave-teste"), reels: { feminina: { id: "abc", nome: "Ana" } } });
+  assert.deepEqual(await fish.vozDosReels("feminina"), { id: "abc", nome: "Ana", modelo: "s2.1-pro" });
+  assert.equal(await fish.vozDosReels("masculina"), null);
+  // Salvar só a masculina não apaga a feminina; tirar a escolha volta para a voz grátis.
+  await fish.salvar({ reels: { masculina: { id: "def", nome: "Beto" } } });
+  assert.equal((await fish.situacao()).reels.feminina.id, "abc");
+  await fish.salvar({ reels: { feminina: null } });
+  assert.equal(await fish.vozDosReels("feminina"), null);
+  assert.equal((await fish.vozDosReels("masculina")).id, "def");
+  const { filtroDoSom, TRATAR_VOZ } = await import("../src/conteudo/arquivos.js");
+  const f = filtroDoSom({ temVoz: true, comClipe: [], primeiroClipe: 3 }).join(";");
+  assert.ok(f.includes(TRATAR_VOZ));
+  assert.match(f, /loudnorm=I=-14/);
+});

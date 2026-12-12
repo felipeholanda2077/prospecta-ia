@@ -199,25 +199,31 @@ export function montarFiltro({ w, h, duracao, comClipe, temVoz }) {
 }
 
 /** A mistura do som: trilha na entrada 1, voz na 2 (se houver), clipes do avatar a partir de `primeiroClipe`. Sai em [a]. */
+// Tratamento de voz de estúdio (grátis): corta o grave embolado, dá presença e clareza, tira o chiado do "s"
+// e iguala o volume entre as frases. A voz sintética soa menos "robô" e mais locução gravada.
+export const TRATAR_VOZ = "highpass=f=85,equalizer=f=220:t=q:w=1.1:g=-2.5,equalizer=f=3200:t=q:w=1.3:g=3,equalizer=f=9500:t=h:w=0.7:g=1.5,deesser=i=0.35,acompressor=threshold=0.09:ratio=3.2:attack=6:release=110:makeup=2.2";
+// Volume final no padrão das redes (-14 LUFS), sem estourar.
+export const VOLUME_FINAL = "loudnorm=I=-14:TP=-1.5:LRA=9,aresample=44100,alimiter=limit=0.95";
+
 export function filtroDoSom({ temVoz, comClipe = [], primeiroClipe }) {
   const partes = [];
   // Tudo que é fala entra numa faixa só, e a música abaixa sozinha enquanto alguém fala (e volta nas pausas).
   const falas = [];
   if (temVoz) {
-    partes.push("[2:a]aresample=44100,pan=stereo|c0=c0|c1=c0,volume=1.15[voz]");
+    partes.push(`[2:a]aresample=44100,${TRATAR_VOZ},pan=stereo|c0=c0|c1=c0,volume=1.15[voz]`);
     falas.push("[voz]");
   }
   comClipe.forEach((c, n) => {
     const ms = Math.round(c.inicio * 1000);
-    partes.push(`[${primeiroClipe + n}:a]aresample=44100,aformat=channel_layouts=stereo,adelay=${ms}|${ms},volume=1.15[fala${n}]`);
+    partes.push(`[${primeiroClipe + n}:a]aresample=44100,aformat=channel_layouts=stereo,highpass=f=80,acompressor=threshold=0.1:ratio=2.5:attack=8:release=120:makeup=1.6,adelay=${ms}|${ms},volume=1.15[fala${n}]`);
     falas.push(`[fala${n}]`);
   });
   if (falas.length) {
     partes.push(falas.length > 1 ? `${falas.join("")}amix=inputs=${falas.length}:normalize=0:duration=longest,asplit=2[v1][v2]` : `${falas[0]}asplit=2[v1][v2]`);
     partes.push("[1:a]volume=0.55[m]");
     partes.push("[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=8:release=280[md]");
-    partes.push("[md][v2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]");
-  } else partes.push("[1:a]volume=0.9,alimiter=limit=0.95[a]");
+    partes.push(`[md][v2]amix=inputs=2:normalize=0:duration=first,${VOLUME_FINAL}[a]`);
+  } else partes.push(`[1:a]volume=0.9,${VOLUME_FINAL}[a]`);
   return partes;
 }
 

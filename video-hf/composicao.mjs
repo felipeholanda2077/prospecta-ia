@@ -105,7 +105,9 @@ const numeroDo = (dado) => Number(String(dado ?? "").match(/\d+/)?.[0] ?? 0);
  * Monta o HTML. `post` é o post do sistema; `duracoes` e `falas` vêm do pacote (a mesma conta do vídeo antigo);
  * `audio` é o caminho da faixa já mixada (voz + trilha); `clipes` são os vídeos do avatar, por cena.
  */
-export function montarComposicao({ post, duracoes, falas = [], audio = null, clipes = [], empresa = "FluxDeck", arroba = "@fluxdeck_" }) {
+export function montarComposicao({ post, duracoes, falas = [], audio = null, clipes = [], empresa = "FluxDeck", arroba = "@fluxdeck_", logo = null }) {
+  // A logo de verdade (public/fluxdeck-logo.jpg) aparece o vídeo todo no canto e no fim; sem ela, a inicial.
+  const simbolo = logo ? `<img src="${esc(logo)}" alt="">` : `<span>${esc(empresa[0] ?? "F")}</span>`;
   const slides = post.conteudo.slides ?? [];
   const inicios = duracoes.map((_, i) => duracoes.slice(0, i).reduce((a, b) => a + b, 0));
   const fimDasCenas = duracoes.reduce((a, b) => a + b, 0);
@@ -156,7 +158,7 @@ export function montarComposicao({ post, duracoes, falas = [], audio = null, cli
   tw("#luz1", { x: -120, y: -80, scale: 1 }, { x: 160, y: 260, scale: 1.25, duration: total, ease: "none" }, 0);
   tw("#luz2", { x: 120, y: 120, scale: 1.15 }, { x: -200, y: -240, scale: 0.9, duration: total, ease: "none" }, 0);
   tw("#grade", { y: 0 }, { y: -60, duration: total, ease: "none" }, 0);
-  html.push(`<div id="marca"><b>${esc(empresa)}</b></div>`);
+  html.push(`<div id="marca"><i class="ico${logo ? " img" : ""}">${simbolo}</i><b>${esc(empresa)}</b></div>`);
 
   // ---------- Abas do alto (explicador) ----------
   if (explicador && nPontos) {
@@ -302,12 +304,12 @@ export function montarComposicao({ post, duracoes, falas = [], audio = null, cli
       const chave = (tudo.match(/comenta\s+["“']?([A-ZÁÉÍÓÚÇÃÕ0-9]{2,})/i)?.[1] ?? "QUERO").toUpperCase();
       cena.push(`<h1 class="titulo" style="top:260px;font-size:${Math.min(100, tamTitulo)}px">${palavras.join(" ")}</h1>`);
       if (comenta) {
-        cena.push(`<div class="comentarios" id="${id}cm"><div class="cLinha" id="${id}c1"><span class="av"></span><div><b>você</b> <em>agora</em><p id="${id}dig">${[...chave].map((l, k) => `<span id="${id}L${k}">${esc(l)}</span>`).join("")}<span class="cursor" id="${id}cur">|</span></p></div></div><div class="cLinha resp" id="${id}c2"><span class="av marca">F</span><div><b>${esc(empresa)}</b> <em>autor</em><p>Te mandei no direct 👊</p></div></div><div class="cLinha fant"></div><div class="cLinha fant"></div></div>`);
+        cena.push(`<div class="comentarios" id="${id}cm"><div class="cLinha" id="${id}c1"><span class="av"></span><div><b>você</b> <em>agora</em><p id="${id}dig">${[...chave].map((l, k) => `<span id="${id}L${k}">${esc(l)}</span>`).join("")}<span class="cursor" id="${id}cur">|</span></p></div></div><div class="cLinha resp" id="${id}c2"><span class="av marca${logo ? " img" : ""}">${simbolo}</span><div><b>${esc(empresa)}</b> <em>autor</em><p>Te mandei no direct 👊</p></div></div><div class="cLinha fant"></div><div class="cLinha fant"></div></div>`);
         tw(`#${id}cm`, { y: 500, opacity: 0, rotationX: 30 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.7, ease: "expo.out" }, S + 0.2);
         [...chave].forEach((_, k) => tw(`#${id}L${k}`, { opacity: 0 }, { opacity: 1, duration: 0.01 }, S + 0.9 + k * 0.12));
         tw(`#${id}c2`, { opacity: 0, x: 80 }, { opacity: 1, x: 0, duration: 0.5, ease: "back.out(1.6)" }, S + 1.2 + chave.length * 0.12);
       } else {
-        cena.push(`<div class="perfil" id="${id}pr"><span class="av grande marca">F</span><b>${esc(arroba)}</b><p>${esc(s.texto || "Todo dia uma ideia para vender mais")}</p><div class="botao" id="${id}bt"><span id="${id}seg">Seguir</span><span id="${id}sego">✓ Seguindo</span></div></div>`);
+        cena.push(`<div class="perfil" id="${id}pr"><span class="av grande marca${logo ? " img" : ""}">${simbolo}</span><b>${esc(arroba)}</b><p>${esc(s.texto || "Todo dia uma ideia para vender mais")}</p><div class="botao" id="${id}bt"><span id="${id}seg">Seguir</span><span id="${id}sego">✓ Seguindo</span></div></div>`);
         tw(`#${id}pr`, { y: 500, opacity: 0, rotationX: 30 }, { y: 0, opacity: 1, rotationX: 0, duration: 0.7, ease: "expo.out" }, S + 0.2);
         set(`#${id}sego`, { autoAlpha: 0 }, 0);
         to(`#${id}bt`, { scale: 0.9, duration: 0.12, ease: "power2.in" }, S + 1.5);
@@ -387,7 +389,7 @@ export function montarComposicao({ post, duracoes, falas = [], audio = null, cli
   html.push(`<div id="legenda">${leg.join("")}</div>`);
 
   // ---------- Assinatura ----------
-  html.push(`<div id="assinatura"><div class="logo"><span>F</span></div><b>${esc(empresa)}</b><p>${esc(arroba)}</p></div>`);
+  html.push(`<div id="assinatura"><div class="logo${logo ? " img" : ""}">${simbolo}</div><b>${esc(empresa)}</b><p>${esc(arroba)}</p></div>`);
   set("#assinatura", { autoAlpha: 0 }, 0);
   tw("#assinatura", { autoAlpha: 0, scale: 0.85, filter: "blur(12px)" }, { autoAlpha: 1, scale: 1, filter: "blur(0px)", duration: 0.45, ease: "expo.out" }, fimDasCenas);
 
@@ -552,7 +554,9 @@ html,body{width:${W}px;height:${H}px;overflow:hidden;background:${c.fundo};font-
 #luz2{right:-320px;bottom:100px;background:${c.violeta}}
 #grade{position:absolute;inset:-100px 0 0 0;height:2100px;background-image:radial-gradient(rgba(11,17,32,.08) 2px,transparent 2.5px);background-size:44px 44px}
 #inundar{position:absolute;inset:0;background:radial-gradient(90% 60% at 50% 60%,#eaf9ff 0%,#f3ecff 55%,${c.fundo} 100%);clip-path:circle(0% at 50% 60%)}
-#marca{position:absolute;left:60px;top:60px;font-size:30px;z-index:40}
+#marca{position:absolute;left:56px;top:52px;display:flex;align-items:center;gap:14px;font-size:32px;z-index:40}
+#marca .ico{width:58px;height:58px;border-radius:17px;overflow:hidden;display:flex;align-items:center;justify-content:center;font-style:normal;font-weight:900;color:#fff;background:linear-gradient(135deg,${c.ciano},${c.violeta});box-shadow:0 8px 22px rgba(11,17,32,.18)}
+.img{background:#000 !important;overflow:hidden}.img img{width:100%;height:100%;object-fit:cover;display:block}
 #marca b{font-weight:900;background:linear-gradient(90deg,${c.cianoTexto},${c.violeta});-webkit-background-clip:text;color:transparent}
 .cena{position:absolute;inset:0;transform-style:preserve-3d}
 #abas{position:absolute;inset:0;z-index:50}

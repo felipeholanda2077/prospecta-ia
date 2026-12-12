@@ -255,7 +255,10 @@ function medir(ctx, texto, { largura, alturaMax, maior, menor, fonte = serifa, e
  * Escreve palavra por palavra. Cada uma nasce laranja vivo, com brilho, e esfria para a cor normal.
  * Modos: "sobe" (vem de baixo), "bate" (chega grande), "lado" (uma da esquerda, outra da direita).
  */
-function escrever(ctx, m, { x, y, largura, realce = "", local, atraso = 0, passo = 0.07, cor = CREME, corRealce = ACENTO, centro = false, modo = "sobe", fonte = serifa, pesoRealce = 600 }) {
+// A tinta do texto: clara nos estilos de fundo escuro; escura no explicador, que tem fundo branco.
+let tinta = CREME;
+let tintaRealce = ACENTO;
+function escrever(ctx, m, { x, y, largura, realce = "", local, atraso = 0, passo = 0.07, cor = tinta, corRealce = tintaRealce, centro = false, modo = "sobe", fonte = serifa, pesoRealce = 600 }) {
   const marcadas = new Set(String(realce).split(/\s+/).map(semAcento).filter(Boolean));
   const fonteDa = (p) => (marcadas.has(semAcento(p)) ? fonte(m.tamanho, pesoRealce) : fonte(m.tamanho));
   const alturaLinha = m.tamanho * m.entre;
@@ -1704,6 +1707,8 @@ export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVid
   if (comFelipeNaFoto) area.base = 1390;
   // No explicador, a legenda da narração tem a faixa dela embaixo (ou logo acima do avatar, se ele estiver embaixo).
   const explicador = ehExplicador(post);
+  tinta = explicador ? "#0b1120" : CREME;
+  tintaRealce = explicador ? "#0096c7" : ACENTO;
   let yLegenda = 1470;
   if (explicador && !capa) {
     if (janela && janela.y > 500) {
@@ -1761,6 +1766,15 @@ export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVid
   // A chamada de comentar ocupa a tela até embaixo com o teclado: ali a legenda não entra.
   const semLegenda = tela.visual === "cta" && !chamadaDeSeguir(tela);
   if (explicador && !capa && !semLegenda) legendaViva(ctx, { w, tela, local, dur, y: yLegenda, duracaoFala: falas?.[i] });
+  // A logo da FluxDeck no canto o vídeo todo (pedido do Felipe em 2026-12-12), como no vídeo do HyperFrames.
+  if (explicador && logo) {
+    ctx.save();
+    ctx.shadowColor = "rgba(11,17,32,.18)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    logo(ctx, 44, 40, 64);
+    ctx.restore();
+  }
 
   // O buraco do avatar é o último passo: nada do que foi desenhado fica por cima do rosto.
   if (janela) {

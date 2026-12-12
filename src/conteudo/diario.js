@@ -1,6 +1,6 @@
 import { config } from "../config.js";
 import * as db from "../db.js";
-import { gerarPost, PILARES, ESTRUTURAS, ESTRUTURAS_MEME, ESTRUTURAS_EXPLICADOR, PUBLICOS, TONS, PILAR_BLACK_FRIDAY, valoresNasTelas, tirarValoresDasTelas } from "../ia/conteudo.js";
+import { gerarPost, PILARES, ESTRUTURAS, ESTRUTURAS_MEME, ESTRUTURAS_EXPLICADOR, PUBLICOS, TONS, PILAR_BLACK_FRIDAY, valoresNasTelas, tirarValoresDasTelas, problemasDoRoteiro } from "../ia/conteudo.js";
 import { FUNDOS } from "../../public/post-desenho.js";
 import { FIM_DA_PROMOCAO } from "../vendas/campanha.js";
 import { colocarFotos } from "./fotos.js";
@@ -146,6 +146,15 @@ export async function criarPostDeHoje(campanha, { formato, pilar: pilarFixo = nu
     log("🔁 A IA citou valor nas telas; ela escreve de novo");
     escrito = await escrever({ ...pedido, aviso: "você citou valor nas falas ou nas telas. Reescreva sem nenhum valor, que fica só na legenda." });
     if (valoresNasTelas(escrito).length) escrito = tirarValoresDasTelas(escrito);
+  }
+  // Padrão de qualidade do Reels (fala que cabe na cena, tela sem texto demais, duração, molde do explicador):
+  // fora do padrão, a IA corrige uma vez, sabendo o quê; fica a versão com menos problemas.
+  const padrao = { formato: escolhido, estrutura, comFelipe: Boolean(variedade.comFelipe) };
+  const problemas = problemasDoRoteiro(escrito, padrao);
+  if (problemas.length) {
+    log(`🔁 Roteiro fora do padrão (${problemas.length}): ${problemas.slice(0, 3).join("; ")}; a IA corrige`);
+    const corrigido = await escrever({ ...pedido, aviso: `o roteiro anterior saiu fora do padrão. Corrija: ${problemas.join("; ")}.` }).catch(() => null);
+    if (corrigido && !valoresNasTelas(corrigido).length && problemasDoRoteiro(corrigido, padrao).length < problemas.length) escrito = corrigido;
   }
   // Reels sem o Felipe não mostra a foto dele na capa: é só motion graphics com a locutora.
   const capaSemFelipe = conf.apresentador === false || (escolhido === "reels" && !variedade.comFelipe);

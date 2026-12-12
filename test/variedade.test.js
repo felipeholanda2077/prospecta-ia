@@ -67,8 +67,10 @@ test("variedade: o post nasce com público, tom e arte; gancho repetido faz a IA
   const respostas = ["Seu site perde dinheiro", "Faltou de novo na clínica?"];
   const escrever = async (o) => (pedidos.push(o), conteudoEscrito(respostas.shift()));
   const criado = await diario.criarPostDeHoje({ empresa: { nome: "FluxDeck" } }, { escrever, fotos: async (c) => c, agora: new Date("2026-10-30T15:00:00Z") });
-  assert.equal(pedidos.length, 2);
+  // 2 pedidos (o gancho repetido) e, no Reels de uma cena só, um 3º pelo padrão de qualidade, que fica com a melhor versão.
+  assert.ok([2, 3].includes(pedidos.length));
   assert.match(pedidos[1].aviso, /parecido demais com "Seu site espanta clientes"/);
+  if (pedidos[2]) assert.match(pedidos[2].aviso, /fora do padrão/);
   assert.equal(criado.conteudo.gancho, "Faltou de novo na clínica?");
   assert.ok(criado.conteudo.publico in PUBLICOS && criado.conteudo.tom in TONS && desenho.ARTES.includes(criado.conteudo.arte));
   assert.equal(pedidos[0].publico, criado.conteudo.publico);

@@ -6,6 +6,7 @@ import { spawn } from "node:child_process";
 import ffmpeg from "ffmpeg-static";
 import { telasDoPost } from "../../public/post-desenho.js";
 import * as db from "../db.js";
+import * as fishaudio from "./fishaudio.js";
 
 export const TAXA_VOZ = 24000;
 
@@ -196,7 +197,16 @@ async function falarCena(p, texto, post) {
   }
 }
 
-const provedores = () => [...PROVEDORES.filter((p) => process.env[p.chave]), ...VOZES_GRATIS];
+/**
+ * Quem narra, na ordem: a voz da Fish Audio escolhida no painel para os Reels deste gênero (a mais natural),
+ * depois os serviços com chave e por fim as vozes grátis. Se a Fish falhar (sem saldo, fora do ar), a próxima refaz.
+ */
+async function provedores(post) {
+  const fish = post ? await fishaudio.vozDosReels(vozDoPost(post)).catch(() => null) : null;
+  const daFish = fish ? [{ nome: `Fish Audio (${fish.nome || fish.id})`, umaPorVez: true,
+    gerarPcm: async (texto) => pcmDoMp3(await fishaudio.falar(texto, { vozId: fish.id, modelo: fish.modelo })) }] : [];
+  return [...daFish, ...PROVEDORES.filter((p) => process.env[p.chave]), ...VOZES_GRATIS];
+}
 
 /** A chave do Gemini colada no painel vale no lugar da variável de ambiente. */
 export async function carregarChaveDaVoz() {
@@ -237,7 +247,7 @@ export async function narrarCenas(post, { servicos = null } = {}) {
   if (post.formato !== "reels") return null;
   await carregarChaveDaVoz();
   let erro;
-  for (const p of servicos ?? provedores()) {
+  for (const p of servicos ?? (await provedores(post))) {
     try {
       return await narrarCom(p, post);
     } catch (e) {
@@ -257,7 +267,7 @@ export const oggDoAudio = (audio) => converterAudio(["-i", "pipe:0", ...OPUS], a
 export async function audioDoTexto(texto) {
   await carregarChaveDaVoz();
   let erro;
-  for (const p of provedores()) {
+  for (const p of await provedores(null)) {
     try {
       // Em ritmo de conversa, mais lento que a narração dos Reels.
       const pcm = await falarCena(p, texto, { id: 0, ritmo: "+0%" });

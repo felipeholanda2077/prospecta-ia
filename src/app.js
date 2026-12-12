@@ -2509,8 +2509,8 @@ const fishParaPainel = async () => {
 };
 app.get("/api/fish-audio", async (req, res) => res.json(await fishParaPainel()));
 app.put("/api/fish-audio", async (req, res) => {
-  const { chave, modo, vozId, vozNome, modelo } = req.body ?? {};
-  const r = await fishaudio.salvar({ chave, modo, vozId, vozNome, modelo });
+  const { chave, modo, vozId, vozNome, modelo, reels } = req.body ?? {};
+  const r = await fishaudio.salvar({ chave, modo, vozId, vozNome, modelo, reels });
   if (r.erro) return res.status(400).json({ erro: r.erro });
   res.json(await fishParaPainel());
 });

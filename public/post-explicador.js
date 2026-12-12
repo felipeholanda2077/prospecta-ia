@@ -2,14 +2,17 @@
 // quem assiste (balança que pesa, barras que sobem, mapa com rota, relógio, funil, conversa chegando...).
 // A narração vira legenda palavra por palavra, com a palavra da vez numa pílula ciano.
 // Molde: pergunta com o celular recebendo mensagens → "depende de N pontos" → um ponto por cena → resumo marcado → seguir e salvar.
-// Cores da FluxDeck (fundo #0b1120, ciano #00d4ff, violeta #b44df5). Usado por post-reels.js.
+// Cores da FluxDeck em fundo branco (pedido do Felipe em 2026-12-12: todos os vídeos com fundo branco).
+// FUNDO é a tinta escura (texto sobre o ciano); TELA é o fundo. Ciano #00d4ff e violeta #b44df5 como destaque.
+// Usado por post-reels.js (o vídeo de reserva, quando o do HyperFrames não chega).
 
+const TELA = "#f6f8fc";
 const FUNDO = "#0b1120";
-const PAINEL = "#121b31";
-const PAINEL_2 = "#18233d";
-const LINHA = "rgba(255,255,255,.09)";
-const CREME = "#f1f5f9";
-const CINZA = "#94a3b8";
+const PAINEL = "#ffffff";
+const PAINEL_2 = "#eef2f8";
+const LINHA = "rgba(11,17,32,.10)";
+const CREME = "#0b1120";
+const CINZA = "#5a6680";
 const ACENTO = "#00d4ff";
 const VIOLETA = "#b44df5";
 const NASCE = "#7fe9ff";
@@ -320,7 +323,7 @@ function icone(ctx, tipo, x, y, s, cor = ACENTO) {
 
 /** Fundo do explicador: azul da marca, grade de pontos que anda devagar e duas luzes (ciano e violeta). */
 export function fundoExplicador(ctx, w, h, t, pulso = 0, lado = 0) {
-  ctx.fillStyle = FUNDO;
+  ctx.fillStyle = TELA;
   ctx.fillRect(0, 0, w, h);
   const luz = (x, y, r, cor, forca) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
@@ -329,12 +332,12 @@ export function fundoExplicador(ctx, w, h, t, pulso = 0, lado = 0) {
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, w, h);
   };
-  luz(w * (0.15 + lado * 0.1) + Math.sin(t * 0.35) * 90, h * 0.12, 950, "rgba(0,170,230,A)", 0.2 + 0.12 * pulso);
-  luz(w * (0.9 - lado * 0.1) + Math.cos(t * 0.3) * 80, h * 0.92, 1000, "rgba(180,77,245,A)", 0.17 + 0.08 * pulso);
+  luz(w * (0.15 + lado * 0.1) + Math.sin(t * 0.35) * 90, h * 0.12, 950, "rgba(0,170,230,A)", 0.13 + 0.06 * pulso);
+  luz(w * (0.9 - lado * 0.1) + Math.cos(t * 0.3) * 80, h * 0.92, 1000, "rgba(180,77,245,A)", 0.11 + 0.05 * pulso);
   const passo = 60;
   const dx = (t * 9) % passo;
   const dy = (t * 14) % passo;
-  ctx.fillStyle = "rgba(148,163,184,.13)";
+  ctx.fillStyle = "rgba(11,17,32,.07)";
   for (let y = -passo + dy; y < h + passo; y += passo) {
     for (let x = -passo + dx; x < w + passo; x += passo) {
       ctx.beginPath();
@@ -432,8 +435,7 @@ export function legendaViva(ctx, { w, tela, local, dur, y, duracaoFala: medida =
     }
     ctx.lineJoin = "round";
     ctx.lineWidth = 12;
-    ctx.strokeStyle = "rgba(5,9,20,.85)";
-    if (!daVez) ctx.strokeText(t, x, 2);
+    // Fundo branco: sem contorno escuro, que embola as letras.
     ctx.fillStyle = daVez ? FUNDO : CREME;
     ctx.fillText(t, x, 2);
     x += larguras[n] + espaco;
@@ -806,7 +808,7 @@ const DIAGRAMAS = {
     ctx.stroke();
     ctx.setLineDash([]);
     if (local > 0.75) {
-      ctx.fillStyle = "#fff";
+      ctx.fillStyle = VIOLETA;
       ctx.beginPath(); ctx.arc(fim.x, fim.y, 13, 0, Math.PI * 2); ctx.fill();
     }
     const pino = (pt, cor, q) => {
@@ -947,7 +949,7 @@ const DIAGRAMAS = {
     ctx.lineCap = "round";
     ctx.beginPath(); ctx.arc(cx, cy, r, -Math.PI / 2, -Math.PI / 2 + fim * Math.PI * 2); ctx.stroke();
     const a = -Math.PI / 2 + fim * Math.PI * 2;
-    ctx.fillStyle = "#fff";
+    ctx.fillStyle = VIOLETA;
     ctx.beginPath(); ctx.arc(cx + Math.cos(a) * r, cy + Math.sin(a) * r, r * 0.09, 0, Math.PI * 2); ctx.fill();
     const q = estalo((local - 1) / 0.35, 1.8);
     if (q > 0) {
@@ -1000,7 +1002,7 @@ const DIAGRAMAS = {
       const lado = sorteio(k + 3) < 0.5 ? -1 : 1;
       const dx = sai ? lado * (yy - (b.y + fica * alt)) * 1.2 : 0;
       ctx.globalAlpha = sai ? lim(1 - (yy - (b.y + fica * alt)) / 160) : 1;
-      ctx.fillStyle = sai ? CINZA : "#fff";
+      ctx.fillStyle = sai ? CINZA : VIOLETA;
       ctx.beginPath(); ctx.arc(cx + (sorteio(k + 7) - 0.5) * largura(Math.min(n, etapa + 1)) * 0.6 + dx, yy, 9, 0, Math.PI * 2); ctx.fill();
     }
     ctx.globalAlpha = 1;
@@ -1224,7 +1226,7 @@ function chamadaSeguir(c) {
   ctx.fillStyle = seguiu ? PAINEL_2 : ACENTO;
   ctx.beginPath(); ctx.roundRect(-bw / 2, -50, bw, 100, 50); ctx.fill();
   if (seguiu) {
-    ctx.strokeStyle = "rgba(255,255,255,.25)";
+    ctx.strokeStyle = "rgba(11,17,32,.18)";
     ctx.lineWidth = 3;
     ctx.stroke();
     marca(ctx, -140, 0, 26, lim(clique / 0.25), ACENTO);
