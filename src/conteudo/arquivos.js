@@ -69,7 +69,7 @@ const QUADROS_POR_SEGUNDO = 24;
 const TAMANHO_MAXIMO = 4_200_000;
 const AUDIO_KBPS = 128;
 // Com voz, cada cena dura a fala mais um respiro, mas nunca menos que o mínimo do tipo de cena.
-const MINIMO_COM_VOZ = { capa: 1.8, impacto: 1.6, contraste: 3.2, cta: 3.0 };
+const MINIMO_COM_VOZ = { capa: 1.8, impacto: 1.6, contraste: 3.2, cta: 3.0, fatores: 2.4, fator: 3.4, resumo: 3.0 };
 const RESPIRO = 0.45;
 const log = (...args) => console.log(new Date().toISOString(), ...args);
 
@@ -148,7 +148,7 @@ export async function videoDoReels(post, empresa, { narrar = narrarCenas, clipes
     // O teto de bitrate garante que cabe no limite, mesmo com foto em movimento (que comprime pior).
     let kbps = Math.min(3200, Math.floor((TAMANHO_MAXIMO * 8) / duracao / 1000) - AUDIO_KBPS - 40);
     for (let tentativa = 0; tentativa < 3; tentativa++) {
-      const video = await gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, comClipe }).catch((e) => {
+      const video = await gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, comClipe, falas: falas?.map((f) => f?.duracao ?? null) }).catch((e) => {
         if (!comClipe.length) throw e;
         log(`⚠️  Post ${post.id}: o clipe do avatar não entrou no vídeo (${e.message}). O Reels sai só com a narração.`);
         return null;
@@ -207,7 +207,7 @@ export function montarFiltro({ w, h, duracao, comClipe, temVoz }) {
   return { filtro: partes.join(";"), imagem };
 }
 
-async function gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, comClipe = [] }) {
+async function gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, comClipe = [], falas = null }) {
   const [w, h] = TAMANHOS_POST.reels;
   const saida = path.join(pasta, "reels.mp4");
   try {
@@ -243,7 +243,7 @@ async function gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, co
     for (let i = 0; i <= total && !morreu; i++) {
       // O primeiro quadro é a capa: é ele que aparece onde não dá para escolher a capa do vídeo.
       if (i === 0) desenharCapaReels(ctx, post, empresa, { duracoes, cenasComVideo });
-      else desenharQuadroReels(ctx, post, Math.min(i / QUADROS_POR_SEGUNDO, duracao), empresa, { duracoes, cenasComVideo });
+      else desenharQuadroReels(ctx, post, Math.min(i / QUADROS_POR_SEGUNDO, duracao), empresa, { duracoes, cenasComVideo, falas });
       // Respeita o ritmo do ffmpeg: sem isso os quadros se acumulam na memória.
       if (!processo.stdin.write(c.data())) await Promise.race([new Promise((r) => processo.stdin.once("drain", r)), fim]);
     }

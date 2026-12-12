@@ -252,3 +252,44 @@ test("reels: o comentário da cena final é a palavra que a chamada pede, não a
   assert.equal(palavraDaChamada({ titulo: "Comenta ATENDER e eu te mostro como", destaque: "te", texto: "" }), "ATENDER");
   assert.equal(palavraDaChamada({ titulo: "Chama no direct", destaque: "direct", texto: "" }), "DIRECT"); // sem pedido, segue como era
 });
+
+test("explicador: todas as cenas e diagramas desenham, com e sem o avatar, e a legenda segue a fala", async () => {
+  const { pedacosDaLegenda, chamadaDeSeguir, horaDoCelular, DIAGRAMAS } = await import("../public/post-explicador.js");
+  const fatores = Object.keys(DIAGRAMAS).map((diagrama) => ({ visual: "fator", titulo: "Volume", texto: "quantos pedidos por dia", destaque: "Volume", fala: "Primeiro, o volume de pedidos.", diagrama, dado: "20 min", rotulos: ["Um", "Dois", "Três"] }));
+  const explicador = { id: 11, formato: "reels", conteudo: { estrutura: "explica_decisao", capaSemFelipe: true, gancho: "G", slides: [
+    { visual: "capa", titulo: "Motoboy próprio ou app?", destaque: "próprio", fala: "Qual escolher?", rotulos: ["Novo pedido", "Cadê meu lanche?"] },
+    { visual: "fatores", titulo: "Depende de 4 pontos", texto: "da sua operação", destaque: "4", fala: "Depende de quatro pontos.", rotulos: ["Volume", "Raio", "Pico", "Cliente"] },
+    ...fatores,
+    { visual: "resumo", titulo: "Os seus 4 pontos", texto: "antes de decidir", destaque: "4", fala: "Anota.", rotulos: ["Volume", "Raio", "Pico", "Cliente"] },
+    { visual: "cta", titulo: "Salva e me segue", texto: "", destaque: "Salva", fala: "Salva e segue." },
+  ] } };
+  const telas = desenho.telasDoPost(explicador);
+  assert.deepEqual(telas.slice(0, 3).map((t) => t.visual), ["capa", "fatores", "fator"]);
+  assert.equal(telas[2].dado, "20 min");
+  assert.deepEqual(telas[1].rotulos, ["Volume", "Raio", "Pico", "Cliente"]);
+  const ctx = createCanvas(1080, 1920).getContext("2d");
+  const duracoes = desenho.duracoesDasCenas(explicador);
+  const total = desenho.duracaoReels(explicador, duracoes);
+  const todas = new Set(telas.map((_, i) => i));
+  for (let t = 0; t <= total; t += 0.41) {
+    desenho.desenharQuadroReels(ctx, explicador, t, "FluxDeck", { duracoes });
+    desenho.desenharQuadroReels(ctx, { ...explicador, id: 12 }, t, "FluxDeck", { duracoes, cenasComVideo: todas });
+  }
+  desenho.desenharCapaReels(ctx, explicador, "FluxDeck");
+  // A legenda: até 3 palavras por vez, quebrando na pontuação, sem perder palavra.
+  const pedacos = pedacosDaLegenda("Primeiro, o volume de pedidos do dia todo.", (s) => s.length * 30, 900);
+  assert.deepEqual(pedacos, [["Primeiro,"], ["o", "volume", "de"], ["pedidos", "do", "dia"], ["todo."]]);
+  // A chamada de seguir só quando o roteiro pede para seguir ou salvar, e não para comentar.
+  assert.equal(chamadaDeSeguir({ titulo: "Salva e me segue", texto: "", fala: "" }), true);
+  assert.equal(chamadaDeSeguir({ titulo: "Comenta AGENDA", texto: "e me segue", fala: "" }), false);
+  assert.equal(horaDoCelular({ titulo: "Sua recepção fecha às 22h" }), "22:10");
+});
+
+test("explicador: número de exemplo com dinheiro não passa para a tela", async () => {
+  const { valoresNasTelas, tirarValoresDasTelas } = await import("../src/ia/conteudo.js");
+  const post = { gancho: "G", slides: [{ titulo: "Volume", texto: "", destaque: "", fala: "", dado: "R$ 120", rotulos: ["Diária R$ 80", "App"] }] };
+  assert.equal(valoresNasTelas(post).length, 2);
+  const limpo = tirarValoresDasTelas(post);
+  assert.equal(limpo.slides[0].dado, "");
+  assert.deepEqual(limpo.slides[0].rotulos, ["App"]);
+});
