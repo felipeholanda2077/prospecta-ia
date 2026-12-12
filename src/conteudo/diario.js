@@ -36,7 +36,10 @@ const ATRASO_MAXIMO_MIN = 120;
  * Pausa dos posts automáticos até um dia (AAAA-MM-DD), inclusive: nada é criado nem publicado nesses dias,
  * no Instagram, no TikTok e no LinkedIn. No dia seguinte tudo volta sozinho. Pedido do Felipe em 2026-12-12.
  */
-export const emPausa = (conf, dia) => Boolean(conf?.pausadoAte) && dia <= conf.pausadoAte;
+export const emPausa = (conf, dia) => dia === PAUSA_NO_CODIGO || (Boolean(conf?.pausadoAte) && dia <= conf.pausadoAte);
+// Pausa gravada no código, para valer mesmo sem acesso ao painel: em 2026-12-12 o Felipe pediu que o sistema
+// não postasse nada nesse dia (só o que ele já tinha agendado no próprio Instagram) e voltasse no dia seguinte.
+const PAUSA_NO_CODIGO = "2026-12-12";
 
 /** Horários válidos (6h às 23h), sem repetir e em ordem. */
 export function normalizarHorarios(lista) {

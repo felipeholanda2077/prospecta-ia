@@ -190,5 +190,6 @@ test("post do dia: pausado até um dia, nada é criado nesse dia e no seguinte t
   assert.equal((await diario.rodadaDeConteudo(campanha, { agora: new Date("2026-12-20T14:50:00Z"), escrever: nada })).conteudo, "pausado até 2026-12-20");
   assert.equal(diario.emPausa({ pausadoAte: "2026-12-20" }, "2026-12-21"), false);
   assert.equal(diario.emPausa({}, "2026-12-20"), false);
+  assert.equal(diario.emPausa({}, "2026-12-12"), true);
   await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18] });
 });
