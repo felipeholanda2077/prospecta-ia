@@ -182,3 +182,13 @@ test("post do dia: o explicador ganha a maior parte dos posts, os memes ficam co
   assert.ok(pedidos[2].estrutura.startsWith("meme_"));
   assert.equal(pedidos[2].tom, "meme");
 });
+
+test("post do dia: pausado até um dia, nada é criado nesse dia e no seguinte tudo volta sozinho", async () => {
+  await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18], horariosPelaIA: false, pausadoAte: "2026-12-20" });
+  await db.consultar("DELETE FROM posts");
+  const nada = async () => { throw new Error("não devia escrever"); };
+  assert.equal((await diario.rodadaDeConteudo(campanha, { agora: new Date("2026-12-20T14:50:00Z"), escrever: nada })).conteudo, "pausado até 2026-12-20");
+  assert.equal(diario.emPausa({ pausadoAte: "2026-12-20" }, "2026-12-21"), false);
+  assert.equal(diario.emPausa({}, "2026-12-20"), false);
+  await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18] });
+});

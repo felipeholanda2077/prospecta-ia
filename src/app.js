@@ -2304,12 +2304,23 @@ app.put("/api/conteudo/config", async (req, res) => {
   const horarios = normalizarHorarios(req.body?.horarios ?? req.body?.horario);
   if (!horarios.length) return res.status(400).json({ erro: "Escolha ao menos um horário entre 6h e 23h" });
   if (horarios.length > 4) return res.status(400).json({ erro: "Escolha no máximo 4 horários por dia" });
-  await db.gravarConfig("conteudo", { ativo: req.body?.ativo !== false, horarios, horariosPelaIA: req.body?.horariosPelaIA !== false, postarSozinho: req.body?.postarSozinho !== false, apresentador: req.body?.apresentador !== false });
+  // A pausa dos posts fica como está: ela tem o botão dela.
+  const { pausadoAte = null } = (await db.lerConfig("conteudo")) ?? {};
+  await db.gravarConfig("conteudo", { ativo: req.body?.ativo !== false, horarios, horariosPelaIA: req.body?.horariosPelaIA !== false, postarSozinho: req.body?.postarSozinho !== false, apresentador: req.body?.apresentador !== false, pausadoAte });
   if (String(req.body?.pexels ?? "").trim()) await salvarChavePexels(req.body.pexels);
   if (typeof req.body?.base === "string") await gravarBaseDeConteudo(req.body.base);
   // A chave nova da voz é testada na hora: o painel mostra se o Gemini aceitou.
   const voz = String(req.body?.gemini ?? "").trim() ? await salvarChaveDoGemini(req.body.gemini) : null;
   res.json({ ok: true, voz });
+});
+
+// Pausa os posts automáticos até um dia (inclusive), ou tira a pausa com { ate: null }.
+app.post("/api/conteudo/pausa", async (req, res) => {
+  const ate = req.body?.ate == null || req.body.ate === "" ? null : String(req.body.ate);
+  if (ate && !/^\d{4}-\d{2}-\d{2}$/.test(ate)) return res.status(400).json({ erro: "Data da pausa no formato AAAA-MM-DD" });
+  const atual = (await db.lerConfig("conteudo")) ?? {};
+  await db.gravarConfig("conteudo", { ...atual, pausadoAte: ate });
+  res.json({ ok: true, pausadoAte: ate });
 });
 
 // A IA refaz agora o plano de horários e quantidade de posts, sem esperar a rotina do dia.

@@ -32,6 +32,12 @@ const TONS_FORA_DO_EXPLICADOR = ["meme", "humor", "historia"];
 // Se o sistema estava parado no horário, o post ainda é criado até 2 horas depois; mais que isso, pula.
 const ATRASO_MAXIMO_MIN = 120;
 
+/**
+ * Pausa dos posts automáticos até um dia (AAAA-MM-DD), inclusive: nada é criado nem publicado nesses dias,
+ * no Instagram, no TikTok e no LinkedIn. No dia seguinte tudo volta sozinho. Pedido do Felipe em 2026-12-12.
+ */
+export const emPausa = (conf, dia) => Boolean(conf?.pausadoAte) && dia <= conf.pausadoAte;
+
 /** Horários válidos (6h às 23h), sem repetir e em ordem. */
 export function normalizarHorarios(lista) {
   const horas = (Array.isArray(lista) ? lista : String(lista ?? "").split(/[^\d]+/))
@@ -243,6 +249,7 @@ export async function rodadaDeConteudo(campanha, { agora = new Date(), escrever 
   const conf = await lerConfigConteudo(agora);
   if (!conf.ativo) return { conteudo: "desligado" };
   const { dia, minutos } = agoraEmBrasilia(agora);
+  if (emPausa(conf, dia)) return { conteudo: `pausado até ${conf.pausadoAte}` };
   const deHoje = (await db.postsDoDia(dia)).filter((p) => p.status !== "descartado");
   // Post já marcado para um horário sai nele, mesmo que o plano do dia tenha mudado depois.
   const doDia = [...new Set([...conf.horarios, ...deHoje.map((p) => p.horario).filter((h) => h != null)])].sort((a, b) => a - b);
@@ -291,6 +298,7 @@ export async function rodadaDoLinkedin(campanha, { agora = new Date(), postar = 
   if (!conexao.token || !conexao.organizacao) return { linkedin: "desconectado" };
   const conf = await lerConfigConteudo();
   if (!conf.ativo || !conf.postarSozinho) return { linkedin: "desligado" };
+  if (emPausa(conf, agoraEmBrasilia(agora).dia)) return { linkedin: `pausado até ${conf.pausadoAte}` };
   const token = await renovarTokenLinkedin(agora).catch((e) => (log(`⚠️  ${e.message}`), {}));
   if (token.avisar != null && (await db.travar("linkedin_aviso_token", 3 * 86_400_000))) {
     await avisar(
@@ -336,6 +344,7 @@ export async function rodadaDoTiktok(campanha, { agora = new Date(), postar = po
   if (enviado) return { tiktok: "conferindo", postId: enviado.id, ...(await postar(enviado.id, campanha)) };
   const conf = await lerConfigConteudo();
   if (!conf.ativo || !conf.postarSozinho || !conexao.automatico) return { tiktok: "desligado" };
+  if (emPausa(conf, dia)) return { tiktok: `pausado até ${conf.pausadoAte}` };
   const pendentes = doDia.filter((p) => p.formato === "reels" && p.status !== "descartado" && p.horario != null && !p.tiktok_id
     && minutos >= p.horario * 60 && minutos <= p.horario * 60 + ATRASO_MAXIMO_MIN && (p.tiktok_tentativas ?? 0) < MAX_TENTATIVAS_TIKTOK);
   const instagram = Boolean((await lerConexao())?.token);
