@@ -19,8 +19,8 @@ const escrever = async ({ formato, pilar, estrutura, recentes }) => {
 
 test("post do dia: horário em Brasília, rodízio de linhas editoriais e formato alternado", () => {
   assert.deepEqual(diario.agoraEmBrasilia(new Date("2026-10-27T20:50:00Z")), { dia: "2026-10-27", minutos: 17 * 60 + 50 });
-  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T20:40:00Z")), false); // 17h40
-  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T20:45:00Z")), true); // 17h45: pronto às 18h
+  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T18:20:00Z")), false); // 15h20
+  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T18:30:00Z")), true); // 15h30: 2h30 antes, dá tempo de gravar o vídeo no GitHub
   assert.notEqual(diario.pilarDoDia("2026-10-27"), diario.pilarDoDia("2026-10-28"));
   assert.notEqual(diario.pilarDoDia("2026-10-27", 0), diario.pilarDoDia("2026-10-27", 1)); // "gerar outro" muda a linha
   assert.ok(Object.keys(PILARES).includes(diario.pilarDoDia("2026-12-31")));

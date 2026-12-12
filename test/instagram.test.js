@@ -315,12 +315,14 @@ test("instagram: dois posts por dia, às 12h e às 18h, alternando o formato", a
   };
   const rodar = (hora) => diario.rodadaDeConteudo(campanha, { agora: new Date(`2026-11-10T${hora}:00-03:00`), escrever, postar });
 
-  assert.equal((await rodar("11:30")).conteudo, "antes do horário");
-  const meioDia = await rodar("11:45");
+  assert.equal((await rodar("09:00")).conteudo, "antes do horário");
+  // O post nasce 2h30 antes (dá tempo de gravar o vídeo no GitHub) e só sai na hora.
+  const meioDia = await rodar("09:30");
+  assert.equal((await rodar("11:45")).conteudo, "post das 12h já criado");
   assert.deepEqual([meioDia.conteudo, meioDia.horario], ["criado", 12]);
   assert.equal((await rodar("12:00")).instagram, "postado");
   assert.equal((await rodar("12:15")).conteudo, "post das 12h já publicado");
-  const tarde = await rodar("17:45");
+  const tarde = await rodar("15:30");
   assert.deepEqual([tarde.conteudo, tarde.horario], ["criado", 18]);
   assert.equal((await rodar("18:00")).instagram, "postado");
   assert.equal((await rodar("18:15")).conteudo, "post das 18h já publicado");

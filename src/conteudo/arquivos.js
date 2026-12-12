@@ -13,6 +13,7 @@ import { gerarTrilha, wav, TAXA } from "./trilha.js";
 import { narrarCenas, faixaDaVoz, TAXA_VOZ } from "./narracao.js";
 import { baixarClipes, cenasDoAvatar } from "./avatar.js";
 import { MAX_TENTATIVAS } from "./instagram.js";
+import { videoGravado } from "./hyperframes.js";
 
 // Os arquivos que vão para o Instagram saem do mesmo desenho das prévias do painel,
 // agora num canvas do Node com as fontes Inter e Source Serif 4 (as mesmas que o painel carrega do Google Fonts).
@@ -96,7 +97,13 @@ export function exigirNarracao(telas, clipes, falas, motivo = "nenhum serviço d
  * Sem nenhuma voz, lança para a próxima rodada tentar de novo; na última tentativa sai sem voz, porque
  * o horário do post não pode ficar vazio.
  */
-export async function videoDoReels(post, empresa, { narrar = narrarCenas, clipes: baixar = baixarClipes } = {}) {
+export async function videoDoReels(post, empresa, { narrar = narrarCenas, clipes: baixar = baixarClipes, gravado = videoGravado } = {}) {
+  // O vídeo HyperFrames, gravado antes no GitHub, quando já chegou para este roteiro.
+  const pronto = await gravado(post).catch(() => null);
+  if (pronto) {
+    log(`🎬 Post ${post.id}: usando o vídeo HyperFrames.`);
+    return pronto;
+  }
   preparar();
   await carregarFotosDoPost(post, carregarFoto);
   const pasta = await fs.mkdtemp(path.join(os.tmpdir(), "reels-"));
@@ -156,7 +163,7 @@ export async function videoDoReels(post, empresa, { narrar = narrarCenas, clipes
       // Um clipe em formato inesperado não pode impedir o post: refaz o vídeo sem o avatar.
       if (!video) {
         post.conteudo.slides = (post.conteudo.slides ?? []).map(({ avatar, ...s }) => s);
-        return await videoDoReels(post, empresa, { narrar, clipes: async () => ({}) });
+        return await videoDoReels(post, empresa, { narrar, clipes: async () => ({}), gravado: async () => null });
       }
       if (video.length <= TAMANHO_MAXIMO) return video;
       kbps = Math.floor(kbps * 0.7);
@@ -187,6 +194,13 @@ export function montarFiltro({ w, h, duracao, comClipe, temVoz }) {
     partes.push(`[fundo${comClipe.length}][0:v]overlay=format=rgb:alpha=premultiplied:shortest=1[v]`);
     imagem = "[v]";
   }
+  partes.push(...filtroDoSom({ temVoz, comClipe, primeiroClipe }));
+  return { filtro: partes.join(";"), imagem };
+}
+
+/** A mistura do som: trilha na entrada 1, voz na 2 (se houver), clipes do avatar a partir de `primeiroClipe`. Sai em [a]. */
+export function filtroDoSom({ temVoz, comClipe = [], primeiroClipe }) {
+  const partes = [];
   // Tudo que é fala entra numa faixa só, e a música abaixa sozinha enquanto alguém fala (e volta nas pausas).
   const falas = [];
   if (temVoz) {
@@ -204,7 +218,7 @@ export function montarFiltro({ w, h, duracao, comClipe, temVoz }) {
     partes.push("[m][v1]sidechaincompress=threshold=0.03:ratio=8:attack=8:release=280[md]");
     partes.push("[md][v2]amix=inputs=2:normalize=0:duration=first,alimiter=limit=0.95[a]");
   } else partes.push("[1:a]volume=0.9,alimiter=limit=0.95[a]");
-  return { filtro: partes.join(";"), imagem };
+  return partes;
 }
 
 async function gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, comClipe = [], falas = null }) {
@@ -252,5 +266,53 @@ async function gravar(post, empresa, { pasta, duracoes, duracao, kbps, audio, co
     return await fs.readFile(saida);
   } finally {
     await fs.rm(saida, { force: true });
+  }
+}
+
+/**
+ * O que o vídeo HyperFrames precisa, sem desenhar nenhum quadro: a duração de cada cena, as falas e o som já
+ * misturado (voz, trilha e a fala dos clipes do avatar) em MP3. A conta das durações é a mesma do vídeo antigo,
+ * para que os dois saiam iguais no tempo e um possa substituir o outro.
+ */
+export async function pacoteDoReels(post, { narrar = narrarCenas, clipes: baixar = baixarClipes } = {}) {
+  const pasta = await fs.mkdtemp(path.join(os.tmpdir(), "pacote-"));
+  try {
+    let clipes = await baixar(post, pasta, { tentativas: 1, esperaMs: 1000 }).catch(() => ({}));
+    const slides = post.conteudo.slides ?? [];
+    // O avatar fala o vídeo inteiro ou não aparece, como no vídeo antigo.
+    if (slides.some((s) => s.avatar?.id) && cenasDoAvatar(slides).some((i) => (slides[i].fala || slides[i].titulo) && !clipes[i])) clipes = {};
+    const semFalaNoClipe = { ...post, conteudo: { ...post.conteudo, slides: slides.map((s, i) => (clipes[i] ? { ...s, fala: "" } : s)) } };
+    const falas = await narrar(semFalaNoClipe);
+    exigirNarracao(telasDoPost(post), clipes, falas);
+    const duracoes = duracoesDoVideo(post, falas);
+    for (const [i, c] of Object.entries(clipes)) duracoes[i] = c.duracao + 0.15;
+    const inicios = duracoes.map((_, i) => duracoes.slice(0, i).reduce((a, b) => a + b, 0));
+    const duracao = duracoes.reduce((a, b) => a + b, 0) + ASSINATURA;
+    const trilha = gerarTrilha({ clima: post.conteudo.trilha, duracao: duracao + 0.2, cortes: inicios, semente: Number(post.id) || 1 });
+    await fs.writeFile(path.join(pasta, "trilha.wav"), wav([trilha.esquerda, trilha.direita], TAXA));
+    const temVoz = Boolean(falas?.some(Boolean));
+    if (temVoz) await fs.writeFile(path.join(pasta, "voz.wav"), wav([faixaDaVoz(falas, inicios.map((t) => t + 0.12), duracao + 0.2)], TAXA_VOZ));
+    const comClipe = Object.entries(clipes).map(([i, c]) => ({ i: Number(i), arquivo: c.arquivo, inicio: inicios[i], fim: inicios[i] + duracoes[i] }));
+    const primeiroClipe = temVoz ? 2 : 1;
+    // Entrada 0 é um silêncio só para os números das entradas baterem com os do vídeo antigo.
+    const filtro = filtroDoSom({ temVoz, comClipe, primeiroClipe: primeiroClipe + 1 }).join(";");
+    const saida = path.join(pasta, "som.mp3");
+    await new Promise((ok, falhou) => {
+      const p = spawn(ffmpeg, [
+        "-loglevel", "error", "-f", "lavfi", "-i", "anullsrc=r=44100:cl=stereo",
+        "-i", path.join(pasta, "trilha.wav"), ...(temVoz ? ["-i", path.join(pasta, "voz.wav")] : []), ...comClipe.flatMap((c) => ["-i", c.arquivo]),
+        "-filter_complex", filtro, "-map", "[a]", "-t", duracao.toFixed(2), "-c:a", "libmp3lame", "-b:a", "160k", "-y", saida,
+      ], { stdio: ["ignore", "ignore", "pipe"] });
+      let erros = "";
+      p.stderr.on("data", (d) => (erros += d));
+      p.on("error", falhou);
+      p.on("close", (c) => (c === 0 ? ok() : falhou(new Error(`ffmpeg: ${erros.trim()}`))));
+    });
+    return {
+      duracoes, inicios, duracao, falas: (falas ?? []).map((x) => (x ? { duracao: x.duracao } : null)), som: await fs.readFile(saida),
+      clipes: await Promise.all(comClipe.map(async (c) => ({ i: c.i, inicio: c.inicio, fim: c.fim, dados: await fs.readFile(c.arquivo) }))),
+    };
+  } finally {
+    await fs.rm(pasta, { recursive: true, force: true });
   }
 }

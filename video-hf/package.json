@@ -1,0 +1,11 @@
+{
+  "name": "prospecta-reels-hyperframes",
+  "private": true,
+  "type": "module",
+  "description": "Grava os Reels do Prospecta com HyperFrames no GitHub Actions (veja .github/workflows/reels-hyperframes.yml).",
+  "engines": { "node": ">=22.19" },
+  "dependencies": {
+    "gsap": "3.15.0",
+    "hyperframes": "0.10.38"
+  }
+}

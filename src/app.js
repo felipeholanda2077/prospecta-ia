@@ -43,6 +43,7 @@ import { rodadaDoMercadoLivre, enviarResposta, refazerSugestao, testarSugestao }
 import * as visualizacoes from "./vendas/visualizacoes.js";
 import { lerBaseDeConteudo, gravarBaseDeConteudo } from "./conteudo/base.js";
 import { postarNoInstagram, assinaturaDaMidia, gerarArquivos, rodadaDasOutrasContas } from "./conteudo/instagram.js";
+import * as hyperframes from "./conteudo/hyperframes.js";
 import { narracaoDisponivel, carregarChaveDaVoz, salvarChaveDoGemini } from "./conteudo/narracao.js";
 import { lerChavePexels, salvarChavePexels } from "./conteudo/fotos.js";
 import { lerConfigAvatar, salvarConfigAvatar, testarAvatar, testarRunway, falarPelaRunway, VOZES_DAS_MENSAGENS } from "./conteudo/avatar.js";
@@ -635,6 +636,29 @@ app.get("/api/cron/:tarefa", async (req, res) => {
   });
   const resultado = (await tarefa(await carregarCampanhaCompleta())) ?? {};
   res.json({ ...resultado, agendador: agendador.ativo ? { ...agendador, ...(await statusDoBanco()) } : agendador });
+});
+
+// ---------- Reels gravado com HyperFrames no GitHub Actions (src/conteudo/hyperframes.js) ----------
+// Só o workflow reels-hyperframes.yml deste repositório, na main, entra aqui (token OIDC assinado pelo GitHub).
+async function soDoGravadorDeReels(req, res, next) {
+  const token = String(req.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!(await tokenDoGithubValido(token, "reels-hyperframes.yml"))) return res.sendStatus(401);
+  next();
+}
+app.get("/api/hf/pendentes", soDoGravadorDeReels, async (req, res) => res.json({ reels: await hyperframes.reelsParaGravar() }));
+app.get("/api/hf/:id/pacote", soDoGravadorDeReels, async (req, res) => {
+  try {
+    res.json(await hyperframes.prepararPacote(Number(req.params.id), (await carregarCampanhaCompleta()).empresa.nome));
+  } catch (e) {
+    res.status(400).json({ erro: e.message });
+  }
+});
+app.post("/api/hf/:id/video", soDoGravadorDeReels, express.raw({ type: "video/mp4", limit: "4.4mb" }), async (req, res) => {
+  try {
+    res.json(await hyperframes.guardarVideo(Number(req.params.id), String(req.query.versao ?? ""), req.body));
+  } catch (e) {
+    res.status(400).json({ erro: e.message });
+  }
 });
 
 // Imagens e vídeos dos posts, para o Instagram baixar na hora de publicar (link assinado, sem login).

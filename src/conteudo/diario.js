@@ -20,8 +20,9 @@ const log = (...args) => console.log(new Date().toLocaleTimeString("pt-BR", { ti
 // Dois posts por dia, às 12h e às 18h (Brasília), alternando Reels e carrossel. Ajustável no painel.
 // Com o Instagram conectado, cada um sai sozinho no perfil no seu horário.
 export const CONTEUDO_PADRAO = { ativo: true, horarios: [12, 18], postarSozinho: true, apresentador: true, horariosPelaIA: true };
-// O agendador do banco passa a cada 15 minutos; o post é criado na passagem logo antes do horário.
-const ANTECEDENCIA_MIN = 15;
+// O post nasce 2h30 antes do horário: dá tempo de o GitHub gravar o Reels com HyperFrames (src/conteudo/hyperframes.js).
+// Ele só é publicado na hora marcada.
+const ANTECEDENCIA_MIN = 150;
 // O explicador em motion graphics (diagramas animados, um ponto por cena, legenda palavra por palavra) é o estilo
 // que o Felipe pediu em 2026-12-12, no lugar dos memes, que não trouxeram alcance: fica com a maior parte dos posts.
 const CHANCE_DE_EXPLICADOR = 0.6;

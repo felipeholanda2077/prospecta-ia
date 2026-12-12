@@ -1,0 +1,56 @@
+# Grava os Reels com HyperFrames (HTML + GSAP num navegador de verdade), o que não cabe na Vercel.
+# O sistema cria cada post 2h30 antes do horário; esta rodada pega os que ainda não têm vídeo, grava e devolve.
+# Se o vídeo não chegar a tempo, o sistema publica o vídeo desenhado em canvas: o horário nunca fica vazio.
+#
+# Autenticação: token OIDC assinado pelo GitHub para este workflow (sem segredo para copiar).
+name: Reels com HyperFrames
+
+on:
+  schedule:
+    - cron: "7-59/10 * * * *"
+  workflow_dispatch:
+
+permissions:
+  id-token: write
+  contents: read
+
+concurrency:
+  group: reels-hyperframes
+  cancel-in-progress: false
+
+jobs:
+  gravar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+          cache-dependency-path: video-hf/package-lock.json
+      - name: Há Reels esperando?
+        id: fila
+        env:
+          URL: ${{ vars.PROSPECTA_URL || 'https://prospecta-ia-three.vercel.app' }}
+        run: |
+          TOKEN="$(curl -fsS -H "Authorization: bearer $ACTIONS_ID_TOKEN_REQUEST_TOKEN" "$ACTIONS_ID_TOKEN_REQUEST_URL&audience=prospecta-ia" | jq -r .value)"
+          N="$(curl -fsS --max-time 60 -H "Authorization: Bearer $TOKEN" "$URL/api/hf/pendentes" | jq '.reels | length')"
+          echo "Reels esperando: $N"
+          echo "n=$N" >> "$GITHUB_OUTPUT"
+      - name: Ferramentas (ffmpeg e fonte de emoji)
+        if: steps.fila.outputs.n != '0'
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq ffmpeg fonts-noto-color-emoji > /dev/null
+      - name: Instalar HyperFrames
+        if: steps.fila.outputs.n != '0'
+        working-directory: video-hf
+        run: |
+          npm ci --no-audit --no-fund
+          npx hyperframes telemetry disable || true
+      - name: Gravar e entregar
+        if: steps.fila.outputs.n != '0'
+        env:
+          URL: ${{ vars.PROSPECTA_URL || 'https://prospecta-ia-three.vercel.app' }}
+        run: node video-hf/rodada.mjs
