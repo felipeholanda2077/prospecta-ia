@@ -7,7 +7,7 @@ import { createRemoteJWKSet, jwtVerify } from "jose";
 const EMISSOR = "https://token.actions.githubusercontent.com";
 export const AUDIENCIA = "prospecta-ia";
 const REPOSITORIO = process.env.GITHUB_REPOSITORIO || "felipeholanda2077/prospecta-ia";
-const WORKFLOW = `${REPOSITORIO}/.github/workflows/envios.yml@refs/heads/main`;
+const workflowRef = (arquivo) => `${REPOSITORIO}/.github/workflows/${arquivo}@refs/heads/main`;
 const EVENTOS = ["schedule", "workflow_dispatch"];
 
 let chaves;
@@ -17,21 +17,21 @@ let chaves;
  * repositório, na branch main, disparado pelo agendamento ou manualmente. Cópias do
  * repositório (forks) recebem tokens com outro `repository` e são recusadas.
  */
-export function conferirClaims(claims) {
+export function conferirClaims(claims, workflow = "envios.yml") {
   return (
     claims.repository === REPOSITORIO &&
     claims.ref === "refs/heads/main" &&
-    claims.workflow_ref === WORKFLOW &&
+    claims.workflow_ref === workflowRef(workflow) &&
     EVENTOS.includes(claims.event_name)
   );
 }
 
-export async function tokenDoGithubValido(token) {
+export async function tokenDoGithubValido(token, workflow = "envios.yml") {
   if (!token || token.split(".").length !== 3) return false;
   chaves ??= createRemoteJWKSet(new URL(`${EMISSOR}/.well-known/jwks`));
   try {
     const { payload } = await jwtVerify(token, chaves, { issuer: EMISSOR, audience: AUDIENCIA });
-    return conferirClaims(payload);
+    return conferirClaims(payload, workflow);
   } catch {
     return false;
   }

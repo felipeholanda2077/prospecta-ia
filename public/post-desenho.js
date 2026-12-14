@@ -585,7 +585,7 @@ function pilula(ctx, texto, cx, y, tema, { escala = 1, tamanho = 40 } = {}) {
 // Emojis ficam de fora das telas: a fonte da marca não tem, e no servidor sairiam como quadradinhos.
 const semEmoji = (t) => String(t ?? "").replace(/[\p{Extended_Pictographic}\u{FE0F}\u{200D}]/gu, "").replace(/[→←]/g, "»").replace(/\s{2,}/g, " ").trim();
 
-const VISUAIS = new Set(["capa", "impacto", "lista", "contraste", "pergunta", "texto", "meme", "cta"]);
+const VISUAIS = new Set(["capa", "impacto", "lista", "contraste", "pergunta", "texto", "meme", "fatores", "fator", "resumo", "cta"]);
 
 // No contraste o cartão já tem o rótulo (ANTES, MITO...): tira o mesmo rótulo do começo do texto.
 const semRotulo = (t) => t.replace(/^(antes|depois|mito|verdade|errado|certo|sim|n[aã]o)\s*[:\-–]\s*/i, "").replace(/^\p{Ll}/u, (l) => l.toUpperCase());
@@ -600,6 +600,10 @@ export const telasDoPost = (post) => {
     fala: String(s.fala ?? "").trim(),
     foto: s.foto ?? null,
     elemento: ELEMENTOS.includes(s.elemento) ? s.elemento : null,
+    // Só no explicador: o desenho da cena "fator", o número dele e as palavras curtas que os desenhos usam.
+    diagrama: s.diagrama ?? null,
+    dado: semEmoji(s.dado),
+    rotulos: (Array.isArray(s.rotulos) ? s.rotulos : []).map(semEmoji).filter(Boolean),
     // Posts antigos não têm o tipo: capa, itens numerados e a chamada no fim.
     visual: i === 0 ? "capa" : i === fonte.length - 1 && fonte.length > 1 ? "cta" : VISUAIS.has(s.visual) ? s.visual : "lista",
   }));
@@ -864,6 +868,10 @@ export function duracoesDasCenas(post) {
     if (tela.visual === "contraste") return lim(2.6 + palavras * 0.2, 3.4, 5.4);
     // O meme precisa de tempo para a piada: a situação, a pausa e o desfecho.
     if (tela.visual === "meme") return lim(2.8 + palavras * 0.18, 3.6, 5.2);
+    // O explicador mostra o diagrama se montando: precisa de tempo para o olho acompanhar.
+    if (tela.visual === "fator") return lim(3.2 + palavras * 0.15, 3.8, 5.4);
+    if (tela.visual === "fatores") return 2.8;
+    if (tela.visual === "resumo") return lim(2.4 + tela.rotulos.length * 0.45, 3.2, 4.6);
     return lim(1.6 + palavras * 0.2, 2.4, 4.4);
   });
 }
@@ -872,12 +880,12 @@ export const DURACAO_CENA = (i, total, post) => duracoesDasCenas(post)[i];
 export const duracaoReels = (post, duracoes = duracoesDasCenas(post)) => duracoes.reduce((s, d) => s + d, 0) + ASSINATURA;
 
 /** Um quadro do Reels (1080x1920) no instante `t`. O desenho das cenas fica em post-reels.js. */
-export function desenharQuadroReels(ctx, post, t, empresa = "FluxDeck", { duracoes = duracoesDasCenas(post), cenasComVideo = null, capa = false } = {}) {
+export function desenharQuadroReels(ctx, post, t, empresa = "FluxDeck", { duracoes = duracoesDasCenas(post), cenasComVideo = null, capa = false, falas = null } = {}) {
   const [w, h] = TAMANHOS_POST.reels;
   ctx.setTransform?.(1, 0, 0, 1, 0, 0);
   ctx.globalAlpha = 1;
   desenharReels(ctx, {
-    w, h, t, post, duracoes, cenasComVideo, capa, empresa,
+    w, h, t, post, duracoes, cenasComVideo, capa, empresa, falas,
     telas: telasDoPost(post),
     rotulos: rotulosDoContraste(post.conteudo.estrutura),
     foto: (chave) => fotos.get(chave) ?? null,

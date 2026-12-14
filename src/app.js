@@ -43,6 +43,7 @@ import { rodadaDoMercadoLivre, enviarResposta, refazerSugestao, testarSugestao }
 import * as visualizacoes from "./vendas/visualizacoes.js";
 import { lerBaseDeConteudo, gravarBaseDeConteudo } from "./conteudo/base.js";
 import { postarNoInstagram, assinaturaDaMidia, gerarArquivos, rodadaDasOutrasContas } from "./conteudo/instagram.js";
+import * as hyperframes from "./conteudo/hyperframes.js";
 import { narracaoDisponivel, carregarChaveDaVoz, salvarChaveDoGemini } from "./conteudo/narracao.js";
 import { lerChavePexels, salvarChavePexels } from "./conteudo/fotos.js";
 import { lerConfigAvatar, salvarConfigAvatar, testarAvatar, testarRunway, falarPelaRunway, VOZES_DAS_MENSAGENS } from "./conteudo/avatar.js";
@@ -328,6 +329,18 @@ app.get("/previa/:token", (req, res, next) => {
   const arquivo = path.join(PASTA_PREVIAS, `${nome}.html`);
   if (!fs.existsSync(arquivo)) return next();
   res.set({ ...SEM_CACHE, "Referrer-Policy": "no-referrer" }).type("html").send(fs.readFileSync(arquivo, "utf8"));
+});
+
+// Fotos e arquivos de uma prévia feita à mão, em config/previas/assets/<nome>/ (só imagens, nome simples, sem subpastas).
+const TIPOS_DE_ARQUIVO_DA_PREVIA = { webp: "image/webp", jpg: "image/jpeg", png: "image/png", svg: "image/svg+xml", avif: "image/avif" };
+app.get("/previa/:nome/a/:arquivo", (req, res, next) => {
+  const nome = String(req.params.nome ?? "");
+  const arquivo = String(req.params.arquivo ?? "");
+  const m = /^[a-z0-9][a-z0-9-]{0,80}\.(webp|jpg|png|svg|avif)$/.exec(arquivo);
+  if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(nome) || !m) return next();
+  const caminho = path.join(PASTA_PREVIAS, "assets", nome, arquivo);
+  if (!fs.existsSync(caminho)) return res.sendStatus(404);
+  res.set({ "Content-Type": TIPOS_DE_ARQUIVO_DA_PREVIA[m[1]], "Cache-Control": "public, max-age=604800", "X-Robots-Tag": "noindex" }).send(fs.readFileSync(caminho));
 });
 
 // Rascunho de como ficaria o site da empresa, montado na hora com os dados públicos dela (nenhum outro lead aparece).
@@ -623,6 +636,29 @@ app.get("/api/cron/:tarefa", async (req, res) => {
   });
   const resultado = (await tarefa(await carregarCampanhaCompleta())) ?? {};
   res.json({ ...resultado, agendador: agendador.ativo ? { ...agendador, ...(await statusDoBanco()) } : agendador });
+});
+
+// ---------- Reels gravado com HyperFrames no GitHub Actions (src/conteudo/hyperframes.js) ----------
+// Só o workflow reels-hyperframes.yml deste repositório, na main, entra aqui (token OIDC assinado pelo GitHub).
+async function soDoGravadorDeReels(req, res, next) {
+  const token = String(req.get("authorization") ?? "").replace(/^Bearer\s+/i, "").trim();
+  if (!(await tokenDoGithubValido(token, "reels-hyperframes.yml"))) return res.sendStatus(401);
+  next();
+}
+app.get("/api/hf/pendentes", soDoGravadorDeReels, async (req, res) => res.json({ reels: await hyperframes.reelsParaGravar() }));
+app.get("/api/hf/:id/pacote", soDoGravadorDeReels, async (req, res) => {
+  try {
+    res.json(await hyperframes.prepararPacote(Number(req.params.id), (await carregarCampanhaCompleta()).empresa.nome));
+  } catch (e) {
+    res.status(400).json({ erro: e.message });
+  }
+});
+app.post("/api/hf/:id/video", soDoGravadorDeReels, express.raw({ type: "video/mp4", limit: "4.4mb" }), async (req, res) => {
+  try {
+    res.json(await hyperframes.guardarVideo(Number(req.params.id), String(req.query.versao ?? ""), req.body));
+  } catch (e) {
+    res.status(400).json({ erro: e.message });
+  }
 });
 
 // Imagens e vídeos dos posts, para o Instagram baixar na hora de publicar (link assinado, sem login).
@@ -2295,12 +2331,23 @@ app.put("/api/conteudo/config", async (req, res) => {
   const horarios = normalizarHorarios(req.body?.horarios ?? req.body?.horario);
   if (!horarios.length) return res.status(400).json({ erro: "Escolha ao menos um horário entre 6h e 23h" });
   if (horarios.length > 4) return res.status(400).json({ erro: "Escolha no máximo 4 horários por dia" });
-  await db.gravarConfig("conteudo", { ativo: req.body?.ativo !== false, horarios, horariosPelaIA: req.body?.horariosPelaIA !== false, postarSozinho: req.body?.postarSozinho !== false, apresentador: req.body?.apresentador !== false });
+  // A pausa dos posts fica como está: ela tem o botão dela.
+  const { pausadoAte = null } = (await db.lerConfig("conteudo")) ?? {};
+  await db.gravarConfig("conteudo", { ativo: req.body?.ativo !== false, horarios, horariosPelaIA: req.body?.horariosPelaIA !== false, postarSozinho: req.body?.postarSozinho !== false, apresentador: req.body?.apresentador !== false, pausadoAte });
   if (String(req.body?.pexels ?? "").trim()) await salvarChavePexels(req.body.pexels);
   if (typeof req.body?.base === "string") await gravarBaseDeConteudo(req.body.base);
   // A chave nova da voz é testada na hora: o painel mostra se o Gemini aceitou.
   const voz = String(req.body?.gemini ?? "").trim() ? await salvarChaveDoGemini(req.body.gemini) : null;
   res.json({ ok: true, voz });
+});
+
+// Pausa os posts automáticos até um dia (inclusive), ou tira a pausa com { ate: null }.
+app.post("/api/conteudo/pausa", async (req, res) => {
+  const ate = req.body?.ate == null || req.body.ate === "" ? null : String(req.body.ate);
+  if (ate && !/^\d{4}-\d{2}-\d{2}$/.test(ate)) return res.status(400).json({ erro: "Data da pausa no formato AAAA-MM-DD" });
+  const atual = (await db.lerConfig("conteudo")) ?? {};
+  await db.gravarConfig("conteudo", { ...atual, pausadoAte: ate });
+  res.json({ ok: true, pausadoAte: ate });
 });
 
 // A IA refaz agora o plano de horários e quantidade de posts, sem esperar a rotina do dia.
@@ -2465,8 +2512,8 @@ const fishParaPainel = async () => {
 };
 app.get("/api/fish-audio", async (req, res) => res.json(await fishParaPainel()));
 app.put("/api/fish-audio", async (req, res) => {
-  const { chave, modo, vozId, vozNome, modelo } = req.body ?? {};
-  const r = await fishaudio.salvar({ chave, modo, vozId, vozNome, modelo });
+  const { chave, modo, vozId, vozNome, modelo, reels } = req.body ?? {};
+  const r = await fishaudio.salvar({ chave, modo, vozId, vozNome, modelo, reels });
   if (r.erro) return res.status(400).json({ erro: r.erro });
   res.json(await fishParaPainel());
 });

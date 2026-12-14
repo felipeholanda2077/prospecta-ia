@@ -64,7 +64,18 @@ export async function situacao() {
     vozNome: c.vozNome ?? "",
     modelo: MODELOS.some((m) => m.id === c.modelo) ? c.modelo : MODELOS[0].id,
     modelos: MODELOS,
+    reels: { feminina: c.reels?.feminina ?? null, masculina: c.reels?.masculina ?? null },
   };
+}
+
+/**
+ * A voz da Fish Audio que narra os Reels deste gênero (feminina: os Reels sem o Felipe; masculina: os com ele),
+ * ou null. Só quando o Felipe escolheu a voz no painel: sem escolha, os Reels seguem nas vozes grátis.
+ */
+export async function vozDosReels(genero) {
+  const s = await situacao();
+  const v = s.conectado ? s.reels[genero] : null;
+  return v?.id ? { id: v.id, nome: v.nome ?? "", modelo: s.modelo } : null;
 }
 
 /** A Fish Audio gera os áudios enviados? Só em produção, com chave que abre e voz escolhida. */
@@ -84,7 +95,7 @@ export async function creditos(chave) {
  * Salva só o que veio. A chave nova é conferida na própria Fish Audio (lendo o saldo) antes de ser guardada;
  * a chave vazia mantém a que já estava salva. Retorna a situação ou { erro }.
  */
-export async function salvar({ chave, modo, vozId, vozNome, modelo } = {}) {
+export async function salvar({ chave, modo, vozId, vozNome, modelo, reels } = {}) {
   const atual = await lerGuardado();
   const texto = String(chave ?? "").trim();
   const novo = { ...atual };
@@ -102,6 +113,15 @@ export async function salvar({ chave, modo, vozId, vozNome, modelo } = {}) {
     novo.vozNome = String(vozNome ?? "").trim().slice(0, 120);
   }
   if (MODELOS.some((m) => m.id === modelo)) novo.modelo = modelo;
+  // Vozes dos Reels: { feminina: { id, nome } | null, masculina: ... }; só muda o gênero que veio.
+  if (reels && typeof reels === "object") {
+    novo.reels = { ...(atual.reels ?? {}) };
+    for (const g of ["feminina", "masculina"]) {
+      if (!(g in reels)) continue;
+      const id = String(reels[g]?.id ?? "").trim().slice(0, 64);
+      novo.reels[g] = id ? { id, nome: String(reels[g]?.nome ?? "").trim().slice(0, 120) } : null;
+    }
+  }
   if (novo.modo === "producao" && !novo.vozId) return { erro: "Escolha a voz antes de ligar a Fish Audio nos áudios enviados" };
   await db.gravarConfig(CHAVE_CONFIG, novo);
   return situacao();
@@ -109,8 +129,8 @@ export async function salvar({ chave, modo, vozId, vozNome, modelo } = {}) {
 
 /** Tira a chave e volta para teste: os áudios enviados voltam para a voz de antes. */
 export async function desconectar() {
-  const { vozId, vozNome, modelo } = await lerGuardado();
-  await db.gravarConfig(CHAVE_CONFIG, { vozId, vozNome, modelo, modo: "teste" });
+  const { vozId, vozNome, modelo, reels } = await lerGuardado();
+  await db.gravarConfig(CHAVE_CONFIG, { vozId, vozNome, modelo, reels, modo: "teste" });
   return situacao();
 }
 

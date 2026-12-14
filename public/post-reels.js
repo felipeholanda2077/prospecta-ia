@@ -3,6 +3,8 @@
 // quadro do avatar e a transição mudam de uma cena para a outra e de um post para o outro.
 // Nenhum texto entra no quadro do avatar: o buraco dele é aberto depois de desenhar tudo.
 
+import { ehExplicador, chamadaDeSeguir, CENAS_EXPLICADOR, fundoExplicador, legendaViva } from "./post-explicador.js";
+
 const SERIFA = '"Source Serif 4"';
 const FUNDO = "#0b1120";
 const CREME = "#f1f5f9";
@@ -253,7 +255,10 @@ function medir(ctx, texto, { largura, alturaMax, maior, menor, fonte = serifa, e
  * Escreve palavra por palavra. Cada uma nasce laranja vivo, com brilho, e esfria para a cor normal.
  * Modos: "sobe" (vem de baixo), "bate" (chega grande), "lado" (uma da esquerda, outra da direita).
  */
-function escrever(ctx, m, { x, y, largura, realce = "", local, atraso = 0, passo = 0.07, cor = CREME, corRealce = ACENTO, centro = false, modo = "sobe", fonte = serifa, pesoRealce = 600 }) {
+// A tinta do texto: clara nos estilos de fundo escuro; escura no explicador, que tem fundo branco.
+let tinta = CREME;
+let tintaRealce = ACENTO;
+function escrever(ctx, m, { x, y, largura, realce = "", local, atraso = 0, passo = 0.07, cor = tinta, corRealce = tintaRealce, centro = false, modo = "sobe", fonte = serifa, pesoRealce = 600 }) {
   const marcadas = new Set(String(realce).split(/\s+/).map(semAcento).filter(Boolean));
   const fonteDa = (p) => (marcadas.has(semAcento(p)) ? fonte(m.tamanho, pesoRealce) : fonte(m.tamanho));
   const alturaLinha = m.tamanho * m.entre;
@@ -1591,10 +1596,16 @@ const MEMES = [
   },
 ];
 
-const CENAS = { capa: CAPAS, pergunta: PERGUNTAS, contraste: CONTRASTES, lista: LISTAS, impacto: IMPACTOS, texto: TEXTOS, meme: MEMES, cta: [chamadaComentario, chamadaDirect] };
+const CENAS = {
+  capa: CAPAS, pergunta: PERGUNTAS, contraste: CONTRASTES, lista: LISTAS, impacto: IMPACTOS, texto: TEXTOS, meme: MEMES, cta: [chamadaComentario, chamadaDirect],
+  fatores: CENAS_EXPLICADOR.fatores, fator: CENAS_EXPLICADOR.fator, resumo: CENAS_EXPLICADOR.resumo,
+};
 
 /** Qual encenação a cena usa: gira de post para post, e o mesmo tipo não se repete dentro do vídeo. */
 function encenacao(post, telas, i) {
+  // O explicador tem capa e chamada próprias (a chamada de seguir só quando o roteiro pede para seguir ou salvar).
+  if (ehExplicador(post) && telas[i].visual === "capa") return CENAS_EXPLICADOR.capa[0];
+  if (ehExplicador(post) && telas[i].visual === "cta" && chamadaDeSeguir(telas[i])) return CENAS_EXPLICADOR.cta[0];
   const lista = CENAS[telas[i].visual] ?? TEXTOS;
   const repeticao = telas.slice(0, i).filter((t) => t.visual === telas[i].visual).length;
   const id = Math.abs(Number(post?.id) || 0);
@@ -1673,7 +1684,7 @@ function assinatura(c) {
 }
 
 /** Um quadro do Reels no instante `t`. */
-export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVideo, capa, empresa, foto, logo, felipe, novoCanvas, rotulos }) {
+export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVideo, capa, empresa, foto, logo, felipe, novoCanvas, rotulos, falas = null }) {
   const totalCenas = duracoes.reduce((s, d) => s + d, 0);
   if (!capa && t >= totalCenas) return assinatura({ ctx, w, h, t, local: t - totalCenas, empresa, logo });
   let inicio = 0;
@@ -1694,11 +1705,23 @@ export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVid
   }
   const comFelipeNaFoto = capa && !comVideo && !post.conteudo.capaSemFelipe;
   if (comFelipeNaFoto) area.base = 1390;
+  // No explicador, a legenda da narração tem a faixa dela embaixo (ou logo acima do avatar, se ele estiver embaixo).
+  const explicador = ehExplicador(post);
+  tinta = explicador ? "#0b1120" : CREME;
+  tintaRealce = explicador ? "#0096c7" : ACENTO;
+  let yLegenda = 1470;
+  if (explicador && !capa) {
+    if (janela && janela.y > 500) {
+      yLegenda = janela.y - 70;
+      area.base = Math.min(area.base, janela.y - 150);
+    } else area.base = Math.min(area.base, 1385);
+  }
 
   const pulso = i > 0 && !capa ? Math.max(0, 1 - local / 0.55) : 0;
-  fundoNoturno(ctx, w, h, t, pulso, [0, -1, 1][(id + i) % 3]);
-  // Fagulhas subindo o tempo todo: a tela nunca fica parada.
-  for (let k = 0; k < 26; k++) {
+  if (explicador) fundoExplicador(ctx, w, h, t, pulso, [0, -1, 1][(id + i) % 3]);
+  else fundoNoturno(ctx, w, h, t, pulso, [0, -1, 1][(id + i) % 3]);
+  // Fagulhas subindo o tempo todo: a tela nunca fica parada (o explicador já tem a grade andando).
+  for (let k = 0; k < (explicador ? 0 : 26); k++) {
     const yy = (((sorteio(k + id) * h - t * (50 + sorteio(k + 80) * 120)) % h) + h) % h;
     ctx.globalAlpha = (0.12 + sorteio(k + 120) * 0.4) * (yy / h);
     ctx.fillStyle = NASCE;
@@ -1740,6 +1763,18 @@ export function desenharReels(ctx, { w, h, t, post, telas, duracoes, cenasComVid
   });
 
   if (comFelipeNaFoto) felipe(ctx, { local, tela });
+  // A chamada de comentar ocupa a tela até embaixo com o teclado: ali a legenda não entra.
+  const semLegenda = tela.visual === "cta" && !chamadaDeSeguir(tela);
+  if (explicador && !capa && !semLegenda) legendaViva(ctx, { w, tela, local, dur, y: yLegenda, duracaoFala: falas?.[i] });
+  // A logo da FluxDeck no canto o vídeo todo (pedido do Felipe em 2026-12-12), como no vídeo do HyperFrames.
+  if (explicador && logo) {
+    ctx.save();
+    ctx.shadowColor = "rgba(11,17,32,.18)";
+    ctx.shadowBlur = 18;
+    ctx.shadowOffsetY = 6;
+    logo(ctx, 44, 40, 64);
+    ctx.restore();
+  }
 
   // O buraco do avatar é o último passo: nada do que foi desenhado fica por cima do rosto.
   if (janela) {

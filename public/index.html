@@ -2076,6 +2076,10 @@
                 <input id="fish-voz-id" name="vozId" placeholder="Ou cole o ID da voz (reference_id) da Fish Audio" autocomplete="off" style="margin-top:8px">
                 <div id="fish-amostra" style="margin-top:8px"></div></div>
               <div class="campo"><label for="fish-modelo">Modelo</label><select id="fish-modelo" name="modelo"></select></div>
+              <div class="campo" style="grid-column:1/-1;border-top:1px solid var(--borda, #8883);padding-top:14px"><span class="rotulo">Voz dos Reels</span>
+                <span class="muted" style="font-size:12.5px">Escolha aqui para os Reels serem narrados pela Fish Audio (gasta crédito a cada vídeo). Sem escolha, eles saem pelas vozes grátis com tratamento de estúdio. Se a Fish falhar, a voz grátis entra sozinha.</span></div>
+              <div class="campo"><label for="fish-reels-feminina">Reels sem o Felipe (voz feminina)</label><select id="fish-reels-feminina"><option value="">Voz grátis (Thalita)</option></select></div>
+              <div class="campo"><label for="fish-reels-masculina">Reels com o Felipe (voz masculina)</label><select id="fish-reels-masculina"><option value="">Voz grátis (Antonio)</option></select></div>
               <div id="fish-sem-saldo" style="grid-column:1/-1"></div>
               <div id="fish-resultado" style="grid-column:1/-1"></div>
               <div class="campo" style="grid-column:1/-1;border-top:1px solid var(--borda, #8883);padding-top:14px"><label for="fish-texto">Áudio de teste</label>
@@ -7608,6 +7612,8 @@ function mostrarFish(f) {
   contarFish();
   mostrarTestesFish(f.testes ?? []);
   avisoCreditoFish(f);
+  for (const g of ["feminina", "masculina"]) delete $(`#fish-reels-${g}`).dataset.escolhida;
+  opcoesReelsFish(f);
   if (f.conectado && !fishVozes.length && !$("#fish-buscar").disabled) buscarVozesFish();
 }
 // Sem saldo, a Fish Audio só aceita o modelo grátis: avisa antes de o teste (ou o envio) falhar.
@@ -7655,11 +7661,34 @@ async function buscarVozesFish() {
     $("#fish-voz").innerHTML = opcoes.length ? opcoes.join("") : `<option value="">Nenhuma voz encontrada</option>`;
     if (!atual && vozes[0]) { $("#fish-voz-id").value = vozes[0].id; $("#fish-voz-id").dataset.nome = vozes[0].nome; }
     mostrarAmostraFish();
+    opcoesReelsFish();
   } catch (e) {
     avisar(e.message, "perigo", 6000);
   } finally {
     btn.disabled = false;
   }
+}
+// As duas listas da voz dos Reels: a salva aparece mesmo antes de buscar as vozes.
+function opcoesReelsFish(f = fishAtual) {
+  for (const g of ["feminina", "masculina"]) {
+    const sel = $(`#fish-reels-${g}`);
+    const salva = f?.reels?.[g] ?? null;
+    const atual = sel.dataset.escolhida !== undefined ? sel.dataset.escolhida : (salva?.id ?? "");
+    const lista = fishVozes.map((v) => ({ id: v.id, nome: `${v.propria ? "★ " : ""}${v.nome}${v.autor ? ` · ${v.autor}` : ""}` }));
+    if (salva?.id && !lista.some((v) => v.id === salva.id)) lista.unshift({ id: salva.id, nome: `${salva.nome || salva.id} (salva)` });
+    sel.innerHTML = `<option value="">Voz grátis (${g === "feminina" ? "Thalita" : "Antonio"})</option>` +
+      lista.map((v) => `<option value="${esc(v.id)}"${v.id === atual ? " selected" : ""}>${esc(v.nome)}</option>`).join("");
+  }
+}
+for (const g of ["feminina", "masculina"]) $(`#fish-reels-${g}`).addEventListener("change", (ev) => { ev.target.dataset.escolhida = ev.target.value; });
+function vozesDosReelsEscolhidas() {
+  const reels = {};
+  for (const g of ["feminina", "masculina"]) {
+    const sel = $(`#fish-reels-${g}`);
+    const op = sel.selectedOptions[0];
+    reels[g] = sel.value ? { id: sel.value, nome: (op?.textContent ?? "").replace(/^★ /, "").replace(/ \(salva\)$/, "").split(" · ")[0] } : null;
+  }
+  return reels;
 }
 function mostrarAmostraFish() {
   const v = fishVozes.find((x) => x.id === $("#fish-voz-id").value.trim());
@@ -7705,7 +7734,7 @@ $("#form-fish").addEventListener("submit", async (ev) => {
   $("#fish-resultado").innerHTML = "";
   try {
     const modo = f.querySelector('[name="modo"]:checked')?.value;
-    const r = await api("/api/fish-audio", { method: "PUT", body: JSON.stringify({ chave: f.chave.value, modo, modelo: $("#fish-modelo").value, ...vozFishEscolhida() }) });
+    const r = await api("/api/fish-audio", { method: "PUT", body: JSON.stringify({ chave: f.chave.value, modo, modelo: $("#fish-modelo").value, ...vozFishEscolhida(), reels: vozesDosReelsEscolhidas() }) });
     f.chave.value = "";
     mostrarFish(r);
     if (!fishVozes.length && r.conectado) buscarVozesFish();

@@ -19,8 +19,8 @@ const escrever = async ({ formato, pilar, estrutura, recentes }) => {
 
 test("post do dia: horário em Brasília, rodízio de linhas editoriais e formato alternado", () => {
   assert.deepEqual(diario.agoraEmBrasilia(new Date("2026-10-27T20:50:00Z")), { dia: "2026-10-27", minutos: 17 * 60 + 50 });
-  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T20:40:00Z")), false); // 17h40
-  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T20:45:00Z")), true); // 17h45: pronto às 18h
+  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T18:20:00Z")), false); // 15h20
+  assert.equal(diario.horaDoPost(18, new Date("2026-10-27T18:30:00Z")), true); // 15h30: 2h30 antes, dá tempo de gravar o vídeo no GitHub
   assert.notEqual(diario.pilarDoDia("2026-10-27"), diario.pilarDoDia("2026-10-28"));
   assert.notEqual(diario.pilarDoDia("2026-10-27", 0), diario.pilarDoDia("2026-10-27", 1)); // "gerar outro" muda a linha
   assert.ok(Object.keys(PILARES).includes(diario.pilarDoDia("2026-12-31")));
@@ -165,7 +165,7 @@ test("post: o fundo não repete os últimos vídeos", async () => {
   assert.ok(fundoDoPost({ id: 13, conteudo: {} }).nome); // post antigo, sem fundo escolhido
 });
 
-test("post do dia: os memes descontraídos ganham a maior parte dos posts, com tom de meme e sem repetir o último", async () => {
+test("post do dia: o explicador ganha a maior parte dos posts, os memes ficam com um pouco, sem repetir a estrutura do último", async () => {
   await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18] });
   await db.consultar("DELETE FROM posts");
   const pedidos = [];
@@ -174,10 +174,22 @@ test("post do dia: os memes descontraídos ganham a maior parte dos posts, com t
   await criar("2026-12-10T14:45:00Z", () => 0.1);
   await criar("2026-12-10T20:45:00Z", () => 0.1);
   const [um, dois] = pedidos;
-  assert.ok(um.estrutura.startsWith("meme_") && dois.estrutura.startsWith("meme_"));
+  assert.ok(um.estrutura.startsWith("explica_") && dois.estrutura.startsWith("explica_"));
   assert.notEqual(um.estrutura, dois.estrutura);
-  assert.deepEqual([um.tom, dois.tom], ["meme", "meme"]);
-  await criar("2026-12-11T14:45:00Z", () => 0.9);
-  assert.ok(!pedidos[2].estrutura.startsWith("meme_"));
-  assert.notEqual(pedidos[2].tom, "meme");
+  // No explicador não entram os tons de piada.
+  assert.ok(!["meme", "humor", "historia"].includes(um.tom) && !["meme", "humor", "historia"].includes(dois.tom));
+  await criar("2026-12-11T14:45:00Z", () => 0.65);
+  assert.ok(pedidos[2].estrutura.startsWith("meme_"));
+  assert.equal(pedidos[2].tom, "meme");
+});
+
+test("post do dia: pausado até um dia, nada é criado nesse dia e no seguinte tudo volta sozinho", async () => {
+  await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18], horariosPelaIA: false, pausadoAte: "2026-12-20" });
+  await db.consultar("DELETE FROM posts");
+  const nada = async () => { throw new Error("não devia escrever"); };
+  assert.equal((await diario.rodadaDeConteudo(campanha, { agora: new Date("2026-12-20T14:50:00Z"), escrever: nada })).conteudo, "pausado até 2026-12-20");
+  assert.equal(diario.emPausa({ pausadoAte: "2026-12-20" }, "2026-12-21"), false);
+  assert.equal(diario.emPausa({}, "2026-12-20"), false);
+  assert.equal(diario.emPausa({}, "2026-12-12"), true);
+  await db.gravarConfig("conteudo", { ativo: true, horarios: [12, 18] });
 });

@@ -1,6 +1,6 @@
 import { config } from "../config.js";
 import * as db from "../db.js";
-import { gerarPost, PILARES, ESTRUTURAS, ESTRUTURAS_MEME, PUBLICOS, TONS, PILAR_BLACK_FRIDAY, valoresNasTelas, tirarValoresDasTelas } from "../ia/conteudo.js";
+import { gerarPost, PILARES, ESTRUTURAS, ESTRUTURAS_MEME, ESTRUTURAS_EXPLICADOR, PUBLICOS, TONS, PILAR_BLACK_FRIDAY, valoresNasTelas, tirarValoresDasTelas, problemasDoRoteiro } from "../ia/conteudo.js";
 import { FUNDOS } from "../../public/post-desenho.js";
 import { FIM_DA_PROMOCAO } from "../vendas/campanha.js";
 import { colocarFotos } from "./fotos.js";
@@ -20,11 +20,27 @@ const log = (...args) => console.log(new Date().toLocaleTimeString("pt-BR", { ti
 // Dois posts por dia, às 12h e às 18h (Brasília), alternando Reels e carrossel. Ajustável no painel.
 // Com o Instagram conectado, cada um sai sozinho no perfil no seu horário.
 export const CONTEUDO_PADRAO = { ativo: true, horarios: [12, 18], postarSozinho: true, apresentador: true, horariosPelaIA: true };
-// O agendador do banco passa a cada 15 minutos; o post é criado na passagem logo antes do horário.
-const ANTECEDENCIA_MIN = 15;
-const CHANCE_DE_MEME = 0.6;
+// O post nasce 2h30 antes do horário: dá tempo de o GitHub gravar o Reels com HyperFrames (src/conteudo/hyperframes.js).
+// Ele só é publicado na hora marcada.
+const ANTECEDENCIA_MIN = 150;
+// O explicador em motion graphics (diagramas animados, um ponto por cena, legenda palavra por palavra) é o estilo
+// que o Felipe pediu em 2026-12-12, no lugar dos memes, que não trouxeram alcance: fica com a maior parte dos posts.
+const CHANCE_DE_EXPLICADOR = 0.6;
+// Dos posts que sobram, uma parte ainda sai em meme, para o feed não ficar todo igual.
+const CHANCE_DE_MEME = 0.15;
+// Tons que não combinam com um vídeo que explica com números.
+const TONS_FORA_DO_EXPLICADOR = ["meme", "humor", "historia"];
 // Se o sistema estava parado no horário, o post ainda é criado até 2 horas depois; mais que isso, pula.
 const ATRASO_MAXIMO_MIN = 120;
+
+/**
+ * Pausa dos posts automáticos até um dia (AAAA-MM-DD), inclusive: nada é criado nem publicado nesses dias,
+ * no Instagram, no TikTok e no LinkedIn. No dia seguinte tudo volta sozinho. Pedido do Felipe em 2026-12-12.
+ */
+export const emPausa = (conf, dia) => dia === PAUSA_NO_CODIGO || (Boolean(conf?.pausadoAte) && dia <= conf.pausadoAte);
+// Pausa gravada no código, para valer mesmo sem acesso ao painel: em 2026-12-12 o Felipe pediu que o sistema
+// não postasse nada nesse dia (só o que ele já tinha agendado no próprio Instagram) e voltasse no dia seguinte.
+const PAUSA_NO_CODIGO = "2026-12-12";
 
 /** Horários válidos (6h às 23h), sem repetir e em ordem. */
 export function normalizarHorarios(lista) {
@@ -98,15 +114,22 @@ export async function criarPostDeHoje(campanha, { formato, pilar: pilarFixo = nu
   const conf = await lerConfigConteudo(agora);
   // Com o apresentador ligado, todo post é um Reels (com o Felipe em um sim, um não). Sem ele, volta a alternar com o carrossel.
   const escolhido = formato ?? (conf.apresentador === false ? escolha.formato : "reels");
-  // O alcance caiu com os vídeos parecidos: os memes descontraídos ganham mais da metade dos posts por enquanto, sem repetir o último.
+  // O explicador ganha a maior parte dos posts e um pouco fica com os memes, sempre sem repetir a estrutura do último.
   const ultimaEstrutura = recentes[0]?.conteudo?.estrutura;
-  const memes = ESTRUTURAS_MEME.filter((m) => m !== ultimaEstrutura);
-  const estrutura = !pilarFixo && sorteio() < CHANCE_DE_MEME ? memes[Math.floor(sorteio() * memes.length) % memes.length] : escolha.estrutura;
+  const sorteada = (lista) => {
+    const livres = lista.filter((m) => m !== ultimaEstrutura);
+    return livres[Math.floor(sorteio() * livres.length) % livres.length];
+  };
+  const roleta = pilarFixo ? 1 : sorteio();
+  const estrutura = roleta < CHANCE_DE_EXPLICADOR ? sorteada(ESTRUTURAS_EXPLICADOR)
+    : roleta < CHANCE_DE_EXPLICADOR + CHANCE_DE_MEME ? sorteada(ESTRUTURAS_MEME)
+      : escolha.estrutura;
   const promocao = dia <= FIM_DA_PROMOCAO && !deHoje.some((p) => p.pilar === PILAR_BLACK_FRIDAY && p.status !== "descartado");
   const pilar = pilarFixo ?? (promocao ? PILAR_BLACK_FRIDAY : escolha.pilar);
   const base = await lerBaseDeConteudo();
   const variedade = escolherVariedade(recentes, { formato: escolhido, apresentador: conf.apresentador, sorteio });
   if (ESTRUTURAS_MEME.includes(estrutura)) variedade.tom = "meme";
+  else if (ESTRUTURAS_EXPLICADOR.includes(estrutura) && TONS_FORA_DO_EXPLICADOR.includes(variedade.tom)) variedade.tom = comFelipeOuNao(variedade);
   const pedido = {
     campanha, formato: escolhido, pilar, estrutura, base, aprendizados: escolha.aprendizados, ...variedade,
     recentes: recentes.slice(0, 20).map((p) => ({ tema: p.tema, gancho: p.conteudo?.gancho ?? "" })),
@@ -124,6 +147,15 @@ export async function criarPostDeHoje(campanha, { formato, pilar: pilarFixo = nu
     escrito = await escrever({ ...pedido, aviso: "você citou valor nas falas ou nas telas. Reescreva sem nenhum valor, que fica só na legenda." });
     if (valoresNasTelas(escrito).length) escrito = tirarValoresDasTelas(escrito);
   }
+  // Padrão de qualidade do Reels (fala que cabe na cena, tela sem texto demais, duração, molde do explicador):
+  // fora do padrão, a IA corrige uma vez, sabendo o quê; fica a versão com menos problemas.
+  const padrao = { formato: escolhido, estrutura, comFelipe: Boolean(variedade.comFelipe) };
+  const problemas = problemasDoRoteiro(escrito, padrao);
+  if (problemas.length) {
+    log(`🔁 Roteiro fora do padrão (${problemas.length}): ${problemas.slice(0, 3).join("; ")}; a IA corrige`);
+    const corrigido = await escrever({ ...pedido, aviso: `o roteiro anterior saiu fora do padrão. Corrija: ${problemas.join("; ")}.` }).catch(() => null);
+    if (corrigido && !valoresNasTelas(corrigido).length && problemasDoRoteiro(corrigido, padrao).length < problemas.length) escrito = corrigido;
+  }
   // Reels sem o Felipe não mostra a foto dele na capa: é só motion graphics com a locutora.
   const capaSemFelipe = conf.apresentador === false || (escolhido === "reels" && !variedade.comFelipe);
   const conteudo = await clipes(await fotos({ ...escrito, ...variedade, estrutura, capaSemFelipe }, { formato: escolhido, dia }), { formato: escolhido });
@@ -138,6 +170,9 @@ export async function criarPostDeHoje(campanha, { formato, pilar: pilarFixo = nu
 }
 
 const ARTES_DOS_POSTS = ["dividido", "claro", "cor", "escuro"];
+
+/** No explicador, troca o tom que não combina por um que ensina (o bastidor só quando o Felipe aparece). */
+const comFelipeOuNao = (variedade) => (variedade.comFelipe ? "bastidor" : "didatico");
 
 /** Sorteia entre as opções que não apareceram nos últimos posts. */
 function sortearSemRepetir(opcoes, usados, sorteio) {
@@ -227,6 +262,7 @@ export async function rodadaDeConteudo(campanha, { agora = new Date(), escrever 
   const conf = await lerConfigConteudo(agora);
   if (!conf.ativo) return { conteudo: "desligado" };
   const { dia, minutos } = agoraEmBrasilia(agora);
+  if (emPausa(conf, dia)) return { conteudo: `pausado até ${conf.pausadoAte}` };
   const deHoje = (await db.postsDoDia(dia)).filter((p) => p.status !== "descartado");
   // Post já marcado para um horário sai nele, mesmo que o plano do dia tenha mudado depois.
   const doDia = [...new Set([...conf.horarios, ...deHoje.map((p) => p.horario).filter((h) => h != null)])].sort((a, b) => a - b);
@@ -275,6 +311,7 @@ export async function rodadaDoLinkedin(campanha, { agora = new Date(), postar = 
   if (!conexao.token || !conexao.organizacao) return { linkedin: "desconectado" };
   const conf = await lerConfigConteudo();
   if (!conf.ativo || !conf.postarSozinho) return { linkedin: "desligado" };
+  if (emPausa(conf, agoraEmBrasilia(agora).dia)) return { linkedin: `pausado até ${conf.pausadoAte}` };
   const token = await renovarTokenLinkedin(agora).catch((e) => (log(`⚠️  ${e.message}`), {}));
   if (token.avisar != null && (await db.travar("linkedin_aviso_token", 3 * 86_400_000))) {
     await avisar(
@@ -320,6 +357,7 @@ export async function rodadaDoTiktok(campanha, { agora = new Date(), postar = po
   if (enviado) return { tiktok: "conferindo", postId: enviado.id, ...(await postar(enviado.id, campanha)) };
   const conf = await lerConfigConteudo();
   if (!conf.ativo || !conf.postarSozinho || !conexao.automatico) return { tiktok: "desligado" };
+  if (emPausa(conf, dia)) return { tiktok: `pausado até ${conf.pausadoAte}` };
   const pendentes = doDia.filter((p) => p.formato === "reels" && p.status !== "descartado" && p.horario != null && !p.tiktok_id
     && minutos >= p.horario * 60 && minutos <= p.horario * 60 + ATRASO_MAXIMO_MIN && (p.tiktok_tentativas ?? 0) < MAX_TENTATIVAS_TIKTOK);
   const instagram = Boolean((await lerConexao())?.token);
