@@ -111,3 +111,14 @@ test("prospecção do agente: se o Google recusar a chave, busca pela SerpApi", 
   const semSerp = async () => ({ empresas: [], aviso: "SerpApi sem chave" });
   await assert.rejects(prosp.buscarNoMaps("transportadora", "Osasco", { google, serpapi: semSerp, chave: "x" }), /recusou a chave.*SerpApi sem chave/);
 });
+
+test("prospecção do agente: busca que falha não gasta o limite do dia", async () => {
+  const falha = async () => { throw new Error("Google Places respondeu 403"); };
+  for (let i = 0; i < 14; i++) {
+    const b = await prosp.buscarAgora(agente.id, { agora: new Date("2026-12-09T13:00:00Z"), maps: falha, verificar });
+    assert.match(b.erro, /403/);
+  }
+  // 14 falhas e ainda dá para buscar: só as que dão certo contam.
+  const ok = await prosp.buscarAgora(agente.id, { agora: new Date("2026-12-09T13:00:00Z"), maps: async () => [], verificar });
+  assert.equal(ok.erro, undefined);
+});

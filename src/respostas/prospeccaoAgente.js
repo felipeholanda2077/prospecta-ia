@@ -15,7 +15,12 @@ const log = (...args) => console.log(new Date().toLocaleTimeString("pt-BR", { ti
 const chaveConfig = (agenteId) => `prospeccao_agente:${agenteId}`;
 const chaveDaVez = (agenteId) => `prospeccao_agente_vez:${agenteId}`;
 const chaveDoCursor = (agenteId) => `prospeccao_agente_cursor:${agenteId}`;
-const chaveDasBuscas = (agenteId, dia) => `prospeccao_agente_buscas:${agenteId}:${dia}`;
+// Buscas do dia: só as que deram certo contam no limite. As que falham (chave recusada, sem cota) contam à parte,
+// e a rodada automática para de tentar no dia depois de ERROS_POR_DIA (o botão "Buscar agora" ainda tenta).
+const chaveDasBuscas = (agenteId, dia) => `prospeccao_agente_buscas_ok:${agenteId}:${dia}`;
+const chaveDosErros = (agenteId, dia) => `prospeccao_agente_buscas_erro:${agenteId}:${dia}`;
+const ERROS_POR_DIA = 6;
+const contar = async (chave) => db.gravarEstado(chave, String((Number(await db.lerEstado(chave)) || 0) + 1));
 const chaveDaUltima = (agenteId) => `prospeccao_agente_ultima:${agenteId}`;
 const lerJson = async (chave) => { try { return JSON.parse((await db.lerEstado(chave)) || "null"); } catch { return null; } };
 
@@ -228,10 +233,12 @@ export async function rodada({ agora = new Date(), ...dep } = {}) {
     const r = { agente: agente.nome };
     try {
       const resumo = await db.resumoDosProspectos(agente.id);
-      const buscasHoje = Number(await db.lerEstado(chaveDasBuscas(agente.id, hojeAqui(agora)))) || 0;
-      if ((resumo.fila ?? 0) < FILA_MINIMA && buscasHoje < BUSCAS_POR_DIA) {
-        await db.gravarEstado(chaveDasBuscas(agente.id, hojeAqui(agora)), String(buscasHoje + 1));
+      const dia = hojeAqui(agora);
+      const buscasHoje = Number(await db.lerEstado(chaveDasBuscas(agente.id, dia))) || 0;
+      const errosHoje = Number(await db.lerEstado(chaveDosErros(agente.id, dia))) || 0;
+      if ((resumo.fila ?? 0) < FILA_MINIMA && buscasHoje < BUSCAS_POR_DIA && errosHoje < ERROS_POR_DIA) {
         r.busca = await procurarMais(agente, cfg, dep).catch((e) => ({ erro: e.message }));
+        await contar(r.busca.erro ? chaveDosErros(agente.id, dia) : chaveDasBuscas(agente.id, dia));
       }
       const vez = Number(await db.lerEstado(chaveDaVez(agente.id))) || 0;
       if (!noHorario(cfg, agora)) r.envio = { motivo: "fora do horário" };
@@ -277,8 +284,8 @@ export async function buscarAgora(agenteId, { agora = new Date(), ...dep } = {})
   if (!(await db.travar(`prospeccao_agente_trava:${agente.id}`, 4 * 60_000))) throw new Error("Uma busca já está rodando. Aguarde um pouco.");
   let busca;
   try {
-    await db.gravarEstado(chave, String(buscasHoje + 1));
     busca = await procurarMais(agente, cfg, dep).catch((e) => ({ erro: e.message }));
+    await contar(busca.erro ? chaveDosErros(agente.id, hojeAqui(agora)) : chave);
   } finally {
     await db.destravar(`prospeccao_agente_trava:${agente.id}`);
   }
