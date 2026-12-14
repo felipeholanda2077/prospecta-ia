@@ -1338,7 +1338,7 @@ export async function marcarRespostaLida(id) {
  */
 export async function conversas() {
   const linhas = await q(
-    `SELECT l.id, l.nome, l.status, l.nicho, l.cidade, l.whatsapp, l.email, l.agente_id, l.pais, l.fuso,
+    `SELECT l.id, l.nome, l.status, l.nicho, l.cidade, l.whatsapp, l.email, l.agente_id, l.pais, l.fuso, l.origem,
             (SELECT a.nome FROM agentes a WHERE a.id = l.agente_id) AS agente_nome,
             -- Por qual número de WhatsApp a conversa sai: o guardado na empresa; conversa de antes de existirem
             -- vários números (já recebeu WhatsApp sem número guardado) é do principal; sem WhatsApp, nenhum.
@@ -1711,6 +1711,27 @@ export const ultimosProspectos = (agenteId, limite = 30) =>
        FROM agente_prospectos WHERE agente_id = $1 ORDER BY COALESCE(enviado_em, criado_em) DESC, id DESC LIMIT $2`, [agenteId, limite]);
 
 /** Números de um agente, lidos um por vez (em sequência, para não pesar no banco). */
+/**
+ * As conversas do agente em que o contato ainda não escreveu nada (a prospecção mandou a mensagem e ninguém
+ * respondeu, ou conversa sincronizada só com mensagens suas): no mesmo formato de conversas(), com a última enviada.
+ */
+export async function conversasSemRespostaDoAgente(agenteId) {
+  return (await q(
+    `SELECT l.id, l.nome, l.status, l.whatsapp, l.agente_id, l.origem,
+            (SELECT e.valor FROM estado e WHERE e.chave = 'ia_pausada:' || l.id) AS ia_pausada,
+            u.corpo AS ultima_texto, u.enviada_em AS ultima_quando
+       FROM leads l
+       LEFT JOIN LATERAL (SELECT corpo, enviada_em FROM mensagens m WHERE m.lead_id = l.id AND m.status = 'enviada'
+                           ORDER BY enviada_em DESC LIMIT 1) u ON true
+      WHERE l.agente_id = $1
+        AND NOT EXISTS (SELECT 1 FROM respostas r WHERE r.lead_id = l.id AND r.classificacao IS DISTINCT FROM 'automatica')`,
+    [agenteId]
+  )).map(({ ultima_texto, ultima_quando, ...c }) => ({
+    ...c, nao_lidas: 0, respostas: 0,
+    ultima: ultima_quando ? { autor: "nos", texto: ultima_texto, quando: ultima_quando, canal: "whatsapp" } : null,
+  }));
+}
+
 export async function numerosDoAgente(agenteId) {
   const n = async (sql) => (await um(sql, [agenteId])).n;
   return {

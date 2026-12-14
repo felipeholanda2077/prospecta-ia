@@ -122,3 +122,14 @@ test("prospecção do agente: busca que falha não gasta o limite do dia", async
   const ok = await prosp.buscarAgora(agente.id, { agora: new Date("2026-12-09T13:00:00Z"), maps: async () => [], verificar });
   assert.equal(ok.erro, undefined);
 });
+
+test("CRM: empresa disparada que ainda não respondeu aparece na lista do agente, com a última mensagem", async () => {
+  const lista = await db.conversasSemRespostaDoAgente(agente.id);
+  const nova = lista.find((c) => c.nome === "Autoescola Nova");
+  assert.ok(nova);
+  assert.equal(nova.origem, "prospeccao_agente");
+  assert.equal(nova.ultima.autor, "nos");
+  assert.match(nova.ultima.texto, /DR Monitora|Bruno/);
+  // Quem já respondeu não aparece aqui (vem pela lista normal de conversas).
+  assert.ok(!lista.some((c) => c.whatsapp === "5511988880001"));
+});

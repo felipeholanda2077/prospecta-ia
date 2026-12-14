@@ -838,13 +838,23 @@ app.get("/api/crm/eu", rotaCrm(async (req) => {
   };
 }));
 
+// Todas as conversas do agente, como no WhatsApp: a da mensagem mais recente em cima (também as que ainda não
+// responderam). `disparada`: a empresa recebeu a primeira mensagem pela prospecção.
 app.get("/api/crm/conversas", rotaCrm(async (req) => {
   const a = req.crm.agente;
-  const conversas = (await conversasAvaliadas()).filter((c) => c.agente_id === a.id).map((c) => ({
+  const comResposta = (await conversasAvaliadas()).filter((c) => c.agente_id === a.id).map((c) => ({
     id: c.id, nome: c.nome, whatsapp: c.whatsapp, status: c.status, nao_lidas: c.nao_lidas, ultima: c.ultima,
     proximoPasso: c.andamento.proximoPasso, precisaDeVoce: c.andamento.precisaDeVoce, agente: agentes.andamentoDoAgente(c),
+    disparada: c.origem === "prospeccao_agente",
   }));
+  const semResposta = (await db.conversasSemRespostaDoAgente(a.id)).map((c) => ({
+    id: c.id, nome: c.nome, whatsapp: c.whatsapp, status: c.status, nao_lidas: 0, ultima: c.ultima,
+    proximoPasso: null, precisaDeVoce: false, agente: agentes.andamentoDoAgente(c), disparada: c.origem === "prospeccao_agente",
+  }));
+  const quando = (c) => (c.ultima?.quando ? new Date(c.ultima.quando).getTime() : 0);
+  const conversas = [...comResposta, ...semResposta].sort((x, y) => quando(y) - quando(x));
   const porEstado = Object.fromEntries(Object.keys(agentes.ANDAMENTOS).map((k) => [k, conversas.filter((c) => c.agente.estado === k).length]));
+  porEstado.disparadas = conversas.filter((c) => c.disparada).length;
   return { conversas, porEstado, numeros: await db.numerosDoAgente(a.id) };
 }));
 
@@ -897,8 +907,17 @@ app.get("/api/crm/midia/:id", async (req, res) => {
 app.post("/api/crm/conversas/:leadId/responder", rotaCrm(async (req) => {
   const lead = await crm.conversaDoAgente(req.crm.agente.id, req.params.leadId);
   const r = await db.ultimaRespostaDaConversa(lead.id);
-  if (!r) throw new Error("Esta conversa ainda não tem mensagem do cliente");
   if (!String(req.body?.texto ?? "").trim()) throw new Error("Escreva a mensagem antes de enviar");
+  if (!r) {
+    // O contato ainda não escreveu (ex.: empresa que recebeu a mensagem da prospecção): sai direto pelo número do agente.
+    const numeroId = lead.numero_wa || req.crm.agente.numeros[0];
+    if (!numeroId || !lead.whatsapp) throw new Error("Esta conversa não tem WhatsApp para enviar");
+    const texto = String(req.body.texto).trim().slice(0, 4000);
+    const id = await uazap.enviarTexto(lead.whatsapp, texto, { numeroId });
+    await db.importarEnviada({ lead_id: lead.id, destino: lead.whatsapp, corpo: texto, quando: Date.now(), message_id: id ? String(id) : `crm-${Date.now()}`, numero_wa: numeroId });
+    await pausarIA(lead.id, `${req.crm.acesso.nome} respondeu pelo CRM`);
+    return { enviada: true, motivo: null };
+  }
   await db.cancelarPendentes(lead.id, "respondido no CRM");
   await pausarIA(lead.id, `${req.crm.acesso.nome} respondeu pelo CRM`);
   const envio = await pipeline.responderConversa(r.id, String(req.body.texto).slice(0, 4000), await carregarCampanhaCompleta());

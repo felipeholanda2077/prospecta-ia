@@ -974,11 +974,11 @@ function desenharPainelVazio() {
 }
 
 function desenharLista() {
-  $("#filtros").innerHTML = [["todas", "Todas"], ...Object.entries(ANDAMENTO).map(([k, [t]]) => [k, t])].map(([v, t]) =>
+  $("#filtros").innerHTML = [["todas", "Todas"], ...Object.entries(ANDAMENTO).map(([k, [t]]) => [k, t]), ["disparadas", "Disparadas"]].map(([v, t]) =>
     `<button class="filtro" type="button" data-filtro="${v}" aria-pressed="${v === filtro}">${t}${v !== "todas" && dados.porEstado[v] ? ` · ${dados.porEstado[v]}` : ""}</button>`).join("");
   const termo = busca.trim().toLowerCase();
   const lista = dados.conversas
-    .filter((c) => filtro === "todas" || c.agente.estado === filtro)
+    .filter((c) => filtro === "todas" || (filtro === "disparadas" ? c.disparada : c.agente.estado === filtro))
     .filter((c) => !termo || `${c.nome} ${c.whatsapp ?? ""}`.toLowerCase().includes(termo));
   $("#lista").innerHTML = lista.length ? lista.map((c) => {
     const [rotulo, cor] = ANDAMENTO[c.agente.estado];
@@ -988,9 +988,9 @@ function desenharLista() {
       <span class="meio">
         <span class="linha"><b>${esc(c.nome)}</b><small>${quandoCurto(u?.quando)}</small></span>
         <span class="previa">${u ? `${u.autor === "nos" ? "✓ " : ""}${esc(previaDoTexto(u.texto).replace(/\s+/g, " "))}` : ""}</span>
-        <span class="linha"><span class="pilula ${cor}">${rotulo}</span>${c.nao_lidas ? `<span class="badge azul">${c.nao_lidas}</span>` : ""}</span>
+        <span class="linha"><span style="display:flex;gap:6px;min-width:0;flex-wrap:wrap"><span class="pilula ${cor}">${rotulo}</span>${c.disparada ? `<span class="pilula" title="Recebeu a mensagem da prospecção">${ic("target", "sm")}Prospecção</span>` : ""}</span>${c.nao_lidas ? `<span class="badge azul">${c.nao_lidas}</span>` : ""}</span>
       </span></button>`;
-  }).join("") : `<div class="vazio" style="padding:30px 10px"><p>${dados.conversas.length ? "Nada encontrado com esse filtro." : "As conversas aparecem aqui."}</p></div>`;
+  }).join("") : `<div class="vazio" style="padding:30px 10px"><p>${filtro === "disparadas" ? "Nenhuma empresa recebeu a mensagem da prospecção ainda." : dados.conversas.length ? "Nada encontrado com esse filtro." : "As conversas aparecem aqui."}</p></div>`;
 }
 
 $("#busca").addEventListener("input", (ev) => { busca = ev.target.value; desenharLista(); });
