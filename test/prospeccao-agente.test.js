@@ -103,3 +103,11 @@ test("prospecção do agente: o painel diz o que falta e 'Buscar agora' enche a 
   assert.equal(r2[0].envio.enviado, "Autoescola Nova");
   assert.equal(enviados.at(-1).para, "5511977770001");
 });
+
+test("prospecção do agente: se o Google recusar a chave, busca pela SerpApi", async () => {
+  const google = async () => { throw new Error('Google Places respondeu 403: {"error":{"status":"PERMISSION_DENIED"}}'); };
+  const serpapi = async () => ({ empresas: [{ nome: "Trans SerpApi", telefone: "11999990000" }] });
+  assert.equal((await prosp.buscarNoMaps("transportadora", "Osasco", { google, serpapi, chave: "x" }))[0].nome, "Trans SerpApi");
+  const semSerp = async () => ({ empresas: [], aviso: "SerpApi sem chave" });
+  await assert.rejects(prosp.buscarNoMaps("transportadora", "Osasco", { google, serpapi: semSerp, chave: "x" }), /recusou a chave.*SerpApi sem chave/);
+});

@@ -119,12 +119,24 @@ function noHorario(cfg, agora) {
   return !["Sat", "Sun"].includes(p.weekday) && hora >= cfg.horaInicio && hora < cfg.horaFim;
 }
 
-/** Busca empresas no Google Maps (API do Google; sem a chave, pela SerpApi). */
-async function buscarNoMaps(termo, cidade) {
+/**
+ * Busca empresas no Google Maps: pela API do Google e, sem a chave ou se o Google recusar (chave sem permissão,
+ * cota estourada), pela SerpApi. Se as duas falharem, o erro diz o motivo de cada uma.
+ */
+export async function buscarNoMaps(termo, cidade, { google = buscarEmpresas, serpapi = buscarEmpresasNaSerpApi, chave = config.googlePlacesApiKey } = {}) {
   const consulta = `${termo} em ${cidade}`;
-  if (config.googlePlacesApiKey) return buscarEmpresas(consulta, 20);
-  const r = await buscarEmpresasNaSerpApi(consulta, { quantidade: 20, fonte: "maps_painel" });
-  if (r.aviso && !r.empresas.length) throw new Error(r.aviso);
+  let erroGoogle = null;
+  if (chave) {
+    try {
+      return await google(consulta, 20);
+    } catch (e) {
+      erroGoogle = /403|PERMISSION_DENIED/i.test(e.message)
+        ? "o Google recusou a chave do Google Places (sem permissão)"
+        : `o Google Places falhou (${String(e.message).slice(0, 120)})`;
+    }
+  }
+  const r = await serpapi(consulta, { quantidade: 20, fonte: "maps_painel" });
+  if (r.aviso && !r.empresas.length) throw new Error(erroGoogle ? `${erroGoogle}, e a SerpApi também não buscou: ${r.aviso}` : r.aviso);
   return r.empresas;
 }
 
