@@ -78,3 +78,21 @@ test("prospecção do agente: fora do horário e no fim de semana não manda", a
   const noite = new Date("2026-12-08T23:30:00Z");
   assert.equal((await prosp.rodada({ agora: noite, maps, verificar, enviar }))[0].envio.motivo, "fora do horário");
 });
+
+test("prospecção do agente: o painel diz o que falta e 'Buscar agora' enche a fila sem enviar", async () => {
+  const desligado = await agentes.salvarAgente(agente.id, { ligado: false });
+  await prosp.salvarConfig(desligado.id, { ligada: true, cidades: "Carapicuíba", categorias: [{ termo: "autoescola", grupo: "frota", fonte: "maps" }] });
+  const p = await prosp.painel(desligado.id, { agora: AGORA });
+  assert.equal(p.situacao.agenteLigado, false);
+  assert.equal(p.situacao.noHorario, true);
+  // A rodada pula o agente desligado...
+  const r = await prosp.rodada({ agora: AGORA, maps, verificar, enviar });
+  assert.equal(r.length, 0);
+  // ...mas o botão busca na hora, e a última busca aparece no painel.
+  const antes = enviados.length;
+  const maps2 = async () => [{ place_id: "p-novo", nome: "Autoescola Nova", telefone: "(11) 97777-0001" }];
+  const busca = await prosp.buscarAgora(desligado.id, { agora: AGORA, maps: maps2, verificar });
+  assert.equal(busca.novos, 1);
+  assert.equal(enviados.length, antes);
+  assert.equal((await prosp.painel(desligado.id)).situacao.ultima.busca.novos, 1);
+});

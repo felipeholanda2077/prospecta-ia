@@ -3,7 +3,7 @@ import * as db from "../db.js";
 import * as uazap from "../envio/uazap.js";
 import { buscarEmpresas } from "../descoberta/googlePlaces.js";
 import { buscarEmpresasNaSerpApi } from "../descoberta/serpapiMaps.js";
-import { buscarEmpresasNoInstagram } from "../descoberta/instagram.js";
+import { buscarEmpresasNoInstagram, buscaNoInstagram } from "../descoberta/instagram.js";
 import { normalizarTelefoneBR, variantesWhatsappBR } from "../analise/telefone.js";
 
 // Prospecção para o cliente do agente: o sistema procura empresas (Google Maps) e perfis comerciais (Instagram) nas
@@ -16,6 +16,8 @@ const chaveConfig = (agenteId) => `prospeccao_agente:${agenteId}`;
 const chaveDaVez = (agenteId) => `prospeccao_agente_vez:${agenteId}`;
 const chaveDoCursor = (agenteId) => `prospeccao_agente_cursor:${agenteId}`;
 const chaveDasBuscas = (agenteId, dia) => `prospeccao_agente_buscas:${agenteId}:${dia}`;
+const chaveDaUltima = (agenteId) => `prospeccao_agente_ultima:${agenteId}`;
+const lerJson = async (chave) => { try { return JSON.parse((await db.lerEstado(chave)) || "null"); } catch { return null; } };
 
 export const GRUPOS = {
   frota: "Empresas com frota",
@@ -235,18 +237,61 @@ export async function rodada({ agora = new Date(), ...dep } = {}) {
     } finally {
       await db.destravar(`prospeccao_agente_trava:${agente.id}`);
     }
+    // O que aconteceu na última rodada (o CRM mostra: última busca, erro, por que não enviou).
+    const anterior = (await lerJson(chaveDaUltima(agente.id))) ?? {};
+    await db.gravarEstado(chaveDaUltima(agente.id), JSON.stringify({
+      quando: agora.toISOString(), envio: r.envio ?? null, erro: r.erro ?? null,
+      busca: r.busca ? { ...r.busca, quando: agora.toISOString() } : anterior.busca ?? null,
+    }));
     resultado.push(r);
   }
   return resultado;
 }
 
-/** Para o painel: a configuração, os números e os últimos contatos. */
-export async function painel(agenteId) {
+/**
+ * Busca agora (pelo botão do CRM), sem esperar a rodada: o próximo ramo e cidade da lista entram na fila. Conta no
+ * limite de buscas do dia. Não envia nada: as mensagens saem nas rodadas, no horário e com o intervalo.
+ */
+export async function buscarAgora(agenteId, { agora = new Date(), ...dep } = {}) {
+  const agente = await db.buscarAgente(agenteId);
+  if (!agente) throw new Error("Agente não encontrado");
+  if (!agente.numeros.length) throw new Error("Conecte o WhatsApp do agente primeiro: é por ele que o sistema confere quem tem WhatsApp");
+  const cfg = await lerConfig(agente);
+  if (!cfg.categorias.length || !cfg.cidades.length) throw new Error("Preencha as cidades e os ramos e salve");
+  const chave = chaveDasBuscas(agente.id, hojeAqui(agora));
+  const buscasHoje = Number(await db.lerEstado(chave)) || 0;
+  if (buscasHoje >= BUSCAS_POR_DIA) throw new Error(`Já foram ${BUSCAS_POR_DIA} buscas hoje (o limite do dia). Amanhã tem mais.`);
+  if (!(await db.travar(`prospeccao_agente_trava:${agente.id}`, 4 * 60_000))) throw new Error("Uma busca já está rodando. Aguarde um pouco.");
+  let busca;
+  try {
+    await db.gravarEstado(chave, String(buscasHoje + 1));
+    busca = await procurarMais(agente, cfg, dep).catch((e) => ({ erro: e.message }));
+  } finally {
+    await db.destravar(`prospeccao_agente_trava:${agente.id}`);
+  }
+  const anterior = (await lerJson(chaveDaUltima(agente.id))) ?? {};
+  await db.gravarEstado(chaveDaUltima(agente.id), JSON.stringify({ ...anterior, busca: { ...busca, quando: agora.toISOString() } }));
+  return busca;
+}
+
+/** Para o painel: a configuração, os números, os últimos contatos e o que falta para a prospecção andar. */
+export async function painel(agenteId, { agora = new Date() } = {}) {
   const agente = await db.buscarAgente(agenteId);
   if (!agente) throw new Error("Agente não encontrado");
   const vez = Number(await db.lerEstado(chaveDaVez(agente.id))) || 0;
+  const cfg = await lerConfig(agente);
+  const usaInstagram = cfg.categorias.some((c) => c.fonte === "instagram");
+  const situacao = {
+    agenteLigado: agente.ligado,
+    temNumero: agente.numeros.length > 0,
+    whatsappConectado: agente.numeros.length ? await uazap.conectadoAgora(agente.numeros[0]).catch(() => false) : false,
+    noHorario: noHorario(cfg, agora),
+    instagram: usaInstagram ? ((await buscaNoInstagram().catch((e) => ({ motivo: e.message }))).motivo ?? null) : null,
+    usaInstagram,
+    ultima: await lerJson(chaveDaUltima(agente.id)),
+  };
   return {
-    config: await lerConfig(agente), grupos: GRUPOS, resumo: await db.resumoDosProspectos(agente.id),
+    config: cfg, grupos: GRUPOS, resumo: await db.resumoDosProspectos(agente.id), situacao,
     proximaEm: vez > Date.now() ? new Date(vez).toISOString() : null, ultimos: await db.ultimosProspectos(agente.id, 40),
   };
 }

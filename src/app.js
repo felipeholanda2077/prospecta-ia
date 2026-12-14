@@ -969,6 +969,9 @@ app.post("/api/crm/sincronizar", rotaCrm(async (req) =>
 
 // Prospecção do agente, pelo próprio cliente.
 app.get("/api/crm/prospeccao", rotaCrm((req) => prospeccaoAgente.painel(req.crm.agente.id)));
+app.post("/api/crm/prospeccao/buscar", rotaCrm(async (req) => ({
+  busca: await prospeccaoAgente.buscarAgora(req.crm.agente.id), painel: await prospeccaoAgente.painel(req.crm.agente.id),
+})));
 app.put("/api/crm/prospeccao", rotaCrm(async (req) => {
   await prospeccaoAgente.salvarConfig(req.crm.agente.id, req.body ?? {});
   return prospeccaoAgente.painel(req.crm.agente.id);

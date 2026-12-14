@@ -1438,14 +1438,41 @@ function linhaCategoria(x) {
     <button type="button" class="btn fantasma sm" data-pr-tirar aria-label="Remover ramo">${ic("x", "sm")}</button></div>`;
 }
 
+/** O passo a passo da prospecção, com o que já está pronto e o que falta (e o que aconteceu na última busca). */
+function htmlSituacaoProspeccao(d, sync) {
+  const s = d.situacao ?? {};
+  const c = d.config;
+  const item = (ok, titulo, texto, acao = "") => `<li class="${ok === true ? "feito" : ok === "aviso" ? "atencao" : "agora"}"><span class="marca-passo">${ok === true ? ic("check", "sm") : "!"}</span><div><b>${titulo}</b>${texto ? `<small>${texto}</small>` : ""}${acao ? `<div style="margin-top:6px">${acao}</div>` : ""}</div></li>`;
+  const sincronizado = Boolean(sync?.acabou);
+  const ultima = s.ultima;
+  const busca = ultima?.busca;
+  const motivoEnvio = { "fora do horário": "fora do horário de envio", "já mandou o máximo de hoje": "já mandou o máximo de hoje", "esperando a vez": "esperando o intervalo entre uma mensagem e outra", "fila vazia": "a fila estava vazia (a busca enche a fila)", "WhatsApp do agente desconectado": "o WhatsApp estava desconectado" };
+  const pronto = s.agenteLigado && s.whatsappConectado && c.ligada;
+  return `<div class="cartao formulario" style="gap:12px">
+    <div class="acoes" style="justify-content:space-between"><div><h3>${pronto ? "Prospecção funcionando" : "O que falta para começar"}</h3>
+      <p class="dica">${pronto ? (s.noHorario ? "O sistema busca e envia sozinho a cada 10 minutos, dentro do horário." : `Fora do horário agora: volta a enviar ${c.horaInicio}h, de segunda a sexta.`) : "A prospecção só anda com os itens abaixo prontos."}</p></div>
+      <button class="btn sm" type="button" data-pr-buscar ${s.temNumero ? "" : "disabled"}>${ic("search", "sm")}Buscar agora</button></div>
+    <ol class="passos-wa">
+      ${item(s.whatsappConectado, "WhatsApp conectado", s.whatsappConectado ? "As mensagens saem pelo seu número." : "Conecte o número do agente: é por ele que o sistema confere quem tem WhatsApp e manda as mensagens.", s.whatsappConectado ? "" : `<button class="btn sm" type="button" data-ir="whatsapp">${ic("phone", "sm")}Conectar WhatsApp</button>`)}
+      ${item(sincronizado ? true : "aviso", "Conversas antigas sincronizadas", sincronizado ? "As conversas que já estavam no celular estão com a IA desligada." : "Recomendado antes de ligar o agente: sincronize para a IA não responder os seus contatos antigos.", sincronizado ? "" : `<button class="btn sm" type="button" data-ir="whatsapp">${ic("refresh", "sm")}Ir para a sincronização</button>`)}
+      ${item(s.agenteLigado, "Agente ligado", s.agenteLigado ? "A IA atende quem responder à prospecção." : "Com o agente desligado, a prospecção fica parada. Ligue no botão do topo da tela.", s.agenteLigado ? "" : `<button class="btn sm primario" type="button" data-pr-ligar-agente>${ic("zap", "sm")}Ligar o agente</button>`)}
+      ${item(c.ligada, "Prospecção ligada e salva", c.ligada ? `Até ${c.porDia} mensagens por dia, das ${c.horaInicio}h às ${c.horaFim}h, uma a cada ${c.intervaloMin} a ${c.intervaloMax} minutos.` : "Marque \"Prospecção ligada\" abaixo e clique em Salvar prospecção.")}
+      ${s.usaInstagram ? item(s.instagram ? "aviso" : true, "Busca no Instagram", s.instagram ? "A busca de perfis no Instagram ainda não está liberada pela FluxDeck: os ramos do Instagram ficam de fora por enquanto e a busca segue no Google Maps." : "Liberada: perfis comerciais com WhatsApp na bio entram na fila.") : ""}
+    </ol>
+    ${busca ? `<div class="alerta ${busca.erro ? "atencao" : "info"}">${ic(busca.erro ? "alert" : "search")}<div><b>Última busca${busca.quando ? ` (${dataHora(busca.quando)})` : ""}:</b> ${busca.erro ? esc(busca.erro) : `${esc(busca.buscou ?? "")}: ${busca.achados ?? 0} encontrados, ${busca.novos ?? 0} novos na fila${busca.semWhatsapp ? `, ${busca.semWhatsapp} sem WhatsApp` : ""}.`}</div></div>` : ""}
+    ${ultima?.envio?.motivo && pronto ? `<p class="dica">Última rodada (${dataHora(ultima.quando)}): não enviou porque ${esc(motivoEnvio[ultima.envio.motivo] ?? ultima.envio.motivo)}.</p>` : ""}
+    ${ultima?.envio?.enviado ? `<p class="dica">Última mensagem enviada para ${esc(ultima.envio.enviado)} (${dataHora(ultima.quando)}).</p>` : ""}
+  </div>`;
+}
+
 async function carregarProspeccao() {
   const alvo = $("#prospeccao");
   try {
-    const d = await api("/api/crm/prospeccao");
+    const [d, sync] = await Promise.all([api("/api/crm/prospeccao"), api("/api/crm/sincronizar").then((x) => x.sincronizacao).catch(() => null)]);
     const c = d.config;
     const r = d.resumo;
     const usados = new Set(c.categorias.map((x) => x.grupo));
-    alvo.innerHTML = `<div class="numeros">
+    alvo.innerHTML = `${htmlSituacaoProspeccao(d, sync)}<div class="numeros">
         <div class="num acc"><span class="bolinha">${ic("clock")}</span><div><b>${r.fila ?? 0}</b><span>Na fila</span></div></div>
         <div class="num ok"><span class="bolinha">${ic("send")}</span><div><b>${r.enviado ?? 0}</b><span>Mensagens enviadas</span></div></div>
         <div class="num"><span class="bolinha">${ic("zap")}</span><div><b>${r.hoje ?? 0} de ${c.porDia}</b><span>Enviadas hoje</span></div></div>
@@ -1484,7 +1511,26 @@ async function carregarProspeccao() {
   }
 }
 
-document.addEventListener("click", (ev) => {
+document.addEventListener("click", async (ev) => {
+  if (ev.target.closest("[data-pr-ligar-agente]")) {
+    const chave = $("#chave-ligado");
+    chave.checked = true;
+    chave.dispatchEvent(new Event("change"));
+    setTimeout(() => { if (pagina === "prospeccao") carregarProspeccao(); }, 2500);
+    return;
+  }
+  const buscar = ev.target.closest("[data-pr-buscar]");
+  if (buscar) {
+    buscar.disabled = true;
+    buscar.innerHTML = `<span class="gira"></span>Buscando…`;
+    try {
+      const { busca } = await post("/api/crm/prospeccao/buscar");
+      avisar(busca.erro ? `A busca não deu certo: ${busca.erro}` : `${busca.buscou}: ${busca.achados ?? 0} encontrados, ${busca.novos ?? 0} novos na fila`, busca.erro ? "perigo" : "");
+    } catch (e) {
+      avisar(e.message, "perigo");
+    }
+    return carregarProspeccao();
+  }
   if (ev.target.closest("[data-imersivo]")) {
     const ligar = !document.body.classList.contains("imersivo");
     document.body.classList.toggle("imersivo", ligar);
