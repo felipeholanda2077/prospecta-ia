@@ -208,7 +208,8 @@ export async function enviarProximo(agente, cfg, { enviar = uazap.enviarTexto, a
 export async function rodada({ agora = new Date(), ...dep } = {}) {
   const resultado = [];
   for (const agente of await db.listarAgentes()) {
-    if (!agente.ligado || !agente.numeros.length) continue;
+    // Roda com a IA ligada ou desligada: desligada, quem responder fica no CRM para você responder.
+    if (!agente.numeros.length) continue;
     const cfg = await lerConfig(agente);
     if (!cfg.ligada) continue;
     if (!(await db.travar(`prospeccao_agente_trava:${agente.id}`, 4 * 60_000))) continue;

@@ -85,14 +85,21 @@ test("prospecção do agente: o painel diz o que falta e 'Buscar agora' enche a 
   const p = await prosp.painel(desligado.id, { agora: AGORA });
   assert.equal(p.situacao.agenteLigado, false);
   assert.equal(p.situacao.noHorario, true);
-  // A rodada pula o agente desligado...
+  // Com a IA desligada a prospecção roda do mesmo jeito (as respostas ficam para você no CRM).
+  await db.gravarEstado(`prospeccao_agente_vez:${desligado.id}`, "0");
   const r = await prosp.rodada({ agora: AGORA, maps, verificar, enviar });
-  assert.equal(r.length, 0);
-  // ...mas o botão busca na hora, e a última busca aparece no painel.
+  assert.equal(r.length, 1);
+  assert.ok(r[0].busca); // buscou e chegou à etapa de envio (a fila deste teste estava vazia)
+  assert.equal(r[0].envio.motivo, "fila vazia");
+  // O botão busca na hora (sem enviar), e a última busca aparece no painel.
   const antes = enviados.length;
   const maps2 = async () => [{ place_id: "p-novo", nome: "Autoescola Nova", telefone: "(11) 97777-0001" }];
   const busca = await prosp.buscarAgora(desligado.id, { agora: AGORA, maps: maps2, verificar });
   assert.equal(busca.novos, 1);
   assert.equal(enviados.length, antes);
   assert.equal((await prosp.painel(desligado.id)).situacao.ultima.busca.novos, 1);
+  // Na rodada seguinte a mensagem sai, com a IA desligada.
+  const r2 = await prosp.rodada({ agora: AGORA, maps: maps2, verificar, enviar });
+  assert.equal(r2[0].envio.enviado, "Autoescola Nova");
+  assert.equal(enviados.at(-1).para, "5511977770001");
 });
