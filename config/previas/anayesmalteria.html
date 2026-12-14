@@ -1,0 +1,412 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Anay Esmalteria | Manicure, pedicure e podologia em Barueri</title>
+<meta name="description" content="Anay Esmalteria no Jardim Mutinga, Barueri: mãos e pés simples ou decorados, plástica dos pés, podologia e sobrancelha com henna. Agende online ou pelo WhatsApp.">
+<meta name="theme-color" content="#120a0e">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,400;0,9..144,600;1,9..144,400;1,9..144,600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#120a0e;--bg2:#1c1016;--card:#22131b;--rose:#e8467c;--rose2:#ff8db3;--blush:#ffd9e6;--cream:#fff6f9;--mute:#c29aac;--line:#ff8db322;--gold:#f3c98b;--d:'Fraunces',Georgia,serif;--s:'Manrope',system-ui,sans-serif;--polish:#e8467c}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:var(--s);background:var(--bg);color:var(--cream);font-size:16.5px;line-height:1.6;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--rose2);outline-offset:4px;border-radius:8px}
+.wrap{width:min(1180px,92vw);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1}
+h2{font-size:clamp(2.4rem,5.6vw,4.4rem);letter-spacing:-.01em}
+h2 em,h1 em{font-style:italic;color:var(--rose2)}
+.kick{display:inline-flex;align-items:center;gap:10px;color:var(--rose2);font-weight:600;font-size:.86rem;letter-spacing:.14em;text-transform:uppercase}
+.kick::before{content:"";width:26px;height:1.5px;background:currentColor}
+.lead{color:var(--mute);font-size:1.08rem;max-width:48ch}
+.btn{display:inline-flex;align-items:center;gap:10px;padding:16px 26px;border-radius:999px;background:var(--rose);color:#fff;font-weight:700;transition:transform .25s,box-shadow .25s,background .25s}
+.btn:hover{transform:translateY(-2px);box-shadow:0 16px 34px -14px var(--rose)}
+.btn.ghost{background:transparent;box-shadow:inset 0 0 0 1.5px #ffffff40}
+.btn.ghost:hover{box-shadow:inset 0 0 0 1.5px var(--rose2)}
+.btn svg{width:20px;height:20px;flex:none}
+
+/* topo */
+.top{position:fixed;inset:0 0 auto;z-index:40;transition:background .3s,backdrop-filter .3s}
+.top.s{background:#120a0ee6;backdrop-filter:blur(12px)}
+.top .wrap{display:flex;justify-content:space-between;align-items:center;height:72px}
+.mark{font-family:var(--d);font-style:italic;font-size:1.6rem;display:flex;align-items:baseline;gap:8px}
+.mark small{font-family:var(--s);font-style:normal;font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--mute)}
+.top nav{display:flex;gap:26px;align-items:center;font-weight:600;font-size:.93rem}
+.top nav a:not(.btn):hover{color:var(--rose2)}
+.top .btn{padding:11px 18px}
+@media(max-width:860px){.top nav a:not(.btn){display:none}}
+
+/* hero */
+.hero{min-height:100svh;padding:110px 0 60px;position:relative;overflow:hidden;background:radial-gradient(60% 55% at 72% 42%,#4a1430 0%,var(--bg) 72%)}
+.hero::after{content:"";position:absolute;inset:auto 0 0;height:160px;background:linear-gradient(transparent,var(--bg))}
+.hgrid{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;min-height:calc(100svh - 170px);position:relative;z-index:2}
+.hgrid>*{min-width:0}
+.hero h1{font-size:clamp(3.4rem,8.4vw,7.2rem);margin:18px 0 24px;letter-spacing:-.02em}
+.hero h1 em{display:block}
+.acts{display:flex;gap:12px;flex-wrap:wrap;margin-top:32px}
+.stars{display:flex;align-items:center;gap:10px;margin-top:28px;color:var(--mute);font-size:.93rem}
+.stars b{color:var(--gold);letter-spacing:2px;font-size:1.05rem}
+.spark{position:absolute;border-radius:50%;background:var(--blush);opacity:0;animation:tw 4s infinite;pointer-events:none}
+@keyframes tw{0%,100%{opacity:0;transform:scale(.4)}50%{opacity:.9;transform:scale(1)}}
+
+/* mão interativa */
+.handbox{position:relative;display:flex;flex-direction:column;align-items:center}
+.handbox::before{content:"";position:absolute;inset:6% 10% 22%;border-radius:50%;background:radial-gradient(closest-side,var(--polish) 0%,transparent 100%);opacity:.32;filter:blur(30px);transition:background .6s}
+#hand{width:min(430px,100%);height:auto;position:relative;filter:drop-shadow(0 30px 40px #00000080)}
+#hand .nail{fill:var(--polish);transition:fill .6s cubic-bezier(.2,.8,.2,1)}
+#hand .shine{fill:#fff;opacity:.55}
+#hand .deco{opacity:0;transition:opacity .5s}
+#hand.decorada .deco{opacity:1}
+.palette{position:relative;margin-top:14px;display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.palette button{width:34px;height:34px;border-radius:50%;box-shadow:inset 0 0 0 3px #ffffff22,0 4px 10px #0007;transition:transform .2s}
+.palette button:hover{transform:scale(1.12)}
+.palette button[aria-pressed=true]{box-shadow:0 0 0 2px var(--bg),0 0 0 4px var(--cream)}
+.palette .deco-t{width:auto;padding:0 14px;border-radius:999px;font-size:.82rem;font-weight:700;background:#ffffff12}
+.palette .deco-t[aria-pressed=true]{background:var(--cream);color:var(--bg)}
+.hint{position:relative;margin-top:10px;font-size:.84rem;color:var(--mute);text-align:center}
+@media(max-width:900px){.hgrid{grid-template-columns:1fr;text-align:left}#hand{width:min(300px,72vw)}}
+
+/* faixa */
+.marq{border-block:1px solid var(--line);overflow:hidden;padding:18px 0;background:var(--bg2)}
+.marq div{display:flex;gap:46px;width:max-content;animation:mq 34s linear infinite;font-family:var(--d);font-style:italic;font-size:1.5rem;color:var(--blush)}
+.marq span::after{content:"✦";margin-left:46px;color:var(--rose);font-style:normal;font-size:1rem;vertical-align:middle}
+@keyframes mq{to{transform:translateX(-50%)}}
+
+section{padding:110px 0}
+.head{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:46px}
+.head h2{margin-top:14px}
+
+/* serviços */
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+.tabs button{padding:10px 18px;border-radius:999px;font-weight:600;font-size:.92rem;box-shadow:inset 0 0 0 1.5px var(--line);transition:.25s}
+.tabs button[aria-selected=true]{background:var(--rose);box-shadow:none;color:#fff}
+.menu{display:grid;grid-template-columns:repeat(2,1fr);gap:0 50px}
+@media(max-width:820px){.menu{grid-template-columns:1fr}}
+.item{display:grid;grid-template-columns:1fr auto;gap:4px 16px;padding:22px 0;border-bottom:1px dashed #ffffff1f;transition:opacity .35s,transform .35s}
+.item.hide{display:none}
+.item h3{font-size:1.45rem}
+.item p{grid-column:1;color:var(--mute);font-size:.92rem}
+.item .pr{font-family:var(--d);font-size:1.5rem;color:var(--rose2);align-self:start;text-align:right}
+.item .pr small{display:block;font-family:var(--s);font-size:.78rem;color:var(--mute)}
+.item .add{grid-column:2;justify-self:end;font-size:.8rem;font-weight:700;padding:6px 12px;border-radius:999px;box-shadow:inset 0 0 0 1.5px var(--line);transition:.25s}
+.item .add:hover{box-shadow:inset 0 0 0 1.5px var(--rose2)}
+.item .add[aria-pressed=true]{background:var(--rose2);color:var(--bg);box-shadow:none}
+.tag{display:inline-block;margin-left:8px;font-family:var(--s);font-size:.68rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;padding:3px 8px;border-radius:999px;background:var(--gold);color:var(--bg);vertical-align:middle}
+
+/* cesta */
+.cesta{position:fixed;left:50%;bottom:18px;transform:translate(-50%,140%);z-index:45;width:min(560px,92vw);background:#2a1520f2;backdrop-filter:blur(12px);border:1px solid var(--line);border-radius:22px;padding:14px 16px 14px 22px;display:flex;align-items:center;gap:14px;transition:transform .45s cubic-bezier(.2,.9,.2,1);box-shadow:0 20px 50px -10px #000}
+.cesta.on{transform:translate(-50%,0)}
+.cesta .info{flex:1;min-width:0}
+.cesta .info b{font-family:var(--d);font-size:1.35rem;color:var(--rose2)}
+.cesta .info span{display:block;color:var(--mute);font-size:.8rem;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.cesta .btn{padding:12px 18px;font-size:.9rem}
+
+/* sobre */
+.sobre{background:var(--bg2)}
+.sgrid{display:grid;grid-template-columns:1fr 1fr;gap:60px;align-items:center}
+@media(max-width:900px){.sgrid{grid-template-columns:1fr}}
+.feats{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin-top:34px}
+.feat{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.feat svg{width:28px;height:28px;color:var(--rose2);margin-bottom:12px}
+.feat h3{font-size:1.2rem;margin-bottom:6px}
+.feat p{color:var(--mute);font-size:.9rem}
+.bigq{font-family:var(--d);font-size:clamp(2rem,4.2vw,3.3rem);line-height:1.1}
+.bigq em{color:var(--rose2)}
+.num{display:flex;gap:40px;margin-top:36px;flex-wrap:wrap}
+.num div b{display:block;font-family:var(--d);font-size:3rem;color:var(--rose2);line-height:1}
+.num div span{color:var(--mute);font-size:.9rem}
+
+/* passos */
+.steps{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;counter-reset:s}
+@media(max-width:820px){.steps{grid-template-columns:1fr}}
+.step{position:relative;padding:30px;border-radius:24px;background:linear-gradient(160deg,#2a1520,#170c12);border:1px solid var(--line);counter-increment:s;overflow:hidden}
+.step::before{content:"0" counter(s);font-family:var(--d);font-style:italic;font-size:4.2rem;color:#ff8db31f;position:absolute;right:18px;top:4px}
+.step h3{font-size:1.5rem;margin:6px 0 10px}
+.step p{color:var(--mute);font-size:.95rem}
+
+/* visita */
+.vgrid{display:grid;grid-template-columns:1fr 1.1fr;gap:30px;align-items:stretch}
+@media(max-width:900px){.vgrid{grid-template-columns:1fr}}
+.vcard{background:var(--card);border:1px solid var(--line);border-radius:26px;padding:34px;display:flex;flex-direction:column;gap:22px}
+.vcard h3{font-size:1.15rem;font-family:var(--s);font-weight:700;color:var(--rose2);letter-spacing:.06em;text-transform:uppercase;font-size:.8rem;margin-bottom:6px}
+.vcard p{font-size:1.05rem}
+.pays{display:flex;gap:8px;flex-wrap:wrap}
+.pays span{padding:7px 14px;border-radius:999px;background:#ffffff10;font-size:.86rem;font-weight:600}
+.map{border-radius:26px;overflow:hidden;border:1px solid var(--line);min-height:360px;background:var(--bg2)}
+.map iframe{width:100%;height:100%;min-height:360px;border:0;filter:grayscale(.35) contrast(1.05)}
+
+/* cta */
+.cta{text-align:center;padding:120px 0;background:radial-gradient(50% 70% at 50% 100%,#4a1430,var(--bg))}
+.cta h2{font-size:clamp(2.8rem,7vw,5.6rem)}
+.cta .acts{justify-content:center}
+
+footer{border-top:1px solid var(--line);padding:30px 0 100px;color:var(--mute);font-size:.86rem}
+footer .wrap{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}
+footer a{color:var(--rose2)}
+
+.wa{position:fixed;right:18px;bottom:18px;z-index:44;width:60px;height:60px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 12px 28px -8px #25d366aa;transition:transform .25s,bottom .45s}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px;color:#fff}
+body.cesta-on .wa{bottom:104px}
+
+.rv{opacity:0;transform:translateY(30px);transition:opacity .9s cubic-bezier(.2,.8,.2,1),transform .9s cubic-bezier(.2,.8,.2,1)}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+
+<header class="top" id="top">
+  <div class="wrap">
+    <a href="#" class="mark">Anay <small>Esmalteria</small></a>
+    <nav>
+      <a href="#servicos">Serviços</a>
+      <a href="#sobre">O espaço</a>
+      <a href="#visita">Como chegar</a>
+      <a class="btn" href="https://sites.appbeleza.com.br/anayesmalteria-qqh7" target="_blank" rel="noopener">Agendar</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<section class="hero" id="inicio">
+  <div class="wrap hgrid">
+    <div>
+      <span class="kick rv">Jardim Mutinga · Barueri</span>
+      <h1 class="rv">Unhas lindas,<em>pés cuidados.</em></h1>
+      <p class="lead rv">Manicure, pedicure, plástica dos pés, podologia e sobrancelha no capricho, com atendimento pertinho de você. Escolha o serviço, o dia e o horário em poucos toques.</p>
+      <div class="acts rv">
+        <a class="btn" href="https://sites.appbeleza.com.br/anayesmalteria-qqh7" target="_blank" rel="noopener">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><rect x="3" y="5" width="18" height="16" rx="3"/><path d="M3 10h18M8 3v4M16 3v4"/></svg>
+          Agendar meu horário
+        </a>
+        <a class="btn ghost" href="#servicos">Ver serviços e valores</a>
+      </div>
+      <div class="stars rv"><b>★★★★★</b> Nota 5,0 no agendamento online</div>
+    </div>
+
+    <div class="handbox rv">
+      <svg id="hand" viewBox="0 0 400 460" aria-label="Mão com unhas pintadas na cor escolhida">
+        <defs>
+          <linearGradient id="skin" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f4c9b3"/><stop offset="1" stop-color="#d99a80"/></linearGradient>
+          <linearGradient id="skinS" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#000" stop-opacity=".12"/><stop offset=".5" stop-color="#000" stop-opacity="0"/><stop offset="1" stop-color="#000" stop-opacity=".14"/></linearGradient>
+        </defs>
+        <!-- dedos, sombra e palma por cima -->
+        <g fill="url(#skin)">
+          <rect x="88" y="110" width="50" height="190" rx="25"/>
+          <rect x="146" y="60" width="52" height="240" rx="26"/>
+          <rect x="206" y="72" width="52" height="230" rx="26"/>
+          <rect x="266" y="120" width="46" height="185" rx="23"/>
+        </g>
+        <g fill="url(#skinS)">
+          <rect x="88" y="110" width="50" height="190" rx="25"/>
+          <rect x="146" y="60" width="52" height="240" rx="26"/>
+          <rect x="206" y="72" width="52" height="230" rx="26"/>
+          <rect x="266" y="120" width="46" height="185" rx="23"/>
+        </g>
+        <g fill="url(#skin)">
+          <path d="M84 262 Q84 250 100 248 L300 248 Q316 250 316 262 Q330 370 270 420 L150 420 Q78 360 84 262 Z"/>
+          <path d="M310 300 Q360 250 372 214 Q384 190 366 182 Q346 176 332 206 L296 268 Z"/>
+        </g>
+        <path d="M120 250 Q200 236 290 250" stroke="#c98468" stroke-opacity=".35" stroke-width="2" fill="none"/>
+        <!-- unhas -->
+        <g>
+          <rect class="nail" x="96" y="116" width="34" height="46" rx="17"/>
+          <rect class="nail" x="155" y="66" width="34" height="50" rx="17"/>
+          <rect class="nail" x="215" y="78" width="34" height="50" rx="17"/>
+          <rect class="nail" x="273" y="126" width="32" height="44" rx="16"/>
+          <rect class="nail" x="346" y="186" width="24" height="30" rx="12" transform="rotate(28 358 201)"/>
+        </g>
+        <g class="shine">
+          <rect x="103" y="124" width="6" height="22" rx="3"/>
+          <rect x="162" y="75" width="6" height="24" rx="3"/>
+          <rect x="222" y="87" width="6" height="24" rx="3"/>
+          <rect x="280" y="134" width="6" height="20" rx="3"/>
+        </g>
+        <!-- decoração -->
+        <g class="deco" fill="#fff">
+          <path d="M113 128l2 5 5 .5-4 3.5 1.2 5-4.2-2.7-4.2 2.7 1.2-5-4-3.5 5-.5z"/>
+          <circle cx="172" cy="92" r="3.4"/><circle cx="165" cy="102" r="2.2"/><circle cx="180" cy="104" r="2.2"/>
+          <path d="M219 104 q13 -16 26 0" stroke="#fff" stroke-width="3" fill="none"/>
+          <path d="M289 138l2 5 5 .5-4 3.5 1.2 5-4.2-2.7-4.2 2.7 1.2-5-4-3.5 5-.5z"/>
+          <rect x="230" y="118" width="6" height="6" transform="rotate(45 233 121)"/>
+        </g>
+      </svg>
+      <div class="palette" id="palette" role="group" aria-label="Escolha a cor da esmaltação">
+        <button style="background:#e8467c" data-c="#e8467c" aria-label="Rosa pink" aria-pressed="true"></button>
+        <button style="background:#b3122e" data-c="#b3122e" aria-label="Vermelho clássico"></button>
+        <button style="background:#f3b5c7" data-c="#f3b5c7" aria-label="Nude rosado"></button>
+        <button style="background:#6b2b8f" data-c="#6b2b8f" aria-label="Roxo"></button>
+        <button style="background:#1d1d24" data-c="#1d1d24" aria-label="Preto"></button>
+        <button style="background:#e9c46a" data-c="#e9c46a" aria-label="Dourado"></button>
+        <button class="deco-t" id="decoBtn" aria-pressed="false">+ Decorada</button>
+      </div>
+      <p class="hint">Toque nas cores e veja como fica.</p>
+    </div>
+  </div>
+</section>
+
+<div class="marq" aria-hidden="true"><div>
+  <span>Mão decorada</span><span>Pé e mão</span><span>Plástica dos pés</span><span>Podologia</span><span>Sobrancelha com henna</span><span>Pacotes mensais</span>
+  <span>Mão decorada</span><span>Pé e mão</span><span>Plástica dos pés</span><span>Podologia</span><span>Sobrancelha com henna</span><span>Pacotes mensais</span>
+</div></div>
+
+<section id="servicos">
+  <div class="wrap">
+    <div class="head">
+      <div>
+        <span class="kick rv">Serviços e valores</span>
+        <h2 class="rv">Escolha o seu <em>cuidado</em></h2>
+      </div>
+      <div class="tabs rv" role="tablist">
+        <button role="tab" aria-selected="true" data-f="todos">Todos</button>
+        <button role="tab" aria-selected="false" data-f="maos">Mãos e pés</button>
+        <button role="tab" aria-selected="false" data-f="pes">Cuidados com os pés</button>
+        <button role="tab" aria-selected="false" data-f="sobrancelha">Sobrancelha</button>
+        <button role="tab" aria-selected="false" data-f="pacote">Pacotes</button>
+      </div>
+    </div>
+
+    <div class="menu" id="menu">
+      <div class="item rv" data-cat="maos" data-p="30"><h3>Mão simples</h3><div class="pr">R$ 30<small>60 min</small></div><p>Cutilagem, lixamento e esmaltação na cor que você quiser.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="maos" data-p="32"><h3>Mão decorada</h3><div class="pr">R$ 32<small>60 min</small></div><p>Mãos feitas com aquele detalhe especial: francesinha, pedrinhas ou desenhos.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="maos" data-p="32"><h3>Pé simples</h3><div class="pr">R$ 32<small>60 min</small></div><p>Pés bem cuidados, com cutilagem e esmaltação caprichada.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="maos" data-p="35"><h3>Pé decorado</h3><div class="pr">R$ 35<small>60 min</small></div><p>Pés com decoração delicada, para combinar com o look.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="maos" data-p="60"><h3>Pé e mão simples</h3><div class="pr">R$ 60<small>90 min</small></div><p>O combo completo para sair renovada.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="maos" data-p="65"><h3>Pé e mão decorado <span class="tag">Favorito</span></h3><div class="pr">R$ 65<small>90 min</small></div><p>Mãos e pés decorados, combinando do jeito que você imaginou.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pes" data-p="40"><h3>Plástica dos pés</h3><div class="pr">R$ 40<small>30 min</small></div><p>Esfoliação e lixamento dos calcanhares para pés macios de novo.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pes" data-p="80"><h3>Podóloga</h3><div class="pr">R$ 80<small>45 min</small></div><p>Cuidado especializado com unhas encravadas, calos e rachaduras.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pes" data-p="120"><h3>Podologia completa com plástica dos pés</h3><div class="pr">R$ 120<small>120 min</small></div><p>O tratamento mais completo para os seus pés, do cuidado ao acabamento.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="sobrancelha" data-p="30"><h3>Sobrancelha</h3><div class="pr">R$ 30<small>30 min</small></div><p>Design que valoriza o seu rosto.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="sobrancelha" data-p="35"><h3>Sobrancelha com henna</h3><div class="pr">R$ 35<small>45 min</small></div><p>Design com henna para preencher e marcar o olhar.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pacote" data-p="27.5"><h3>Mão pacote simples</h3><div class="pr">R$ 27,50<small>por sessão</small></div><p>Para quem faz a mão toda semana e quer pagar menos.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pacote" data-p="29.75"><h3>Mão pacote decorado</h3><div class="pr">R$ 29,75<small>por sessão</small></div><p>Mão decorada com preço de pacote.</p><button class="add">+ Adicionar</button></div>
+      <div class="item rv" data-cat="pacote" data-p="57.5"><h3>Pé e mão pacote simples</h3><div class="pr">R$ 57,50<small>por sessão</small></div><p>O combo da semana com desconto de cliente fiel.</p><button class="add">+ Adicionar</button></div>
+    </div>
+  </div>
+</section>
+
+<section class="sobre" id="sobre">
+  <div class="wrap sgrid">
+    <div>
+      <span class="kick rv">O espaço</span>
+      <p class="bigq rv" style="margin-top:18px">Um cantinho feito para você <em>relaxar</em> enquanto cuidamos de cada detalhe.</p>
+      <div class="num rv">
+        <div><b data-n="5">0</b><span>Nota no agendamento</span></div>
+        <div><b data-n="14">0</b><span>Serviços para escolher</span></div>
+        <div><b data-n="4">0</b><span>Formas de pagamento</span></div>
+      </div>
+    </div>
+    <div class="feats">
+      <div class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M2 9a15 15 0 0 1 20 0M5 12.5a10 10 0 0 1 14 0M8.5 16a5 5 0 0 1 7 0"/><circle cx="12" cy="19.5" r="1"/></svg><h3>Wi-fi</h3><p>Fique conectada enquanto as unhas secam.</p></div>
+      <div class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="3" width="16" height="18" rx="3"/><path d="M9 17V7h4a3 3 0 0 1 0 6H9"/></svg><h3>Estacionamento</h3><p>Chegue de carro sem dor de cabeça.</p></div>
+      <div class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5M9 9.5a6 6 0 1 0 8 7.5"/></svg><h3>Acessibilidade</h3><p>Espaço preparado para receber todo mundo.</p></div>
+      <div class="feat rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="8" r="4"/><path d="M5 21a7 7 0 0 1 14 0"/><path d="M10 8h.01M14 8h.01"/></svg><h3>Atende crianças</h3><p>Traga as pequenas para um dia de princesa.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="como">
+  <div class="wrap">
+    <div class="head"><div><span class="kick rv">Como agendar</span><h2 class="rv">Três toques e <em>pronto</em></h2></div></div>
+    <div class="steps">
+      <div class="step rv"><h3>Escolha o serviço</h3><p>Veja os valores aqui no site e escolha o que combina com você hoje.</p></div>
+      <div class="step rv"><h3>Marque dia e horário</h3><p>Pela agenda online você vê os horários livres na hora, sem esperar resposta.</p></div>
+      <div class="step rv"><h3>É só chegar</h3><p>Pague como preferir: dinheiro, cartão de crédito, débito ou PIX.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="visita" style="padding-top:20px">
+  <div class="wrap vgrid">
+    <div class="vcard rv">
+      <div><span class="kick">Como chegar</span><h2 style="font-size:clamp(2.2rem,4.6vw,3.4rem);margin-top:14px">Venha nos <em>visitar</em></h2></div>
+      <div><h3>Endereço</h3><p>Rua Sertânia, 180<br>Jardim Mutinga, Barueri/SP<br>CEP 06463-030</p></div>
+      <div><h3>WhatsApp</h3><p><a href="https://wa.me/5511967080940" target="_blank" rel="noopener">(11) 96708-0940</a></p></div>
+      <div><h3>Formas de pagamento</h3><div class="pays"><span>PIX</span><span>Crédito</span><span>Débito</span><span>Dinheiro</span></div></div>
+      <div class="acts" style="margin-top:0">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Rua+Sert%C3%A2nia+180+Jardim+Mutinga+Barueri+SP" target="_blank" rel="noopener">Abrir rota no mapa</a>
+      </div>
+    </div>
+    <div class="map rv"><iframe loading="lazy" title="Mapa da Anay Esmalteria" src="https://www.google.com/maps?q=Rua+Sert%C3%A2nia+180+Jardim+Mutinga+Barueri+SP&output=embed"></iframe></div>
+  </div>
+</section>
+
+<section class="cta">
+  <div class="wrap">
+    <span class="kick rv">Seu horário te espera</span>
+    <h2 class="rv" style="margin-top:16px">Bora deixar as unhas <em>impecáveis?</em></h2>
+    <div class="acts rv">
+      <a class="btn" href="https://sites.appbeleza.com.br/anayesmalteria-qqh7" target="_blank" rel="noopener">Agendar online</a>
+      <a class="btn ghost" href="https://wa.me/5511967080940?text=Ol%C3%A1%2C%20Anay!%20Vi%20o%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener">Falar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Anay Esmalteria · Barueri/SP</span>
+    <span>Prévia criada por <a href="https://fluxdeck.com.br" target="_blank" rel="noopener">Flux Deck</a></span>
+  </div>
+</footer>
+
+<div class="cesta" id="cesta" aria-live="polite">
+  <div class="info"><b id="cTotal">R$ 0</b><span id="cLista">Nenhum serviço escolhido</span></div>
+  <a class="btn" id="cBtn" href="#" target="_blank" rel="noopener">Pedir no WhatsApp</a>
+</div>
+
+<a class="wa" href="https://wa.me/5511967080940?text=Ol%C3%A1%2C%20Anay!%20Vi%20o%20site%20e%20quero%20agendar%20um%20hor%C3%A1rio." target="_blank" rel="noopener" aria-label="Falar no WhatsApp">
+  <svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.7-.8-2-.9-.3-.1-.5-.1-.7.1-.2.3-.8.9-.9 1.1-.2.2-.3.2-.6.1-.3-.1-1.2-.4-2.3-1.4-.9-.8-1.4-1.7-1.6-2-.2-.3 0-.5.1-.6l.4-.5c.1-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.4s1 2.8 1.2 3c.1.2 2 3.1 4.9 4.3.7.3 1.2.5 1.7.6.7.2 1.3.2 1.8.1.6-.1 1.7-.7 1.9-1.4.2-.7.2-1.2.2-1.4-.1-.1-.3-.2-.6-.3zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zm8.4-18.2A11.8 11.8 0 0 0 1.7 17.8L0 24l6.3-1.7A11.8 11.8 0 0 0 24 12c0-3.2-1.2-6.1-3.6-8.4z"/></svg>
+</a>
+
+<script>
+(()=>{
+  // topo com fundo ao rolar
+  const top=document.getElementById('top');
+  const onS=()=>top.classList.toggle('s',scrollY>30);onS();addEventListener('scroll',onS,{passive:true});
+
+  // brilhos no hero
+  const hero=document.querySelector('.hero');
+  for(let i=0;i<22;i++){const s=document.createElement('i');s.className='spark';const z=2+Math.random()*4;s.style.cssText=`width:${z}px;height:${z}px;left:${Math.random()*100}%;top:${Math.random()*90}%;animation-delay:${Math.random()*4}s`;hero.appendChild(s)}
+
+  // paleta de cores da mão
+  const root=document.documentElement,hand=document.getElementById('hand');
+  const pal=document.querySelectorAll('#palette button[data-c]');
+  pal.forEach(b=>b.addEventListener('click',()=>{pal.forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');root.style.setProperty('--polish',b.dataset.c);auto=false}));
+  const deco=document.getElementById('decoBtn');
+  deco.addEventListener('click',()=>{const on=deco.getAttribute('aria-pressed')!=='true';deco.setAttribute('aria-pressed',on);hand.classList.toggle('decorada',on);auto=false});
+  // troca de cor sozinha até a pessoa tocar
+  let auto=true,k=0;
+  const ciclo=setInterval(()=>{if(!auto)return clearInterval(ciclo);k=(k+1)%pal.length;pal.forEach(x=>x.setAttribute('aria-pressed','false'));pal[k].setAttribute('aria-pressed','true');root.style.setProperty('--polish',pal[k].dataset.c)},2600);
+
+  // filtro dos serviços
+  const tabs=document.querySelectorAll('.tabs button'),items=document.querySelectorAll('.item');
+  tabs.forEach(t=>t.addEventListener('click',()=>{tabs.forEach(x=>x.setAttribute('aria-selected','false'));t.setAttribute('aria-selected','true');const f=t.dataset.f;items.forEach(it=>it.classList.toggle('hide',f!=='todos'&&it.dataset.cat!==f))}));
+
+  // cesta de serviços para pedir no WhatsApp
+  const cesta=document.getElementById('cesta'),cT=document.getElementById('cTotal'),cL=document.getElementById('cLista'),cB=document.getElementById('cBtn');
+  const brl=v=>'R$ '+v.toFixed(2).replace('.',',').replace(',00','');
+  const sel=new Map();
+  function render(){
+    const nomes=[...sel.keys()],tot=[...sel.values()].reduce((a,b)=>a+b,0);
+    cT.textContent=brl(tot);cL.textContent=nomes.length?nomes.join(' + '):'Nenhum serviço escolhido';
+    cesta.classList.toggle('on',nomes.length>0);document.body.classList.toggle('cesta-on',nomes.length>0);
+    const txt=`Olá, Anay! Vi o site e quero agendar: ${nomes.join(', ')} (total ${brl(tot)}).`;
+    cB.href='https://wa.me/5511967080940?text='+encodeURIComponent(txt);
+  }
+  items.forEach(it=>{const b=it.querySelector('.add'),n=it.querySelector('h3').childNodes[0].textContent.trim(),p=+it.dataset.p;
+    b.addEventListener('click',()=>{if(sel.has(n)){sel.delete(n);b.setAttribute('aria-pressed','false');b.textContent='+ Adicionar'}else{sel.set(n,p);b.setAttribute('aria-pressed','true');b.textContent='✓ Escolhido'}render()})});
+
+  // entrada suave e contadores
+  const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');e.target.querySelectorAll('[data-n]').forEach(n=>{const fim=+n.dataset.n;let i=0;const t=setInterval(()=>{i++;n.textContent=i;if(i>=fim)clearInterval(t)},90)});io.unobserve(e.target)}),{threshold:.15});
+  document.querySelectorAll('.rv').forEach(el=>io.observe(el));
+})();
+</script>
+</body>
+</html>
