@@ -1,0 +1,561 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Clínica Mônica Salvador | Estética facial em Alphaville, Barueri</title>
+<meta name="claude:search" content="Site de clínica de estética facial em Alphaville, Barueri, com mapa interativo do rosto que sugere tratamentos, lista de tratamentos como limpeza de pele, peeling, acne, manchas, toxina botulínica e rejuvenescimento, avaliações reais do Google, horários e localização. Visual claro, tons de areia e café, tipografia serifada elegante e molduras em arco.">
+<meta name="description" content="Clínica Mônica Salvador em Alphaville: limpeza de pele, peeling, tratamento de acne e manchas, toxina botulínica e rejuvenescimento facial. Nota 5,0 no Google. Agende pelo WhatsApp.">
+<meta name="theme-color" content="#f6f1ea">
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,400;0,500;0,600;1,400;1,500&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light;--bg:#f6f1ea;--bg2:#efe6da;--paper:#fffdf9;--ink:#2a211c;--cafe:#4a3a30;--terra:#a8664b;--terra2:#c98b6f;--sand:#e4d5c2;--muted:#7c6b5f;--line:#2a211c1a;--d:'Cormorant Garamond',Garamond,Georgia,serif;--s:'Manrope',system-ui,sans-serif;--ease:cubic-bezier(.22,.8,.2,1);--arch:999px 999px 28px 28px}
+*{box-sizing:border-box;margin:0;padding:0;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:86px}
+body{font-family:var(--s);background:var(--bg);color:var(--ink);font-size:16.5px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:clip}
+img{display:block;max-width:100%}
+a{color:inherit;text-decoration:none}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer}
+:focus-visible{outline:2px solid var(--terra);outline-offset:3px;border-radius:8px}
+.wrap{width:min(1200px,100% - 44px);margin:0 auto}
+h1,h2,h3{font-family:var(--d);font-weight:500;line-height:1.02;letter-spacing:-.01em}
+h2{font-size:clamp(2.5rem,5.4vw,4.4rem)}
+h1 em,h2 em{font-style:italic;color:var(--terra);font-weight:400}
+.kick{display:inline-flex;align-items:center;gap:12px;font-size:.78rem;font-weight:700;letter-spacing:.16em;text-transform:uppercase;color:var(--terra);margin-bottom:18px}
+.kick::before{content:"";width:28px;height:1px;background:currentColor}
+.lead{color:var(--muted);font-size:1.08rem;max-width:50ch}
+.btn{position:relative;display:inline-flex;align-items:center;justify-content:center;gap:10px;min-height:54px;padding:0 28px;border-radius:999px;background:var(--ink);color:var(--paper);font-weight:600;font-size:.95rem;overflow:hidden;isolation:isolate;transition:transform .35s var(--ease)}
+.btn::before{content:"";position:absolute;inset:0;background:var(--terra);transform:translateY(101%);transition:transform .5s var(--ease);z-index:-1;border-radius:inherit}
+.btn:hover::before{transform:none}
+.btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
+.btn.ghost::before{background:var(--ink)}
+.btn.ghost:hover{color:var(--paper)}
+.btn svg{width:19px;height:19px;flex:none}
+.rv{opacity:0;transform:translateY(28px);transition:opacity 1.1s var(--ease),transform 1.1s var(--ease)}
+.rv.in{opacity:1;transform:none}
+.mask{clip-path:inset(100% 0 0 0);transition:clip-path 1.4s var(--ease)}
+.mask.in{clip-path:inset(0 0 0 0)}
+.note{font-size:.75rem;color:var(--muted)}
+.grain{position:fixed;inset:0;pointer-events:none;z-index:100;opacity:.05;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}.rv{opacity:1;transform:none}.mask{clip-path:none}}
+</style>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+
+<style>
+.top{position:fixed;inset:0 0 auto;z-index:50;transition:background .4s,box-shadow .4s}
+.top.s{background:#f6f1eaee;backdrop-filter:blur(14px);box-shadow:0 1px 0 var(--line)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:80px}
+.brand{display:flex;flex-direction:column;line-height:1}
+.brand b{font-family:var(--d);font-size:1.65rem;font-weight:500;letter-spacing:.01em}
+.brand b i{color:var(--terra)}
+.brand span{font-size:.66rem;letter-spacing:.24em;text-transform:uppercase;color:var(--muted);margin-top:4px}
+.top nav{display:flex;align-items:center;gap:30px;font-size:.9rem;font-weight:500}
+.top nav a:not(.btn){position:relative}
+.top nav a:not(.btn)::after{content:"";position:absolute;left:0;right:100%;bottom:-5px;height:1px;background:var(--terra);transition:right .4s var(--ease)}
+.top nav a:not(.btn):hover::after{right:0}
+.top .btn{min-height:44px;padding:0 22px}
+@media(max-width:920px){.top nav a:not(.btn){display:none}}
+@media(max-width:520px){.brand span{display:none}.brand b{font-size:1.4rem}.top .btn{min-height:40px;padding:0 16px;font-size:.84rem}}
+</style>
+<header class="top" id="top">
+  <div class="wrap">
+    <a class="brand" href="#inicio" aria-label="Clínica Mônica Salvador, início"><b>Mônica <i>Salvador</i></b><span>Estética facial · Alphaville</span></a>
+    <nav>
+      <a href="#pele">Sua pele</a>
+      <a href="#tratamentos">Tratamentos</a>
+      <a href="#avaliacoes">Avaliações</a>
+      <a href="#visita">Como chegar</a>
+      <a class="btn" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar avaliação</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+<style>
+.hero{position:relative;padding:130px 0 90px;overflow:hidden}
+.hero::before{content:"";position:absolute;width:780px;height:780px;right:-200px;top:-180px;border-radius:50%;background:radial-gradient(closest-side,#e9d3bf 0%,transparent 70%);pointer-events:none}
+.hg{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,.95fr);gap:64px;align-items:center;position:relative}
+.hero h1{font-size:clamp(3.2rem,7.2vw,6.4rem);margin-bottom:28px}
+.hero h1 .ln{display:block;overflow:hidden;padding-bottom:.06em}
+.hero h1 .ln>span{display:inline-block;transform:translateY(110%);transition:transform 1.3s var(--ease)}
+.hero.in h1 .ln>span{transform:none}
+.hero h1 .ln:nth-child(2)>span{transition-delay:.12s}
+.hero h1 .ln:nth-child(3)>span{transition-delay:.24s}
+.acts{display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 44px}
+.proof{display:flex;align-items:center;gap:26px;flex-wrap:wrap}
+.score{display:flex;align-items:center;gap:14px}
+.score b{font-family:var(--d);font-size:3.2rem;font-weight:500;line-height:1}
+.score div{font-size:.84rem;color:var(--muted);line-height:1.35}
+.score i{display:block;color:#c3902f;font-style:normal;letter-spacing:2px;font-size:.95rem}
+.proof .sep{width:1px;height:44px;background:var(--line)}
+.proof .h{font-size:.84rem;color:var(--muted);line-height:1.4}
+.proof .h strong{display:block;color:var(--ink);font-weight:600}
+.frame{position:relative;justify-self:end;width:min(470px,100%)}
+.frame .arch{border-radius:var(--arch);overflow:hidden;aspect-ratio:4/5.4;background:var(--sand)}
+.frame .arch img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.frame .ring{position:absolute;left:-54px;top:70px;width:130px;height:130px;z-index:2;background:var(--paper);border-radius:50%;box-shadow:0 20px 40px -24px #4a3a3066;animation:spin 22s linear infinite}
+.frame .ring text{font-family:var(--s);font-size:10.5px;letter-spacing:3.6px;text-transform:uppercase;fill:var(--cafe)}
+@keyframes spin{to{transform:rotate(360deg)}}
+.chipcard{position:absolute;left:-46px;bottom:56px;background:var(--paper);border-radius:22px;padding:16px 20px;box-shadow:0 30px 60px -30px #4a3a3066,0 0 0 1px var(--line);display:flex;gap:14px;align-items:center;animation:floaty 6s ease-in-out infinite}
+.chipcard .dot{width:10px;height:10px;border-radius:50%;background:#5b9a6b;box-shadow:0 0 0 6px #5b9a6b22}
+.chipcard b{display:block;font-size:.92rem}
+.chipcard span{font-size:.8rem;color:var(--muted)}
+@keyframes floaty{50%{transform:translateY(-10px)}}
+@media(max-width:960px){.hg{grid-template-columns:1fr;gap:56px}.frame{justify-self:center;width:min(420px,88%)}.chipcard{left:-14px}.hero{padding-top:112px}.frame .ring{left:auto;right:-26px;top:-30px;width:104px;height:104px}}
+</style>
+<section class="hero" id="inicio">
+  <div class="wrap hg">
+    <div>
+      <span class="kick rv">Clínica de estética em Alphaville</span>
+      <h1 aria-label="Sua pele, no seu melhor momento."><span class="ln"><span>Sua pele,</span></span><span class="ln"><span>no seu melhor</span></span><span class="ln"><span><em>momento.</em></span></span></h1>
+      <p class="lead rv">Tratamentos faciais com avaliação cuidadosa da sua pele, explicação clara de cada etapa e resultados seguros e naturais. Atendimento da Dra. Mônica Salvador.</p>
+      <div class="acts rv">
+        <a class="btn" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.6-.2 1.4z"/></svg>Agendar minha avaliação</a>
+        <a class="btn ghost" href="#pele">Descobrir o ideal para mim</a>
+      </div>
+      <div class="proof rv">
+        <div class="score"><b data-count="5.0">0,0</b><div><i>★★★★★</i>10 avaliações<br>no Google</div></div>
+        <span class="sep"></span>
+        <div class="h"><strong>Seg a sex, 8h às 19h</strong>Av. Copacabana, 112 · Alphaville</div>
+      </div>
+    </div>
+    <div class="frame rv">
+      <svg class="ring" viewBox="0 0 130 130" aria-hidden="true"><defs><path id="c" d="M65 65 m-50 0 a50 50 0 1 1 100 0 a50 50 0 1 1 -100 0"/></defs><text><textPath href="#c">cuidado · naturalidade · segurança · </textPath></text></svg>
+      <div class="arch mask"><img src="/previa/monicasalvador/a/hero.webp" alt="Rosto feminino iluminado com luz suave" data-px="10"></div>
+      <div class="chipcard"><span class="dot"></span><div><b>Resultados naturais</b><span>Plano feito para a sua pele</span></div></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.mq{border-block:1px solid var(--line);overflow:hidden;padding:22px 0;background:var(--bg2)}
+.mq div{display:flex;gap:48px;width:max-content;animation:mq 38s linear infinite}
+.mq span{font-family:var(--d);font-size:1.7rem;font-style:italic;white-space:nowrap;display:flex;align-items:center;gap:48px;color:var(--cafe)}
+.mq span::after{content:"✦";font-style:normal;font-size:.9rem;color:var(--terra)}
+@keyframes mq{to{transform:translateX(-50%)}}
+</style>
+<div class="mq" aria-hidden="true"><div>
+  <span>Limpeza de pele</span><span>Peeling</span><span>Tratamento de acne</span><span>Clareamento de manchas</span><span>Toxina botulínica</span><span>Rejuvenescimento facial</span>
+  <span>Limpeza de pele</span><span>Peeling</span><span>Tratamento de acne</span><span>Clareamento de manchas</span><span>Toxina botulínica</span><span>Rejuvenescimento facial</span>
+</div></div>
+
+<style>
+.skin{padding:120px 0}
+.sg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.9fr);gap:70px;align-items:center}
+.face{position:relative;border-radius:var(--arch);overflow:hidden;aspect-ratio:1;background:#dcdcdc;box-shadow:0 40px 80px -50px #2a211c88}
+.face img{width:100%;height:100%;object-fit:cover}
+.face::after{content:"";position:absolute;inset:0;background:radial-gradient(60% 50% at var(--fx,62%) var(--fy,45%),transparent 30%,#2a211c33 100%);transition:background .6s;pointer-events:none}
+.hs{position:absolute;width:44px;height:44px;margin:-22px 0 0 -22px;border-radius:50%;display:grid;place-items:center;z-index:2}
+.hs::before{content:"";position:absolute;inset:0;border-radius:50%;background:#fffdf966;backdrop-filter:blur(2px);animation:pulse 2.4s ease-out infinite}
+.hs i{position:relative;width:14px;height:14px;border-radius:50%;background:var(--paper);box-shadow:0 0 0 3px var(--terra);transition:transform .4s var(--ease),background .4s}
+.hs:hover i{transform:scale(1.25)}
+.hs[aria-pressed=true] i{background:var(--terra);box-shadow:0 0 0 3px var(--paper),0 0 0 8px #a8664b55;transform:scale(1.2)}
+.hs[aria-pressed=true]::before{animation:none;opacity:0}
+.hs span{position:absolute;left:52px;top:50%;transform:translateY(-50%);white-space:nowrap;background:var(--paper);border-radius:999px;padding:6px 12px;font-size:.78rem;font-weight:600;box-shadow:0 8px 20px -10px #0006;opacity:0;pointer-events:none;transition:opacity .3s}
+.hs.l span{left:auto;right:52px}
+.hs:hover span,.hs[aria-pressed=true] span{opacity:1}
+@keyframes pulse{0%{transform:scale(.6);opacity:1}100%{transform:scale(1.6);opacity:0}}
+.panel{background:var(--paper);border-radius:28px;padding:38px;box-shadow:0 0 0 1px var(--line);min-height:380px;position:relative;overflow:hidden}
+.panel .z{font-size:.78rem;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);margin-bottom:8px}
+.panel h3{font-size:2.5rem;margin-bottom:14px}
+.panel p{color:var(--muted)}
+.panel .tr{display:flex;flex-wrap:wrap;gap:8px;margin:22px 0 28px}
+.panel .tr span{border-radius:999px;padding:8px 14px;background:var(--bg2);font-size:.86rem;font-weight:600}
+.panel .swap{transition:opacity .35s,transform .45s var(--ease)}
+.panel .swap.out{opacity:0;transform:translateY(10px)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:22px}
+.chips button{min-height:40px;padding:0 16px;border-radius:999px;font-size:.86rem;font-weight:600;box-shadow:inset 0 0 0 1px var(--line);transition:.3s}
+.chips button:hover{box-shadow:inset 0 0 0 1px var(--terra)}
+.chips button[aria-pressed=true]{background:var(--ink);color:var(--paper);box-shadow:none}
+.skin .note{margin-top:14px}
+@media(max-width:960px){.sg{grid-template-columns:1fr;gap:34px}.panel{padding:28px;min-height:0}.hs span{display:none}}
+</style>
+<section class="skin" id="pele">
+  <div class="wrap">
+    <div style="max-width:720px;margin-bottom:52px">
+      <span class="kick rv">Mapa da pele</span>
+      <h2 class="rv">O que mais te <em>incomoda</em> hoje?</h2>
+      <p class="lead rv" style="margin-top:18px">Toque nos pontos do rosto e veja quais cuidados costumam ser indicados para cada queixa. A indicação final sempre vem depois da avaliação da sua pele.</p>
+    </div>
+    <div class="sg">
+      <div>
+        <div class="face rv" id="face">
+          <img src="/previa/monicasalvador/a/mapa.webp" alt="Perfil de um rosto feminino com pontos interativos" loading="lazy">
+        </div>
+        <p class="note">Imagem ilustrativa.</p>
+      </div>
+      <div>
+        <div class="panel rv" aria-live="polite">
+          <div class="swap" id="sw">
+            <div class="z" id="pz"></div>
+            <h3 id="ph"></h3>
+            <p id="pp"></p>
+            <div class="tr" id="pt"></div>
+            <a class="btn" id="pc" href="#" target="_blank" rel="noopener">Quero avaliar isso</a>
+          </div>
+        </div>
+        <div class="chips" id="chips" role="group" aria-label="Escolha uma queixa"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.tt{padding:40px 0 120px}
+.th{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:56px}
+.th p{max-width:40ch;color:var(--muted)}
+.tg{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:22px}
+.card{position:relative;display:flex;flex-direction:column;background:var(--paper);border-radius:28px;overflow:hidden;box-shadow:0 0 0 1px var(--line);transition:transform .6s var(--ease),box-shadow .6s}
+.card:hover{transform:translateY(-6px);box-shadow:0 0 0 1px var(--line),0 40px 70px -40px #4a3a3077}
+.card .im{aspect-ratio:4/3.2;overflow:hidden;position:relative}
+.card .im img{width:100%;height:100%;object-fit:cover;transition:transform 1.4s var(--ease)}
+.card:hover .im img{transform:scale(1.06)}
+.card .n{position:absolute;left:18px;top:16px;font-family:var(--d);font-size:1.1rem;color:var(--paper);mix-blend-mode:difference}
+.card .bd{padding:26px 26px 28px;display:flex;flex-direction:column;flex:1}
+.card h3{font-size:2rem;margin-bottom:10px}
+.card p{color:var(--muted);font-size:.95rem;flex:1}
+.card a{margin-top:20px;display:inline-flex;align-items:center;gap:10px;font-weight:600;font-size:.9rem;color:var(--terra)}
+.card a svg{width:18px;height:18px;transition:transform .4s var(--ease)}
+.card a:hover svg{transform:translateX(5px)}
+.extra{margin-top:22px;display:flex;justify-content:space-between;align-items:center;gap:20px;flex-wrap:wrap;background:var(--ink);color:var(--paper);border-radius:28px;padding:30px 34px}
+.extra h3{font-size:2rem}
+.extra p{color:#d9c8b7;font-size:.95rem}
+.extra .btn{background:var(--paper);color:var(--ink)}
+@media(max-width:960px){.tg{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:620px){.tg{grid-template-columns:1fr}}
+</style>
+<section class="tt" id="tratamentos">
+  <div class="wrap">
+    <div class="th">
+      <div><span class="kick rv">Tratamentos</span><h2 class="rv">Cuidado sob <em>medida</em></h2></div>
+      <p class="rv">Cada protocolo começa com uma avaliação da sua pele, para indicar só o que faz sentido para você.</p>
+    </div>
+    <div class="tg" id="tg"></div>
+    <div class="extra rv">
+      <div><h3>Estética corporal</h3><p>Além do rosto, a clínica também atende protocolos corporais. Pergunte na avaliação.</p></div>
+      <a class="btn" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Quero%20saber%20sobre%20os%20tratamentos%20corporais." target="_blank" rel="noopener">Saber mais</a>
+    </div>
+    <p class="note" style="margin-top:12px">Imagens ilustrativas.</p>
+  </div>
+</section>
+
+<style>
+.about{padding:120px 0;background:var(--bg2);position:relative;overflow:hidden}
+.ag{display:grid;grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);gap:80px;align-items:center}
+.stack{position:relative;height:620px}
+.stack .a1,.stack .a2{position:absolute;overflow:hidden;background:var(--sand)}
+.stack .a1{left:0;top:0;width:68%;height:82%;border-radius:var(--arch)}
+.stack .a2{right:0;bottom:0;width:50%;height:52%;border-radius:28px;box-shadow:0 0 0 10px var(--bg2)}
+.stack img{width:100%;height:115%;object-fit:cover;will-change:transform}
+.quote{font-family:var(--d);font-size:clamp(1.7rem,2.8vw,2.3rem);line-height:1.2;font-style:italic;margin:26px 0 30px;color:var(--cafe)}
+.pill3{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;margin-top:34px}
+.pill3 div{background:var(--paper);border-radius:22px;padding:20px;box-shadow:0 0 0 1px var(--line)}
+.pill3 b{font-family:var(--d);font-size:1.5rem;font-weight:500;display:block;line-height:1.1;margin-bottom:6px}
+.pill3 span{font-size:.85rem;color:var(--muted)}
+@media(max-width:960px){.ag{grid-template-columns:1fr;gap:50px}.stack{height:480px}.pill3{grid-template-columns:1fr}}
+</style>
+<section class="about" id="sobre">
+  <div class="wrap ag">
+    <div class="stack">
+      <div class="a1 mask"><img src="/previa/monicasalvador/a/serum.webp" alt="Gotas de sérum sendo aplicadas na pele" loading="lazy" data-px="8"></div>
+      <div class="a2 mask"><img src="/previa/monicasalvador/a/cuidado.webp" alt="Tratamento facial sendo aplicado" loading="lazy" data-px="8"></div>
+    </div>
+    <div>
+      <span class="kick rv">Sobre a Dra. Mônica</span>
+      <h2 class="rv">Ciência, escuta e <em>delicadeza</em></h2>
+      <p class="quote rv">"Antes de qualquer procedimento, a gente entende a sua pele, o seu momento e o que você deseja."</p>
+      <p class="lead rv">A Dra. Mônica Salvador atua com estética facial e corporal em Alphaville. Ela avalia a pele com atenção, explica com clareza cada etapa e acompanha você de perto no pós, para chegar a um resultado seguro e natural.</p>
+      <div class="pill3">
+        <div class="rv"><b>Avaliação</b><span>Análise detalhada da sua pele antes de tudo.</span></div>
+        <div class="rv"><b>Clareza</b><span>Você entende cada procedimento e o porquê.</span></div>
+        <div class="rv"><b>Pós de perto</b><span>Acompanhamento atencioso depois do tratamento.</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.steps{padding:120px 0}
+.sl{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:0;margin-top:60px;border-top:1px solid var(--line)}
+.st{padding:36px 30px 10px 0;position:relative}
+.st+.st{padding-left:30px;border-left:1px solid var(--line)}
+.st .num{font-family:var(--d);font-size:4.4rem;line-height:1;color:var(--sand);font-weight:500;transition:color .6s}
+.st:hover .num{color:var(--terra2)}
+.st h3{font-size:1.9rem;margin:12px 0 10px}
+.st p{color:var(--muted);font-size:.96rem;max-width:32ch}
+.st::before{content:"";position:absolute;top:-1px;left:0;height:2px;width:0;background:var(--terra);transition:width 1.2s var(--ease)}
+.st.in::before{width:100%}
+@media(max-width:860px){.sl{grid-template-columns:1fr}.st+.st{padding-left:0;border-left:0;border-top:1px solid var(--line)}}
+</style>
+<section class="steps">
+  <div class="wrap">
+    <span class="kick rv">Como funciona</span>
+    <h2 class="rv">Do primeiro contato ao <em>resultado</em></h2>
+    <div class="sl">
+      <div class="st rv"><div class="num">01</div><h3>Avaliação da pele</h3><p>Você conta o que te incomoda e a Dra. Mônica analisa a sua pele com cuidado.</p></div>
+      <div class="st rv"><div class="num">02</div><h3>Plano personalizado</h3><p>Você recebe a indicação dos tratamentos ideais, com cada etapa explicada.</p></div>
+      <div class="st rv"><div class="num">03</div><h3>Acompanhamento</h3><p>Durante e depois do tratamento, você tem orientação de perto até o resultado.</p></div>
+    </div>
+  </div>
+</section>
+
+<style>
+.rev{padding:120px 0;background:var(--ink);color:var(--paper);overflow:hidden}
+.rev .kick{color:var(--terra2)}
+.rev h2 em{color:var(--terra2)}
+.rh{display:flex;justify-content:space-between;align-items:end;gap:30px;flex-wrap:wrap;margin-bottom:50px}
+.g5{display:flex;align-items:center;gap:16px}
+.g5 b{font-family:var(--d);font-size:4rem;font-weight:500;line-height:1}
+.g5 span{font-size:.86rem;color:#cdbcab;line-height:1.4}
+.g5 i{display:block;color:#e0b25a;font-style:normal;letter-spacing:2px}
+.track{display:flex;gap:20px;overflow-x:auto;scroll-snap-type:x mandatory;padding-bottom:20px;scrollbar-width:thin;scrollbar-color:#ffffff33 transparent}
+.rc{flex:0 0 min(420px,86%);scroll-snap-align:start;background:#ffffff0d;border:1px solid #ffffff1a;border-radius:28px;padding:32px;display:flex;flex-direction:column;gap:20px;transition:background .4s}
+.rc:hover{background:#ffffff14}
+.rc .st5{color:#e0b25a;letter-spacing:2px}
+.rc p{font-family:var(--d);font-size:1.45rem;line-height:1.35;flex:1}
+.rc .who{display:flex;align-items:center;gap:12px;font-size:.88rem;color:#cdbcab}
+.rc .av{width:40px;height:40px;border-radius:50%;background:var(--terra);display:grid;place-items:center;font-weight:700;color:var(--paper)}
+.nav2{display:flex;gap:10px}
+.nav2 button{width:52px;height:52px;border-radius:50%;box-shadow:inset 0 0 0 1px #ffffff40;display:grid;place-items:center;transition:.3s}
+.nav2 button:hover{background:var(--paper);color:var(--ink)}
+.nav2 svg{width:20px;height:20px}
+.rev .note{color:#a8978a;margin-top:18px}
+</style>
+<section class="rev" id="avaliacoes">
+  <div class="wrap">
+    <div class="rh">
+      <div><span class="kick rv">Avaliações</span><h2 class="rv">Quem cuida da pele <em>aqui</em> recomenda</h2></div>
+      <div style="display:flex;gap:30px;align-items:center;flex-wrap:wrap">
+        <div class="g5 rv"><b>5,0</b><span><i>★★★★★</i>10 avaliações<br>no Google</span></div>
+        <div class="nav2 rv"><button id="pv" aria-label="Avaliação anterior"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M15 5l-7 7 7 7"/></svg></button><button id="nx" aria-label="Próxima avaliação"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M9 5l7 7-7 7"/></svg></button></div>
+      </div>
+    </div>
+    <div class="track" id="track">
+      <article class="rc"><span class="st5">★★★★★</span><p>"Sua experiência, cuidado e atenção tornam cada consulta única. Explica tudo com clareza e entrega resultados seguros e naturais."</p><div class="who"><span class="av">M</span>Mariana · avaliação no Google</div></article>
+      <article class="rc"><span class="st5">★★★★★</span><p>"Fiz tratamento de acne com a Dra e gostei muito, foi a única que conseguiu deixar minha pele como eu queria. Muito atenciosa no pós."</p><div class="who"><span class="av">V</span>Vitor · avaliação no Google</div></article>
+      <article class="rc"><span class="st5">★★★★★</span><p>"Fiz um tratamento de rejuvenescimento com a Dra Mônica Salvador e amei o resultado. Recomendo a dra de olhos fechados."</p><div class="who"><span class="av">M</span>Mayra · avaliação no Google</div></article>
+      <article class="rc"><span class="st5">★★★★★</span><p>"A Dra Monica faz um atendimento maravilhoso, fiquei muito feliz com o resultado! Recomendo a clínica sem dúvida!"</p><div class="who"><span class="av">M</span>Maga · avaliação no Google</div></article>
+      <article class="rc"><span class="st5">★★★★★</span><p>"Meu rosto estava repleto de manchas, ficou excelente."</p><div class="who"><span class="av">P</span>PV · avaliação no Google</div></article>
+    </div>
+    <p class="note">Trechos de avaliações públicas do perfil da clínica no Google.</p>
+  </div>
+</section>
+
+<style>
+.space{padding:120px 0}
+.spg{display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,.85fr);gap:60px;align-items:center}
+.wide{border-radius:32px;overflow:hidden;aspect-ratio:4/3.4;position:relative}
+.wide img{width:100%;height:118%;object-fit:cover;will-change:transform}
+.wide .note{position:absolute;right:14px;bottom:12px;background:#fffdf9cc;border-radius:999px;padding:4px 10px}
+.am{display:grid;gap:12px;margin-top:30px}
+.am>div{display:flex;gap:16px;align-items:center;background:var(--paper);border-radius:20px;padding:18px 20px;box-shadow:0 0 0 1px var(--line);transition:transform .4s var(--ease)}
+.am>div:hover{transform:translateX(6px)}
+.am svg{width:26px;height:26px;flex:none;color:var(--terra)}
+.am b{display:block;font-size:.98rem}
+.am span{font-size:.86rem;color:var(--muted)}
+@media(max-width:960px){.spg{grid-template-columns:1fr;gap:36px}}
+</style>
+<section class="space">
+  <div class="wrap spg">
+    <div class="wide mask"><img src="/previa/monicasalvador/a/espaco.webp" alt="Ambiente claro e acolhedor com arcos" loading="lazy" data-px="8"><span class="note">Imagem ilustrativa</span></div>
+    <div>
+      <span class="kick rv">O espaço</span>
+      <h2 class="rv">Um lugar para <em>desacelerar</em></h2>
+      <p class="lead rv" style="margin-top:18px">A clínica fica em Alphaville, num ambiente acolhedor pensado para você se sentir à vontade do começo ao fim.</p>
+      <div class="am">
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><circle cx="12" cy="4.5" r="1.8"/><path d="M12 7v6h5M9 9.5a6 6 0 1 0 8 7.5"/></svg><div><b>Estacionamento acessível</b><span>Vaga preparada para cadeira de rodas.</span></div></div>
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/></svg><div><b>Crédito e débito</b><span>Pague no cartão, como preferir.</span></div></div>
+        <div class="rv"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"><rect x="6" y="2" width="12" height="20" rx="3"/><path d="M10 18h4"/></svg><div><b>Pagamento por aproximação</b><span>Celular ou relógio pelo NFC.</span></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<style>
+.faq{padding:0 0 120px}
+.fg{display:grid;grid-template-columns:minmax(0,.75fr) minmax(0,1.25fr);gap:60px;align-items:start}
+.qs details{border-bottom:1px solid var(--line)}
+.qs details:first-child{border-top:1px solid var(--line)}
+.qs summary{list-style:none;cursor:pointer;padding:24px 0;display:flex;justify-content:space-between;gap:20px;align-items:center;font-family:var(--d);font-size:1.55rem;font-weight:500}
+.qs summary::-webkit-details-marker{display:none}
+.qs summary i{width:34px;height:34px;border-radius:50%;flex:none;box-shadow:inset 0 0 0 1px var(--line);position:relative;transition:transform .5s var(--ease),background .3s}
+.qs summary i::before,.qs summary i::after{content:"";position:absolute;left:50%;top:50%;width:12px;height:1.5px;background:var(--ink);transform:translate(-50%,-50%)}
+.qs summary i::after{transform:translate(-50%,-50%) rotate(90deg)}
+.qs details[open] summary i{transform:rotate(45deg);background:var(--sand)}
+.qs details p{padding:0 50px 26px 0;color:var(--muted)}
+@media(max-width:900px){.fg{grid-template-columns:1fr;gap:30px}.qs details p{padding-right:0}}
+</style>
+<section class="faq" id="duvidas">
+  <div class="wrap fg">
+    <div><span class="kick rv">Dúvidas</span><h2 class="rv">Antes da sua <em>primeira</em> visita</h2></div>
+    <div class="qs rv">
+      <details open><summary>Preciso passar por uma avaliação primeiro?<i></i></summary><p>Sim. A avaliação é o que garante que o tratamento indicado é o certo para a sua pele e para o resultado que você deseja.</p></details>
+      <details><summary>Como faço para agendar?<i></i></summary><p>É só chamar no WhatsApp (11) 99289-9751. A gente encontra o melhor horário para você, de segunda a sexta, das 8h às 19h.</p></details>
+      <details><summary>Os resultados ficam naturais?<i></i></summary><p>Esse é o foco da clínica: cuidar da sua pele com segurança, respeitando os seus traços e o seu momento.</p></details>
+      <details><summary>Quais formas de pagamento são aceitas?<i></i></summary><p>Cartão de crédito, cartão de débito e pagamento por aproximação pelo celular.</p></details>
+      <details><summary>Vocês atendem aos sábados?<i></i></summary><p>No momento, o atendimento é de segunda a sexta, das 8h às 19h.</p></details>
+    </div>
+  </div>
+</section>
+
+<style>
+.vis{padding:0 0 120px}
+.vg{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:20px}
+.vc{background:var(--paper);border-radius:32px;padding:44px;box-shadow:0 0 0 1px var(--line)}
+.vc h2{margin-bottom:30px}
+.row{display:grid;grid-template-columns:110px 1fr;gap:16px;padding:18px 0;border-top:1px solid var(--line)}
+.row b{font-size:.76rem;letter-spacing:.14em;text-transform:uppercase;color:var(--terra);padding-top:3px}
+.hrs{display:grid;grid-template-columns:auto 1fr;gap:2px 18px;font-size:.95rem}
+.hrs .t{font-weight:700}
+.vc .acts{margin:26px 0 0}
+.mapc{position:relative;border-radius:32px;overflow:hidden;min-height:460px;display:grid;place-items:center;isolation:isolate;background:#ece2d5}
+.mapc svg.bg{position:absolute;inset:0;width:100%;height:100%;z-index:-1}
+.pin{display:grid;justify-items:center;gap:12px}
+.pin .p{width:70px;height:70px;border-radius:50% 50% 50% 0;transform:rotate(-45deg);background:var(--ink);display:grid;place-items:center;box-shadow:0 20px 30px -14px #2a211c;animation:bob 2.8s ease-in-out infinite}
+.pin .p i{width:24px;height:24px;border-radius:50%;background:var(--terra2)}
+@keyframes bob{50%{transform:rotate(-45deg) translate(4px,-4px)}}
+.pin b{background:var(--paper);border-radius:999px;padding:9px 18px;font-size:.9rem;box-shadow:0 10px 24px -14px #0006}
+@media(max-width:960px){.vg{grid-template-columns:1fr}.vc{padding:30px}.row{grid-template-columns:1fr;gap:6px}}
+</style>
+<section class="vis" id="visita">
+  <div class="wrap vg">
+    <div class="vc rv">
+      <span class="kick">Como chegar</span>
+      <h2>Venha nos <em>visitar</em></h2>
+      <div class="row"><b>Endereço</b><div>Av. Copacabana, 112, sala 1109<br>Alphaville, Barueri, SP · 06472-001</div></div>
+      <div class="row"><b>Horários</b><div class="hrs" id="hrs"><span>Seg a sex</span><span>8h às 19h</span><span>Sáb e dom</span><span>Fechado</span></div></div>
+      <div class="row"><b>WhatsApp</b><div><a href="https://wa.me/5511992899751" target="_blank" rel="noopener">(11) 99289-9751</a></div></div>
+      <div class="acts">
+        <a class="btn" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Copacabana+112+Alphaville+Barueri+SP" target="_blank" rel="noopener">Traçar rota</a>
+        <a class="btn ghost" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar</a>
+      </div>
+    </div>
+    <a class="mapc rv" href="https://www.google.com/maps/search/?api=1&query=Cl%C3%ADnica+M%C3%B4nica+Salvador+Av.+Copacabana+112+Alphaville" target="_blank" rel="noopener" aria-label="Abrir a clínica no Google Maps">
+      <svg class="bg" viewBox="0 0 600 460" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
+        <rect width="600" height="460" fill="#ece2d5"/>
+        <g fill="none" stroke="#fffdf9" stroke-linecap="round">
+          <path d="M-30 140 C140 110 260 190 420 150 S600 120 660 130" stroke-width="24"/>
+          <path d="M-30 330 C160 300 300 360 460 320 S600 300 660 310" stroke-width="18"/>
+          <path d="M170 -20 C190 140 140 300 190 480" stroke-width="16"/>
+          <path d="M450 -20 C430 140 480 300 450 480" stroke-width="14"/>
+          <path d="M300 -20 L320 480" stroke-width="8"/>
+        </g>
+        <g fill="#e2d3c1"><rect x="210" y="180" width="70" height="46" rx="10"/><rect x="340" y="190" width="80" height="44" rx="10"/><rect x="40" y="180" width="90" height="56" rx="10"/><rect x="490" y="180" width="80" height="56" rx="10"/><rect x="220" y="260" width="70" height="40" rx="10"/><rect x="480" y="350" width="90" height="70" rx="10"/><rect x="40" y="360" width="100" height="70" rx="10"/></g>
+        <circle cx="330" cy="240" r="120" fill="#a8664b" opacity=".08"/>
+      </svg>
+      <div class="pin"><div class="p"><i></i></div><b>Clínica Mônica Salvador · abrir no mapa</b></div>
+    </a>
+  </div>
+</section>
+
+<style>
+.cta{position:relative;padding:150px 0;text-align:center;color:var(--paper);overflow:hidden;isolation:isolate}
+.cta img{position:absolute;inset:-12% 0;width:100%;height:124%;object-fit:cover;z-index:-2;will-change:transform}
+.cta::before{content:"";position:absolute;inset:0;background:linear-gradient(180deg,#2a211cb8,#2a211cdd);z-index:-1}
+.cta h2{font-size:clamp(2.8rem,6.6vw,5.6rem);max-width:14ch;margin:0 auto 20px}
+.cta h2 em{color:var(--terra2)}
+.cta p{color:#e6d6c6;margin-bottom:34px}
+.cta .btn{background:var(--paper);color:var(--ink)}
+.cta .btn:hover{color:var(--paper)}
+</style>
+<section class="cta">
+  <img src="/previa/monicasalvador/a/cta.webp" alt="" loading="lazy" data-px="10">
+  <div class="wrap">
+    <h2 class="rv">Sua pele merece esse <em>cuidado</em></h2>
+    <p class="rv">Agende sua avaliação e descubra o tratamento ideal para você.</p>
+    <a class="btn rv" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener">Agendar pelo WhatsApp</a>
+  </div>
+</section>
+</main>
+
+<style>
+footer{padding:44px 0 50px;font-size:.86rem;color:var(--muted)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;align-items:center}
+footer a.fd{color:var(--terra);font-weight:700}
+.wa{position:fixed;right:20px;bottom:20px;z-index:60;width:60px;height:60px;border-radius:50%;background:#1fa855;color:#fff;display:grid;place-items:center;box-shadow:0 16px 30px -10px #1fa855aa;transition:transform .35s var(--ease)}
+.wa:hover{transform:scale(1.08)}
+.wa svg{width:30px;height:30px}
+</style>
+<footer>
+  <div class="wrap">
+    <a class="brand" href="#inicio"><b>Mônica <i>Salvador</i></b><span>Estética facial · Alphaville</span></a>
+    <span>Site criado por <a class="fd" href="https://fluxdeck.com.br" target="_blank" rel="noopener">Flux Deck</a></span>
+  </div>
+</footer>
+<a class="wa" href="https://wa.me/5511992899751?text=Ol%C3%A1%2C%20Dra.%20M%C3%B4nica!%20Vi%20o%20site%20e%20quero%20agendar%20uma%20avalia%C3%A7%C3%A3o." target="_blank" rel="noopener" aria-label="Falar no WhatsApp"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm5.6 14.1c-.2.7-1.4 1.3-1.9 1.4-.5.1-1.1.1-1.8-.1-.4-.1-1-.3-1.7-.6-3-1.3-4.9-4.3-5.1-4.5-.1-.2-1.2-1.6-1.2-3.1s.8-2.2 1-2.5c.3-.3.6-.4.8-.4h.6c.2 0 .5-.1.7.5l.9 2.2c.1.2.1.3 0 .5l-.3.5-.4.5c-.1.1-.3.3-.1.6.2.3.7 1.2 1.6 2 1.1 1 2 1.3 2.3 1.4.3.1.4.1.6-.1.2-.2.7-.8.9-1.1.2-.3.4-.2.7-.1l2 1c.3.1.5.2.6.3.1.2.1.6-.2 1.4z"/></svg></a>
+
+<script>
+{
+const ZAP='5511992899751';
+const wa=t=>`https://wa.me/${ZAP}?text=${encodeURIComponent(t)}`;
+const top=document.getElementById('top');
+const onS=()=>top.classList.toggle('s',scrollY>20);onS();addEventListener('scroll',onS,{passive:true});
+
+/* ---------- mapa da pele ---------- */
+const Z=[
+  {id:'testa',x:64,y:24,z:'Testa',h:'Linhas de expressão',p:'Aquelas linhas que aparecem quando você franze a testa e com o tempo ficam marcadas mesmo com o rosto relaxado.',t:['Toxina botulínica','Rejuvenescimento facial']},
+  {id:'olhos',x:59,y:36,z:'Região dos olhos',h:'Olhar cansado',p:'Linhas finas ao redor dos olhos e aquele aspecto de cansaço que nem sempre melhora só com descanso.',t:['Toxina botulínica','Rejuvenescimento facial']},
+  {id:'nariz',x:68,y:50,z:'Zona T',h:'Cravos e poros',p:'Oleosidade, cravos e poros mais aparentes, principalmente no nariz e na testa.',t:['Limpeza de pele','Peeling']},
+  {id:'maca',x:54,y:46,z:'Bochechas',h:'Manchas e tom irregular',p:'Manchas de sol, marcas que escureceram e aquele tom de pele desigual que pede uniformidade.',t:['Clareamento de manchas','Peeling']},
+  {id:'queixo',x:55,y:62,z:'Queixo e mandíbula',h:'Acne e marcas',p:'Espinhas que insistem em voltar e as marcas que ficam depois delas.',t:['Tratamento de acne','Limpeza de pele']},
+  {id:'pescoco',x:39,y:64,z:'Pescoço',h:'Sinais do tempo',p:'A pele do pescoço também mostra o tempo e merece um cuidado específico.',t:['Rejuvenescimento facial']}
+];
+const face=document.getElementById('face'),chips=document.getElementById('chips'),sw=document.getElementById('sw');
+Z.forEach((s,i)=>{
+  const b=document.createElement('button');b.className='hs';b.style.left=s.x+'%';b.style.top=s.y+'%';b.dataset.i=i;b.setAttribute('aria-label',s.h);if(s.x>60)b.classList.add('l');b.setAttribute('aria-pressed','false');b.innerHTML=`<i></i><span>${s.h}</span>`;face.appendChild(b);
+  const c=document.createElement('button');c.textContent=s.h;c.dataset.i=i;c.setAttribute('aria-pressed','false');chips.appendChild(c);
+});
+let cur=-1,user=false;
+function pick(i,u){
+  if(i===cur)return;cur=i;if(u)user=true;const s=Z[i];
+  document.querySelectorAll('.hs,#chips button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
+  face.style.setProperty('--fx',s.x+'%');face.style.setProperty('--fy',s.y+'%');
+  sw.classList.add('out');
+  setTimeout(()=>{
+    document.getElementById('pz').textContent=s.z;document.getElementById('ph').textContent=s.h;document.getElementById('pp').textContent=s.p;
+    document.getElementById('pt').innerHTML=s.t.map(x=>`<span>${x}</span>`).join('');
+    document.getElementById('pc').href=wa(`Olá, Dra. Mônica! Vi o site e queria uma avaliação para ${s.h.toLowerCase()} (${s.z.toLowerCase()}).`);
+    sw.classList.remove('out');
+  },u||cur>-1?220:0);
+}
+face.addEventListener('click',e=>{const b=e.target.closest('.hs');if(b)pick(+b.dataset.i,true)});
+chips.addEventListener('click',e=>{const b=e.target.closest('button');if(b)pick(+b.dataset.i,true)});
+pick(3,false);
+let ai=3;const tmr=setInterval(()=>{if(user)return clearInterval(tmr);const r=face.getBoundingClientRect();if(r.top>innerHeight||r.bottom<0)return;ai=(ai+1)%Z.length;pick(ai,false)},3600);
+
+/* ---------- tratamentos ---------- */
+const T=[
+  ['limpeza','Limpeza de pele','Remove cravos, impurezas e excesso de oleosidade, deixando a pele mais leve, lisa e pronta para outros cuidados.'],
+  ['peeling','Peeling','Renova as camadas superficiais da pele para melhorar textura, viço e uniformidade do tom.'],
+  ['acne','Tratamento de acne','Protocolo para controlar as espinhas e cuidar das marcas, com orientação do começo ao pós.'],
+  ['manchas','Clareamento de manchas','Cuidado para suavizar manchas e devolver uniformidade ao tom da pele.'],
+  ['toxina','Toxina botulínica','Suaviza linhas de expressão da testa e ao redor dos olhos, com resultado natural.'],
+  ['rejuv','Rejuvenescimento facial','Protocolos para devolver firmeza, viço e frescor ao rosto, respeitando os seus traços.']
+];
+const arrow='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M5 12h14M13 6l6 6-6 6"/></svg>';
+document.getElementById('tg').innerHTML=T.map(([k,n,d],i)=>`<article class="card rv"><div class="im"><img src="/previa/monicasalvador/a/${k}.webp" alt="${n}" loading="lazy"><span class="n">0${i+1}</span></div><div class="bd"><h3>${n}</h3><p>${d}</p><a href="${wa('Olá, Dra. Mônica! Vi o site e quero saber mais sobre '+n.toLowerCase()+'.')}" target="_blank" rel="noopener">Quero saber mais ${arrow}</a></div></article>`).join('');
+
+/* ---------- avaliações ---------- */
+const track=document.getElementById('track');
+const step=()=>track.querySelector('.rc').getBoundingClientRect().width+20;
+document.getElementById('nx').onclick=()=>track.scrollBy({left:step(),behavior:'smooth'});
+document.getElementById('pv').onclick=()=>track.scrollBy({left:-step(),behavior:'smooth'});
+
+/* ---------- horário de hoje ---------- */
+{const d=new Date().getDay();const h=document.querySelectorAll('#hrs span');(d===0||d===6?[h[2],h[3]]:[h[0],h[1]]).forEach(s=>s.classList.add('t'))}
+
+/* ---------- animações ---------- */
+const hero=document.querySelector('.hero');requestAnimationFrame(()=>setTimeout(()=>hero.classList.add('in'),80));
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');io.unobserve(e.target);const c=e.target.querySelector('[data-count]');if(c)count(c)}),{threshold:.12,rootMargin:'0px 0px -40px 0px'});
+document.querySelectorAll('.rv,.mask,.st').forEach((el,i)=>{if(el.classList.contains('rv'))el.style.transitionDelay=(i%3)*90+'ms';io.observe(el)});
+function count(el){const end=parseFloat(el.dataset.count),t0=performance.now();const f=n=>{const k=Math.min((n-t0)/1400,1),e=1-Math.pow(1-k,3);el.textContent=(end*e).toFixed(1).replace('.',',');if(k<1)requestAnimationFrame(f)};requestAnimationFrame(f)}
+const px=[...document.querySelectorAll('[data-px]')];
+if(!matchMedia('(prefers-reduced-motion: reduce)').matches){let tk=false;const run=()=>{px.forEach(el=>{const r=el.parentElement.getBoundingClientRect();if(r.bottom<0||r.top>innerHeight)return;const k=(r.top+r.height/2-innerHeight/2)/innerHeight;el.style.transform=`translateY(${(-k*(+el.dataset.px||8)-6).toFixed(2)}%)`});tk=false};addEventListener('scroll',()=>{if(!tk){tk=true;requestAnimationFrame(run)}},{passive:true});run()}
+}
+</script>
+</body>
+</html>
