@@ -92,6 +92,22 @@ export const app = express();
 app.set("trust proxy", true);
 // Guarda o corpo bruto: a assinatura do webhook do WhatsApp é calculada sobre ele.
 // A imagem do anúncio da Meta vem em base64 no corpo: só essa rota aceita corpo maior.
+const PASTA_PREVIAS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "config", "previas");
+// Prévia feita à mão também no subdomínio: <nome>.fluxdeck.com.br mostra config/previas/<nome>.html
+// ("/" vira /previa/<nome> e "/a/<arquivo>" vira /previa/<nome>/a/<arquivo>). Só vale se o arquivo existir.
+const SUBDOMINIOS_RESERVADOS = new Set(["www", "api", "app", "crm", "painel", "mail", "email"]);
+app.use((req, res, next) => {
+  const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
+  const m = /^([a-z0-9][a-z0-9-]{2,60})\.fluxdeck\.com\.br$/.exec(host);
+  if (!m || SUBDOMINIOS_RESERVADOS.has(m[1])) return next();
+  const nome = m[1];
+  if (!fs.existsSync(path.join(PASTA_PREVIAS, `${nome}.html`))) return res.status(404).type("text").send("Página não encontrada");
+  if (req.path === "/" || req.path === "") req.url = `/previa/${nome}`;
+  else if (req.path.startsWith("/a/")) req.url = `/previa/${nome}${req.url}`;
+  else if (!req.path.startsWith(`/previa/${nome}`)) return res.redirect(302, "/");
+  next();
+});
+
 app.use(["/api/meta-ads/anuncios", "/api/crm/anuncios"], express.json({ limit: "4mb" }));
 app.use(express.json({ limit: "1mb", verify: (req, res, buf) => (req.corpoBruto = buf) }));
 app.use(express.urlencoded({ extended: false }));
@@ -322,7 +338,6 @@ const previaPermitida = async (lead) => podeTerPrevia(lead)
 
 // Prévias feitas à mão: um site montado sob medida para uma empresa, salvo em config/previas/<nome>.html.
 // Atende /previa/<nome> antes da prévia automática; sem o arquivo, segue para a prévia do lead.
-const PASTA_PREVIAS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "config", "previas");
 app.get("/previa/:token", (req, res, next) => {
   const nome = String(req.params.token ?? "");
   if (!/^[a-z0-9][a-z0-9-]{2,60}$/.test(nome)) return next();
