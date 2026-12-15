@@ -5,6 +5,22 @@
   "outputDirectory": "public",
   "rewrites": [
     {
+      "source": "/(.*)",
+      "has": [
+        {
+          "type": "host",
+          "value": "(?<sub>[a-z0-9-]+)\\.fluxdeck\\.com\\.br"
+        }
+      ],
+      "missing": [
+        {
+          "type": "host",
+          "value": "www.fluxdeck.com.br"
+        }
+      ],
+      "destination": "/api"
+    },
+    {
       "source": "/crm",
       "destination": "/crm.html"
     },
