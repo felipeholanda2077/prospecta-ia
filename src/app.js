@@ -101,10 +101,9 @@ app.use((req, res, next) => {
   const m = /^([a-z0-9][a-z0-9-]{2,60})\.fluxdeck\.com\.br$/.exec(host);
   if (!m || SUBDOMINIOS_RESERVADOS.has(m[1])) return next();
   const nome = m[1];
-  if (!fs.existsSync(path.join(PASTA_PREVIAS, `${nome}.html`))) return res.status(404).type("text").send("Página não encontrada");
+  if (!fs.existsSync(path.join(PASTA_PREVIAS, `${nome}.html`))) return next();
   if (req.path === "/" || req.path === "") req.url = `/previa/${nome}`;
   else if (req.path.startsWith("/a/")) req.url = `/previa/${nome}${req.url}`;
-  else if (!req.path.startsWith(`/previa/${nome}`)) return res.redirect(302, "/");
   next();
 });
 
