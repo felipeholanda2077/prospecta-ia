@@ -16,6 +16,34 @@
         {
           "type": "host",
           "value": "www.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "prospecta.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "api.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "app.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "crm.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "painel.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "mail.fluxdeck.com.br"
+        },
+        {
+          "type": "host",
+          "value": "email.fluxdeck.com.br"
         }
       ],
       "destination": "/api"

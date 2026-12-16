@@ -95,7 +95,7 @@ app.set("trust proxy", true);
 const PASTA_PREVIAS = path.join(path.dirname(fileURLToPath(import.meta.url)), "..", "config", "previas");
 // Prévia feita à mão também no subdomínio: <nome>.fluxdeck.com.br mostra config/previas/<nome>.html
 // ("/" vira /previa/<nome> e "/a/<arquivo>" vira /previa/<nome>/a/<arquivo>). Só vale se o arquivo existir.
-const SUBDOMINIOS_RESERVADOS = new Set(["www", "api", "app", "crm", "painel", "mail", "email"]);
+const SUBDOMINIOS_RESERVADOS = new Set(["www", "api", "app", "crm", "painel", "mail", "email", "prospecta"]);
 app.use((req, res, next) => {
   const host = String(req.headers["x-forwarded-host"] || req.headers.host || "").split(",")[0].trim().toLowerCase().replace(/:\d+$/, "");
   const m = /^([a-z0-9][a-z0-9-]{2,60})\.fluxdeck\.com\.br$/.exec(host);
