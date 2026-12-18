@@ -8,7 +8,7 @@
 <meta name="theme-color" content="#f4f7f5">
 <meta name="robots" content="noindex">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght,SOFT@0,9..144,300..700,0..100;1,9..144,300..700,0..100&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Young+Serif&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 :root{
   color-scheme:light;
@@ -16,7 +16,7 @@
   --ink:#0d3436;--ink2:#3f5f60;--teal:#2c7a74;--teal2:#21625d;--mint:#cde7e0;
   --butter:#f2cf6b;--skin:#f3cdb8;--skin2:#e9b79f;--nail:#fcebe2;
   --line:#0d343619;
-  --d:'Fraunces',Georgia,serif;--s:'Figtree',system-ui,sans-serif;
+  --d:'Young Serif',Georgia,serif;--s:'Figtree',system-ui,sans-serif;
   --ease:cubic-bezier(.22,.8,.2,1);
   --r:28px;
 }
@@ -29,9 +29,9 @@ button,input,select{font:inherit;color:inherit}
 button{background:none;border:0;cursor:pointer}
 :focus-visible{outline:3px solid var(--teal);outline-offset:3px;border-radius:10px}
 .wrap{width:min(1200px,100% - 44px);margin:0 auto}
-h1,h2,h3{font-family:var(--d);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 96;letter-spacing:-.025em;line-height:1}
+h1,h2,h3{font-family:var(--d);font-weight:400;letter-spacing:-.025em;line-height:1}
 h2{font-size:clamp(2.4rem,5.4vw,4.4rem);max-width:15ch}
-h3{font-size:1.45rem;line-height:1.12;font-variation-settings:"SOFT" 100,"opsz" 36;letter-spacing:-.01em}
+h3{font-size:1.45rem;line-height:1.12;letter-spacing:-.01em}
 p{max-width:62ch}
 .lead{font-size:1.13rem;color:var(--ink2)}
 section{padding:clamp(80px,10vw,136px) 0;position:relative}
@@ -54,7 +54,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .top .wrap{display:flex;align-items:center;justify-content:space-between;height:76px;gap:20px}
 .logo{display:flex;align-items:center;gap:10px}
 .logo svg{width:30px;height:30px;flex:none}
-.logo b{font-family:var(--d);font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 36;font-size:1.5rem;letter-spacing:-.02em;line-height:1}
+.logo b{font-family:var(--d);font-weight:400;font-size:1.5rem;letter-spacing:-.02em;line-height:1}
 .logo small{display:block;font-size:.76rem;color:var(--ink2);font-weight:500;margin-top:2px}
 .top nav{display:flex;align-items:center;gap:28px;font-weight:500;font-size:.95rem}
 .top nav a.l{color:var(--ink2);transition:color .2s}
@@ -68,7 +68,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .pill{display:inline-flex;align-items:center;gap:8px;padding:7px 14px;border-radius:999px;background:#fff;font-size:.88rem;font-weight:500;color:var(--ink2);box-shadow:inset 0 0 0 1px var(--line)}
 .pill strong{color:var(--ink)}
 .pill .st{color:#d9a22a;letter-spacing:1px}
-.hero h1{font-size:clamp(3.7rem,9.6vw,8.2rem);line-height:.9;letter-spacing:-.045em;font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 144}
+.hero h1{font-size:clamp(3.5rem,9vw,7.6rem);line-height:.95;letter-spacing:-.04em;font-weight:400;}
 .hero h1 .w{display:inline-block;opacity:0;transform:translateY(.35em);animation:up .9s var(--ease) forwards}
 .hero h1 .w:nth-child(2){animation-delay:.08s}.hero h1 .w:nth-child(3){animation-delay:.16s}.hero h1 .w:nth-child(4){animation-delay:.24s}.hero h1 .w:nth-child(5){animation-delay:.32s}
 @keyframes up{to{opacity:1;transform:none}}
@@ -83,7 +83,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .comp .disc img{width:100%;height:100%;object-fit:cover}
 .ficha{position:absolute;left:2%;top:10%;width:280px;background:#fff;border-radius:22px;padding:18px 20px 16px;box-shadow:0 22px 44px -24px rgba(0,0,0,.3);font-size:.9rem;animation:up .9s .7s var(--ease) both;opacity:0}
 .ficha .h{display:flex;justify-content:space-between;align-items:center;gap:10px;margin-bottom:10px;white-space:nowrap}
-.ficha .h b{font-family:var(--d);font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 24;font-size:1.06rem}
+.ficha .h b{font-family:var(--d);font-weight:400;font-size:1.06rem}
 .ficha .h span{font-size:.76rem;color:var(--ink2);background:var(--mist);padding:3px 9px;border-radius:999px}
 .ficha ul{list-style:none;display:grid;gap:8px}
 .ficha li{display:flex;align-items:center;gap:10px;color:var(--ink2)}
@@ -176,7 +176,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .tl .bar{position:absolute;top:21px;left:0;height:2px;background:var(--butter);width:0;transition:width 1.6s var(--ease)}
 .tl.on .bar{width:100%}
 .tl li{position:relative}
-.tl li .n{position:absolute;top:-56px;left:0;width:44px;height:44px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40;display:grid;place-items:center;font-family:var(--d);font-weight:600;font-size:1.1rem;transition:background .4s,box-shadow .4s,color .4s}
+.tl li .n{position:absolute;top:-56px;left:0;width:44px;height:44px;border-radius:50%;background:var(--ink);box-shadow:inset 0 0 0 2px #ffffff40;display:grid;place-items:center;font-family:var(--d);font-weight:400;font-size:1.1rem;transition:background .4s,box-shadow .4s,color .4s}
 .tl.on li .n{background:var(--butter);color:var(--ink);box-shadow:none}
 .tl.on li:nth-child(2) .n{transition-delay:.0s}.tl.on li:nth-child(3) .n{transition-delay:.4s}.tl.on li:nth-child(4) .n{transition-delay:.8s}.tl.on li:nth-child(5) .n{transition-delay:1.2s}
 .tl h3{color:#fff;margin:14px 0 8px;font-size:1.3rem}
@@ -200,7 +200,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .ring circle{fill:none;stroke-width:8}
 .ring .bg{stroke:var(--mist)}
 .ring .fg{stroke:var(--teal);stroke-linecap:round;transition:stroke-dashoffset .6s var(--ease)}
-.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--d);font-weight:600;font-size:1.3rem}
+.ring b{position:absolute;inset:0;display:grid;place-items:center;font-family:var(--d);font-weight:400;font-size:1.3rem}
 .chk .hd h3{font-size:1.5rem}
 .chk .hd p{font-size:.92rem;color:var(--ink2)}
 .ci{display:flex;gap:14px;align-items:flex-start;padding:14px 0;border-top:1px solid var(--line);cursor:pointer}
@@ -229,7 +229,7 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .calc select{width:100%;padding-right:44px}
 .res{border-radius:24px;background:var(--ink);color:#fff;padding:24px 26px;display:grid;gap:6px}
 .res small{color:#a9cbc6;font-size:.88rem}
-.res strong{font-family:var(--d);font-weight:500;font-variation-settings:"SOFT" 100,"opsz" 72;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
+.res strong{font-family:var(--d);font-weight:400;font-size:clamp(1.9rem,3.4vw,2.6rem);line-height:1.05;letter-spacing:-.02em}
 .res .acts{display:flex;flex-wrap:wrap;gap:10px;margin-top:12px}
 .res .btn{min-height:46px;font-size:.92rem;padding:0 18px}
 .res .btn.line{color:#fff;box-shadow:inset 0 0 0 1.5px #ffffff59}
@@ -251,8 +251,8 @@ section{padding:clamp(80px,10vw,136px) 0;position:relative}
 .deb .grid{display:grid;grid-template-columns:1fr 1fr;gap:clamp(30px,6vw,90px);align-items:center}
 .deb .ph{position:relative}
 .deb .ph img{border-radius:36px;aspect-ratio:4/4.4;object-fit:cover;width:100%}
-.deb .ph .badge{position:absolute;right:-18px;top:30px;width:130px;height:130px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-family:var(--d);font-weight:600;font-variation-settings:"SOFT" 100,"opsz" 24;font-size:1.02rem;line-height:1.1;padding:14px;transform:rotate(-8deg)}
-.deb blockquote{font-family:var(--d);font-weight:400;font-variation-settings:"SOFT" 100,"opsz" 72;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.2;letter-spacing:-.015em;margin:26px 0}
+.deb .ph .badge{position:absolute;right:-18px;top:30px;width:130px;height:130px;border-radius:50%;background:var(--butter);display:grid;place-items:center;text-align:center;font-family:var(--d);font-weight:400;font-size:1.02rem;line-height:1.1;padding:14px;transform:rotate(-8deg)}
+.deb blockquote{font-family:var(--d);font-weight:400;font-size:clamp(1.6rem,2.8vw,2.3rem);line-height:1.3;letter-spacing:-.015em;margin:26px 0}
 .deb p{color:var(--ink2);margin-bottom:14px}
 
 /* faq */
