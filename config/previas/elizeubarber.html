@@ -1,0 +1,374 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elizeu Barber | Barbearia no Jardim Iracema, Barueri</title>
+<meta name="description" content="Corte, degradê e barba na navalha com toalha quente. Elizeu Barber, Av. da Aldeia, 933, Jardim Iracema, Barueri. Marque pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;800;900&family=Figtree:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --fumo:#14100c; --graxa:#211a14; --couro:#5e2418; --latao:#c9a25a; --latao2:#e2c48a;
+  --marfim:#efe6d6; --cinza:#a89c8a; --linha:rgba(201,162,90,.22);
+  --d:"Big Shoulders Display",Impact,sans-serif; --b:"Figtree",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--fumo);color:var(--marfim);font-family:var(--b);font-size:1.0625rem;line-height:1.6;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--latao2);outline-offset:3px}
+.wrap{width:min(1200px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:800;line-height:.92;letter-spacing:.005em;text-transform:uppercase}
+h2{font-size:clamp(2.8rem,6.5vw,5.6rem)}
+h3{font-size:1.7rem;line-height:1}
+.lede{color:var(--cinza);max-width:52ch}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:2px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid var(--latao);transition:background .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.g{background:var(--latao);color:var(--fumo)}
+.btn.g:hover{background:var(--latao2)}
+.btn.o{color:var(--latao2)}
+.btn.o:hover{background:rgba(201,162,90,.12)}
+
+/* topo */
+.top{position:sticky;top:0;z-index:20;background:rgba(20,16,12,.92);backdrop-filter:blur(8px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:68px;gap:16px}
+.logo{display:flex;align-items:center;gap:12px;text-decoration:none}
+.logo svg{width:38px;height:38px}
+.logo b{font-family:var(--d);font-weight:900;font-size:1.5rem;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}
+.top nav{display:flex;gap:28px;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--cinza)}
+.top nav a:hover{color:var(--marfim)}
+.top .btn{min-height:42px;padding:0 18px;font-size:.92rem;white-space:nowrap}
+@media(max-width:860px){.top nav{display:none}}
+
+/* hero */
+.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--linha)}
+.hero .wrap{display:grid;grid-template-columns:1.1fr .9fr;gap:clamp(24px,4vw,64px);align-items:end;padding-block:clamp(48px,7vw,96px) 0}
+.hero h1{font-size:clamp(4.4rem,11.5vw,10.5rem);line-height:.88;font-weight:900}
+.hero h1 span{display:block;color:var(--latao)}
+.hero .lede{margin:28px 0 32px;font-size:1.15rem;color:#cfc4b2}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:10px 28px;margin:36px 0 clamp(40px,6vw,72px);font-size:.95rem;color:var(--cinza)}
+.meta b{color:var(--marfim);font-weight:600}
+.meta .st{color:var(--latao)}
+.shot{position:relative;align-self:stretch;min-height:520px}
+.shot img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 30%;filter:contrast(1.05) saturate(.9)}
+.shot::after{content:"";position:absolute;inset:0;background:linear-gradient(90deg,var(--fumo) 0,transparent 22%),linear-gradient(0deg,rgba(20,16,12,.55),transparent 35%)}
+.pole{position:absolute;left:-14px;bottom:56px;z-index:2;width:28px;height:200px;border-radius:14px;border:2px solid var(--latao);overflow:hidden;background:repeating-linear-gradient(135deg,var(--marfim) 0 12px,var(--couro) 12px 24px,var(--marfim) 24px 36px,#1f3a5f 36px 48px);background-size:100% 68px;animation:pole 2.4s linear infinite}
+@keyframes pole{to{background-position:0 68px}}
+@media(prefers-reduced-motion:reduce){.pole{animation:none}}
+@media(max-width:860px){
+  .hero .wrap{grid-template-columns:1fr;padding-top:0}
+  .shot{min-height:380px;margin-inline:-20px;order:-1}
+  .shot::after{background:linear-gradient(0deg,var(--fumo) 0,transparent 45%)}
+  .pole{left:auto;right:24px;bottom:-40px;height:150px}
+  .hero h1{margin-top:-56px;position:relative;z-index:3;font-size:clamp(3.6rem,17vw,5.4rem)}
+}
+
+/* faixa */
+.faixa{border-bottom:1px solid var(--linha)}
+.faixa .wrap{display:grid;grid-template-columns:repeat(4,1fr)}
+.faixa div{padding:26px 20px 26px 0;border-right:1px solid var(--linha)}
+.faixa div+div{padding-left:24px}
+.faixa div:last-child{border-right:0}
+.faixa b{display:block;font-family:var(--d);font-weight:800;font-size:1.6rem;text-transform:uppercase;line-height:1;color:var(--latao2)}
+.faixa span{font-size:.92rem;color:var(--cinza)}
+@media(max-width:860px){.faixa .wrap{grid-template-columns:1fr 1fr}.faixa div:nth-child(2){border-right:0}.faixa div:nth-child(3){padding-left:0}.faixa div:nth-child(n+3){border-top:1px solid var(--linha)}}
+
+section{padding-block:clamp(72px,10vw,132px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:32px;flex-wrap:wrap;margin-bottom:clamp(36px,5vw,60px)}
+
+/* serviços */
+.svc{display:grid;grid-template-columns:1fr 1fr;gap:0 clamp(32px,5vw,80px)}
+.it{display:grid;grid-template-columns:1fr auto;gap:6px 20px;padding:26px 0;border-top:1px solid var(--linha);align-items:baseline}
+.it p{grid-column:1/-1;color:var(--cinza);font-size:.98rem;max-width:44ch}
+.it .t{font-size:.9rem;color:var(--latao);white-space:nowrap}
+.svc-note{margin-top:28px;color:var(--cinza);font-size:.95rem}
+@media(max-width:760px){.svc{grid-template-columns:1fr}}
+
+/* ritual */
+.ritual{background:var(--graxa);border-block:1px solid var(--linha)}
+.rit{display:grid;grid-template-columns:.95fr 1.05fr;gap:clamp(32px,5vw,80px);align-items:start}
+.rit-img{position:sticky;top:100px;aspect-ratio:4/5;overflow:hidden;border:1px solid var(--linha)}
+.rit-img img{width:100%;height:100%;object-fit:cover;transition:opacity .35s}
+.steps{list-style:none;counter-reset:s}
+.steps li{counter-increment:s;display:grid;grid-template-columns:64px 1fr;gap:4px 20px;padding:28px 0;border-top:1px solid var(--linha);cursor:pointer}
+.steps li::before{content:counter(s);grid-row:1/3;font-family:var(--d);font-weight:900;font-size:3.4rem;line-height:.8;color:transparent;-webkit-text-stroke:1.5px var(--latao)}
+.steps li.on::before{color:var(--latao)}
+.steps p{color:var(--cinza)}
+.steps li.on h3{color:var(--latao2)}
+@media(max-width:860px){.rit{grid-template-columns:1fr}.rit-img{position:relative;top:0;aspect-ratio:4/3}}
+
+/* comanda */
+.marcar .wrap{display:grid;grid-template-columns:.8fr 1.2fr;gap:clamp(32px,5vw,80px);align-items:start}
+.comanda{background:var(--marfim);color:var(--fumo);padding:clamp(24px,4vw,44px);position:relative;box-shadow:0 30px 60px -30px rgba(0,0,0,.8)}
+.comanda::before,.comanda::after{content:"";position:absolute;left:0;right:0;height:12px;background:radial-gradient(circle at 8px -2px,var(--fumo) 7px,transparent 7.5px) 0 0/16px 12px repeat-x}
+.comanda::before{top:-1px}
+.comanda::after{bottom:-1px;transform:scaleY(-1)}
+.ch{display:flex;justify-content:space-between;align-items:baseline;border-bottom:2px solid var(--fumo);padding-bottom:12px;margin-bottom:22px}
+.ch b{font-family:var(--d);font-weight:900;font-size:1.9rem;text-transform:uppercase;letter-spacing:.02em}
+.ch span{font-size:.9rem;color:#5e5039}
+.grp{margin-bottom:24px}
+.grp>span{display:block;font-weight:700;font-size:.95rem;margin-bottom:10px}
+.chips{display:flex;flex-wrap:wrap;gap:8px}
+.chip{font:inherit;font-size:.95rem;padding:10px 16px;min-height:44px;border:1.5px solid #cbbda5;background:transparent;color:var(--fumo);border-radius:2px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--fumo);color:var(--marfim);border-color:var(--fumo)}
+.chip small{display:block;font-size:.78rem;opacity:.7;line-height:1.2}
+.dias .chip{min-width:72px;text-align:center;padding:8px 10px}
+.resumo{border-top:2px dashed #b9a98d;padding-top:18px;margin-top:6px;display:grid;gap:4px}
+.resumo p{font-size:1rem}
+.resumo em{font-style:normal;color:#5e5039}
+.comanda .btn{width:100%;justify-content:center;margin-top:18px;background:var(--fumo);color:var(--marfim);border-color:var(--fumo)}
+.comanda .btn:hover{background:var(--couro);border-color:var(--couro)}
+.comanda .btn[aria-disabled="true"]{opacity:.45;pointer-events:none}
+@media(max-width:860px){.marcar .wrap{grid-template-columns:1fr}}
+
+/* galeria */
+.gal{display:grid;grid-template-columns:repeat(12,1fr);gap:10px}
+.gal figure{position:relative;overflow:hidden;border:1px solid var(--linha)}
+.gal img{width:100%;height:100%;object-fit:cover}
+.gal figcaption{position:absolute;left:14px;bottom:12px;font-size:.88rem;font-weight:600;background:rgba(20,16,12,.8);padding:6px 12px}
+.g1{grid-column:span 5;height:clamp(300px,40vw,540px)}
+.g2{grid-column:span 4;height:clamp(300px,40vw,540px)}
+.g3{grid-column:span 3;height:clamp(300px,40vw,540px)}
+@media(max-width:760px){.g1{grid-column:span 12;height:360px}.g2,.g3{grid-column:span 6;height:260px}}
+
+/* local */
+.local .wrap{display:grid;grid-template-columns:1fr 1fr;gap:0;border:1px solid var(--linha)}
+.info{padding:clamp(28px,4vw,56px)}
+.info dl{margin:28px 0 32px;display:grid;gap:20px}
+.info dt{font-size:.88rem;color:var(--latao)}
+.info dd{font-size:1.1rem}
+.map{position:relative;min-height:420px;background:var(--graxa);border-left:1px solid var(--linha)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:grayscale(1) invert(.9) contrast(.9) sepia(.25)}
+.mf{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;padding:24px}
+.mf b{font-family:var(--d);font-weight:800;font-size:2rem;text-transform:uppercase}
+.mf span{color:var(--cinza)}
+@media(max-width:860px){.local .wrap{grid-template-columns:1fr}.map{border-left:0;border-top:1px solid var(--linha);min-height:320px}}
+
+/* fim */
+.fim{text-align:center;border-top:1px solid var(--linha)}
+.fim h2{font-size:clamp(3.4rem,10vw,8rem)}
+.fim h2 span{color:var(--latao)}
+.fim .lede{margin:22px auto 32px}
+.fim .cta{justify-content:center}
+footer{border-top:1px solid var(--linha);padding:28px 0;font-size:.9rem;color:var(--cinza)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--latao2)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.5)}
+.zap svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.18 8.18 0 1 1 6.83 3.73Zm4.5-6.12c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.17-.28.19-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.7c.59.26 1.05.41 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio" aria-label="Elizeu Barber, início">
+      <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.5" fill="none" stroke="#c9a25a" stroke-width="1.5"/><path d="M12 28 26 12m-4 0h4v4M14 12l12 16" stroke="#c9a25a" stroke-width="2" fill="none" stroke-linecap="round"/><circle cx="12.5" cy="28" r="2.2" fill="none" stroke="#c9a25a" stroke-width="1.6"/><circle cx="27.5" cy="28" r="2.2" fill="none" stroke="#c9a25a" stroke-width="1.6"/></svg>
+      <b>Elizeu Barber</b>
+    </a>
+    <nav aria-label="Seções">
+      <a href="#servicos">Serviços</a>
+      <a href="#ritual">Barba</a>
+      <a href="#marcar">Marcar horário</a>
+      <a href="#local">Como chegar</a>
+    </nav>
+    <a class="btn g" href="#marcar">Marcar horário</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" style="padding:0" aria-label="Apresentação">
+  <div class="wrap">
+    <div>
+      <h1>Corte na régua.<span>Barba na navalha.</span></h1>
+      <p class="lede">Barbearia do Elizeu no Jardim Iracema, em Barueri. Degradê, corte social, barba com toalha quente e acabamento na navalha. Monte seu horário aqui e confirme direto no WhatsApp.</p>
+      <div class="cta">
+        <a class="btn g" href="#marcar">Montar meu horário</a>
+        <a class="btn o js-zap" href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+      </div>
+      <div class="meta">
+        <span><span class="st" aria-hidden="true">★★★★★</span> <b>4,9</b> no Google</span>
+        <span>Av. da Aldeia, 933, <b>Jardim Iracema</b></span>
+      </div>
+    </div>
+    <div class="shot">
+      <img src="/previa/elizeubarber/a/fade.webp" alt="Barbeiro fazendo o acabamento de um degradê com a máquina" width="933" height="1399" fetchpriority="high">
+      <span class="pole" aria-hidden="true"></span>
+    </div>
+  </div>
+</section>
+
+<div class="faixa" aria-label="Destaques">
+  <div class="wrap">
+    <div><b>4,9 no Google</b><span>Nota de quem já sentou na cadeira.</span></div>
+    <div><b>Navalha e toalha</b><span>Barba feita do jeito clássico.</span></div>
+    <div><b>Terça a sábado</b><span>Abre às 9h. Confirme pelo WhatsApp.</span></div>
+    <div><b>Jardim Iracema</b><span>Av. da Aldeia, 933, Barueri.</span></div>
+  </div>
+</div>
+
+<section id="servicos" aria-labelledby="t-svc">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-svc">Serviços</h2>
+      <p class="lede">Escolha o que vai fazer e marque na comanda logo abaixo. Os valores o Elizeu passa na hora pelo WhatsApp.</p>
+    </div>
+    <div class="svc">
+      <div class="it"><h3>Corte</h3><span class="t">cerca de 40 min</span><p>Tesoura e máquina, do social ao moderno, com acabamento no pescoço e na costeleta.</p></div>
+      <div class="it"><h3>Degradê</h3><span class="t">cerca de 45 min</span><p>Fade baixo, médio ou alto, com a transição bem feita e o contorno marcado.</p></div>
+      <div class="it"><h3>Barba</h3><span class="t">cerca de 30 min</span><p>Toalha quente, espuma, navalha e finalização. A barba alinhada e a pele sem irritação.</p></div>
+      <div class="it"><h3>Corte e barba</h3><span class="t">cerca de 1h10</span><p>O combo completo para sair pronto: cabelo e barba na mesma cadeira.</p></div>
+      <div class="it"><h3>Pezinho e contorno</h3><span class="t">cerca de 15 min</span><p>Aquele retoque entre um corte e outro para manter a régua em dia.</p></div>
+      <div class="it"><h3>Sobrancelha</h3><span class="t">cerca de 10 min</span><p>Limpeza na navalha, discreta, só para alinhar.</p></div>
+    </div>
+    <p class="svc-note">Tempos aproximados. A lista final de serviços e valores é a do Elizeu.</p>
+  </div>
+</section>
+
+<section id="ritual" class="ritual" aria-labelledby="t-rit">
+  <div class="wrap rit">
+    <div class="rit-img"><img id="ritImg" src="/previa/elizeubarber/a/toalha.webp" alt="Cliente com toalha quente no rosto antes da barba" width="933" height="1400" loading="lazy"></div>
+    <div>
+      <h2 id="t-rit" style="margin-bottom:20px">A barba<br>feita com calma</h2>
+      <p class="lede" style="margin-bottom:36px">Barba de barbearia de verdade leva quatro passos. Toque em cada um para ver.</p>
+      <ol class="steps" id="steps">
+        <li class="on" data-img="/previa/elizeubarber/a/toalha.webp" data-alt="Cliente com toalha quente no rosto antes da barba" tabindex="0"><h3>Toalha quente</h3><p>Abre os poros e amacia o pelo. É o que deixa a navalha passar sem puxar.</p></li>
+        <li data-img="/previa/elizeubarber/a/navalha.webp" data-alt="Barbeiro passando espuma e navalha na barba do cliente" tabindex="0"><h3>Espuma e navalha</h3><p>Espuma batida no pincel e navalha no sentido do pelo, com a pele esticada.</p></li>
+        <li data-img="/previa/elizeubarber/a/barba.webp" data-alt="Barbeiro desenhando o contorno da barba com a navalha" tabindex="0"><h3>Desenho do contorno</h3><p>Linha da bochecha e do pescoço marcadas, do jeito que combina com o seu rosto.</p></li>
+        <li data-img="/previa/elizeubarber/a/pronto.webp" data-alt="Cliente sorrindo com corte e barba prontos" tabindex="0"><h3>Finalização</h3><p>Pós-barba para acalmar a pele e um último ajuste no espelho.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section id="marcar" class="marcar" aria-labelledby="t-marcar">
+  <div class="wrap">
+    <div>
+      <h2 id="t-marcar">Monte seu horário</h2>
+      <p class="lede" style="margin-top:22px">Escolha o serviço, o dia e o período. A comanda já vai pronta para o WhatsApp do Elizeu, que confirma o horário certinho com você.</p>
+    </div>
+    <div class="comanda" role="group" aria-label="Comanda de agendamento">
+      <div class="ch"><b>Comanda</b><span>Elizeu Barber</span></div>
+      <div class="grp"><span id="l-svc">Serviço</span>
+        <div class="chips" id="cSvc" aria-labelledby="l-svc">
+          <button type="button" class="chip" aria-pressed="false">Corte</button>
+          <button type="button" class="chip" aria-pressed="false">Degradê</button>
+          <button type="button" class="chip" aria-pressed="false">Barba</button>
+          <button type="button" class="chip" aria-pressed="false">Corte e barba</button>
+          <button type="button" class="chip" aria-pressed="false">Pezinho e contorno</button>
+          <button type="button" class="chip" aria-pressed="false">Sobrancelha</button>
+        </div>
+      </div>
+      <div class="grp"><span id="l-dia">Dia</span><div class="chips dias" id="cDia" aria-labelledby="l-dia"></div></div>
+      <div class="grp"><span id="l-per">Período</span>
+        <div class="chips" id="cPer" aria-labelledby="l-per">
+          <button type="button" class="chip" aria-pressed="false">Manhã</button>
+          <button type="button" class="chip" aria-pressed="false">Tarde</button>
+          <button type="button" class="chip" aria-pressed="false">Fim do dia</button>
+        </div>
+      </div>
+      <div class="resumo" aria-live="polite">
+        <p><em>Serviço:</em> <span id="rSvc">escolha acima</span></p>
+        <p><em>Quando:</em> <span id="rQuando">escolha o dia e o período</span></p>
+      </div>
+      <a class="btn" id="enviar" href="#" aria-disabled="true"><svg><use href="#wa"/></svg>Enviar comanda no WhatsApp</a>
+    </div>
+  </div>
+</section>
+
+<section aria-labelledby="t-gal" style="padding-top:0">
+  <div class="wrap">
+    <div class="head"><h2 id="t-gal">Na cadeira</h2><p class="lede">Degradê, black power na tesoura, barba desenhada. Fotos ilustrativas: o site final entra com os trabalhos do Elizeu.</p></div>
+    <div class="gal">
+      <figure class="g1"><img src="/previa/elizeubarber/a/maquina.webp" alt="Barbeiro acertando a nuca com a máquina" loading="lazy" style="object-position:60% 50%"><figcaption>Acabamento na máquina</figcaption></figure>
+      <figure class="g2"><img src="/previa/elizeubarber/a/afro.webp" alt="Barbeiro cortando cabelo crespo na tesoura" loading="lazy"><figcaption>Crespo na tesoura</figcaption></figure>
+      <figure class="g3"><img src="/previa/elizeubarber/a/barba.webp" alt="Barba sendo desenhada na navalha" loading="lazy"><figcaption>Barba</figcaption></figure>
+    </div>
+  </div>
+</section>
+
+<section id="local" class="local" aria-labelledby="t-local" style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <h2 id="t-local">Como chegar</h2>
+      <dl>
+        <div><dt>Endereço</dt><dd>Av. da Aldeia, 933<br>Jardim Iracema, Barueri</dd></div>
+        <div><dt>Atendimento</dt><dd>Terça a sábado, a partir das 9h</dd></div>
+        <div><dt>WhatsApp</dt><dd>(11) 91239-0206</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn g js-zap" href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+        <a class="btn o" href="https://www.google.com/maps/dir/?api=1&destination=Elizeu+Barber+Av.+da+Aldeia+933+Barueri" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Abrir rota</a>
+      </div>
+    </div>
+    <div class="map">
+      <div class="mf" aria-hidden="true"><b>Av. da Aldeia, 933</b><span>Jardim Iracema, Barueri</span></div>
+      <iframe title="Mapa com a localização da Elizeu Barber" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Elizeu+Barber,+Av.+da+Aldeia,+933,+Barueri&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="t-fim">
+  <div class="wrap">
+    <h2 id="t-fim">Bora dar<br><span>um tapa no visual?</span></h2>
+    <p class="lede">Monte a comanda ou mande um oi direto para o Elizeu.</p>
+    <div class="cta">
+      <a class="btn g" href="#marcar">Montar meu horário</a>
+      <a class="btn o js-zap" href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Elizeu Barber, Av. da Aldeia, 933, Jardim Iracema, Barueri</span>
+    <span>Site criado por <a href="https://fluxdeck.com.br" target="_blank" rel="noopener">Flux Deck</a></span>
+  </div>
+</footer>
+
+<a class="zap js-zap" href="#" aria-label="Chamar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const ZAP='5511912390206';
+const wa=t=>'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
+document.querySelectorAll('.js-zap').forEach(a=>{a.href=wa('Olá, Elizeu! Vi o site e queria marcar um horário.');a.target='_blank';a.rel='noopener'});
+
+// ritual
+const ritImg=document.getElementById('ritImg');
+document.querySelectorAll('#steps li').forEach(li=>{
+  const go=()=>{document.querySelectorAll('#steps li').forEach(x=>x.classList.toggle('on',x===li));ritImg.style.opacity=0;setTimeout(()=>{ritImg.src=li.dataset.img;ritImg.alt=li.dataset.alt;ritImg.style.opacity=1},180)};
+  li.addEventListener('click',go);li.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();go()}});
+});
+
+// dias: próximos 6 dias de terça a sábado
+const nomes=['dom','seg','ter','qua','qui','sex','sáb'];
+const cDia=document.getElementById('cDia');
+let d=new Date();d.setHours(12);let n=0;
+while(n<6){d.setDate(d.getDate()+1);const w=d.getDay();if(w>=2&&w<=6){const b=document.createElement('button');b.type='button';b.className='chip';b.setAttribute('aria-pressed','false');const lab=nomes[w]+' '+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0');b.dataset.v=lab;b.innerHTML=nomes[w]+'<small>'+String(d.getDate()).padStart(2,'0')+'/'+String(d.getMonth()+1).padStart(2,'0')+'</small>';cDia.appendChild(b);n++}}
+
+const st={svc:new Set(),dia:null,per:null};
+function multi(box){box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;const on=b.getAttribute('aria-pressed')!=='true';b.setAttribute('aria-pressed',on);on?st.svc.add(b.textContent):st.svc.delete(b.textContent);upd()})}
+function single(box,k){box.addEventListener('click',e=>{const b=e.target.closest('.chip');if(!b)return;box.querySelectorAll('.chip').forEach(x=>x.setAttribute('aria-pressed',x===b));st[k]=b.dataset.v||b.textContent;upd()})}
+multi(document.getElementById('cSvc'));single(cDia,'dia');single(document.getElementById('cPer'),'per');
+const env=document.getElementById('enviar');
+function upd(){
+  const s=[...st.svc];
+  document.getElementById('rSvc').textContent=s.length?s.join(' + '):'escolha acima';
+  document.getElementById('rQuando').textContent=st.dia&&st.per?st.dia+', '+st.per.toLowerCase():(st.dia||st.per||'escolha o dia e o período');
+  const ok=s.length&&st.dia&&st.per;
+  env.setAttribute('aria-disabled',ok?'false':'true');
+  if(ok){env.href=wa('Olá, Elizeu! Queria marcar:\n\n'+s.join(' + ')+'\n'+st.dia+', '+st.per.toLowerCase()+'\n\nTem horário?');env.target='_blank';env.rel='noopener'}
+}
+</script>
+</body>
+</html>
