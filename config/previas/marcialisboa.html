@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Márcia Lisboa Massoterapeuta | Massagem em Barueri</title>
+<meta name="description" content="Massagem relaxante, terapêutica, pedras quentes, drenagem e reflexologia com a Márcia Lisboa, no Conde, em Barueri. Marque pelo WhatsApp.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Marcellus&family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --salvia:#e6eae2; --salvia2:#d7ddd3; --musgo:#1c2a23; --eucalipto:#355f4d; --eucalipto2:#4b7a65;
+  --lavanda:#6f5c93; --lavanda-claro:#e4dcef; --pele:#e7c3a8; --texto2:#4a5a51; --linha:rgba(28,42,35,.14);
+  --d:"Marcellus",Georgia,serif; --b:"Hanken Grotesk",system-ui,sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--salvia);color:var(--musgo);font-family:var(--b);font-size:1.0625rem;line-height:1.65;-webkit-font-smoothing:antialiased}
+img{display:block;max-width:100%}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--lavanda);outline-offset:3px}
+.wrap{width:min(1180px,100% - 40px);margin-inline:auto}
+h1,h2,h3{font-family:var(--d);font-weight:400;line-height:1.08;letter-spacing:-.005em}
+h2{font-size:clamp(2.3rem,4.6vw,3.8rem)}
+h3{font-size:1.45rem;line-height:1.2}
+.lede{color:var(--texto2);max-width:54ch;font-size:1.1rem}
+.btn{display:inline-flex;align-items:center;gap:10px;min-height:52px;padding:0 26px;border-radius:999px;font-weight:600;font-size:1rem;text-decoration:none;border:1.5px solid var(--eucalipto);transition:background .2s,color .2s}
+.btn svg{width:20px;height:20px;flex:none}
+.btn.p{background:var(--eucalipto);color:#fff}
+.btn.p:hover{background:var(--musgo);border-color:var(--musgo)}
+.btn.s{color:var(--eucalipto)}
+.btn.s:hover{background:rgba(53,95,77,.08)}
+
+.top{position:sticky;top:0;z-index:20;background:rgba(230,234,226,.9);backdrop-filter:blur(10px);border-bottom:1px solid var(--linha)}
+.top .wrap{display:flex;align-items:center;justify-content:space-between;height:70px;gap:16px}
+.logo{display:flex;flex-direction:column;text-decoration:none;line-height:1.1}
+.logo b{font-family:var(--d);font-weight:400;font-size:1.4rem;white-space:nowrap}
+.logo span{font-size:.82rem;color:var(--texto2)}
+.top nav{display:flex;gap:28px;font-size:.95rem}
+.top nav a{text-decoration:none;color:var(--texto2)}
+.top nav a:hover{color:var(--musgo)}
+.top .btn{min-height:44px;padding:0 20px;font-size:.92rem;white-space:nowrap}
+@media(max-width:880px){.top nav{display:none}.logo span{display:none}}
+
+/* hero */
+.hero{padding-block:clamp(40px,6vw,80px) clamp(56px,8vw,104px)}
+.hero .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.hero h1{font-size:clamp(2.9rem,5.6vw,5rem)}
+.hero .lede{margin:24px 0 32px}
+.cta{display:flex;flex-wrap:wrap;gap:12px}
+.meta{display:flex;flex-wrap:wrap;gap:8px 26px;margin-top:32px;font-size:.95rem;color:var(--texto2)}
+.meta b{color:var(--musgo);font-weight:600}
+.meta .st{color:var(--lavanda);letter-spacing:1px}
+.foto{position:relative}
+.foto img{width:100%;aspect-ratio:4/4.4;object-fit:cover;object-position:55% 50%;border-radius:220px 220px 18px 18px}
+.selo{position:absolute;left:-22px;bottom:34px;background:#fff;border-radius:16px;padding:16px 20px;box-shadow:0 18px 40px -18px rgba(28,42,35,.35);max-width:240px}
+.selo b{display:block;font-family:var(--d);font-weight:400;font-size:1.25rem;line-height:1.2}
+.selo span{font-size:.9rem;color:var(--texto2)}
+@media(max-width:880px){.hero .wrap{grid-template-columns:1fr}.foto{order:-1}.foto img{aspect-ratio:4/3.6;border-radius:180px 180px 16px 16px}.selo{left:12px;bottom:-22px}.hero .wrap>div:first-child{margin-top:22px}}
+
+section{padding-block:clamp(72px,10vw,128px)}
+.head{display:flex;justify-content:space-between;align-items:end;gap:28px;flex-wrap:wrap;margin-bottom:clamp(32px,5vw,56px)}
+
+/* mapa do corpo */
+.corpo{background:var(--musgo);color:#eef2ec}
+.corpo .lede{color:#b9c6bd}
+.mapa{display:grid;grid-template-columns:.9fr 1.1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.fig{position:relative;max-width:360px;margin-inline:auto;width:100%}
+.fig svg{width:100%;height:auto;display:block}
+.sil{fill:#2b3c33;stroke:#466354;stroke-width:1.5}
+.z{cursor:pointer}
+.z circle.halo{fill:var(--pele);opacity:.0;transition:opacity .3s}
+.z circle.pt{fill:var(--pele);stroke:var(--musgo);stroke-width:3}
+.z:hover circle.halo,.z:focus circle.halo{opacity:.25}
+.z.on circle.halo{opacity:.4}
+.z.on circle.pt{fill:#fff}
+.z:focus{outline:none}
+.z:focus-visible circle.pt{stroke:var(--lavanda-claro);stroke-width:4}
+@keyframes pulso{0%{r:9;opacity:.55}100%{r:26;opacity:0}}
+.z .anel{fill:none;stroke:var(--pele);stroke-width:2;animation:pulso 2.6s ease-out infinite}
+.z.on .anel{display:none}
+@media(prefers-reduced-motion:reduce){.z .anel{animation:none;opacity:0}}
+.leg{font-size:.9rem;color:#9fb0a5;text-align:center;margin-top:10px}
+.zonas{display:flex;flex-wrap:wrap;gap:8px;margin:26px 0 28px}
+.zb{font:inherit;font-size:.95rem;min-height:44px;padding:8px 16px;border-radius:999px;border:1.5px solid #466354;background:transparent;color:#dfe7e1;cursor:pointer}
+.zb[aria-pressed="true"]{background:var(--pele);border-color:var(--pele);color:var(--musgo)}
+.res{background:#24352c;border:1px solid #3a5245;border-radius:20px;overflow:hidden;display:grid;grid-template-columns:200px 1fr;min-height:280px}
+.res img{width:100%;height:100%;object-fit:cover;transition:opacity .3s}
+.res .tx{padding:24px 26px;display:flex;flex-direction:column;align-items:flex-start}
+.res small{font-size:.9rem;color:var(--pele)}
+.res h3{margin:4px 0 8px;color:#fff}
+.res p{color:#c4d0c8;font-size:1rem}
+.res .chips{display:flex;flex-wrap:wrap;gap:8px;margin:16px 0 20px;font-size:.9rem;color:#dfe7e1}
+.res .chips span{border:1px solid #466354;border-radius:999px;padding:4px 12px}
+.res .btn{margin-top:auto;min-height:46px;background:var(--pele);border-color:var(--pele);color:var(--musgo)}
+.res .btn:hover{background:#fff;border-color:#fff}
+@media(max-width:880px){.mapa{grid-template-columns:1fr}.mapa>div:first-child{order:2}.fig{max-width:240px}}
+@media(max-width:560px){.res{grid-template-columns:1fr}.res img{height:180px}}
+
+/* técnicas */
+.tec{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.card{background:#f3f5f1;border:1px solid var(--linha);border-radius:20px;overflow:hidden;display:flex;flex-direction:column}
+.card img{width:100%;aspect-ratio:16/10;object-fit:cover}
+.card .tx{padding:22px 24px 26px;display:flex;flex-direction:column;gap:8px;flex:1}
+.card .du{font-size:.9rem;color:var(--lavanda);font-weight:600}
+.card p{color:var(--texto2);font-size:1rem}
+.card a{margin-top:auto;padding-top:8px;font-weight:600;color:var(--eucalipto);text-decoration:none}
+.card a:hover{text-decoration:underline}
+.mini{grid-column:span 3;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mini .card .tx{padding:22px 24px}
+@media(max-width:900px){.tec,.mini{grid-template-columns:1fr 1fr}.mini{grid-column:span 2}}
+@media(max-width:600px){.tec,.mini{grid-template-columns:1fr}.mini{grid-column:span 1}}
+.aviso{margin-top:22px;font-size:.92rem;color:var(--texto2)}
+
+/* sessão */
+.sessao{background:var(--salvia2)}
+.ses{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:start}
+.ses-img img{width:100%;aspect-ratio:4/5;object-fit:cover;border-radius:18px}
+.passos{list-style:none;counter-reset:p;margin-top:30px}
+.passos li{counter-increment:p;display:grid;grid-template-columns:52px 1fr;gap:4px 18px;padding:22px 0;border-top:1px solid var(--linha)}
+.passos li::before{content:counter(p);grid-row:1/3;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--eucalipto);display:grid;place-items:center;font-family:var(--d);font-size:1.2rem;color:var(--eucalipto)}
+.passos p{color:var(--texto2)}
+@media(max-width:880px){.ses{grid-template-columns:1fr}.ses-img img{aspect-ratio:4/3}}
+
+/* respiro */
+.respiro .wrap{display:grid;grid-template-columns:1fr 1fr;gap:clamp(28px,5vw,72px);align-items:center}
+.bola{position:relative;width:min(340px,80vw);aspect-ratio:1;margin-inline:auto;display:grid;place-items:center}
+.bola .c{position:absolute;inset:18%;border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff,var(--lavanda-claro) 60%,#cdbfe2);transform:scale(.72);transition:transform 4s ease-in-out}
+.bola .c.in{transform:scale(1)}
+.bola .c.hold{transition-duration:.2s}
+.bola .r{position:absolute;inset:0;border-radius:50%;border:1.5px dashed rgba(111,92,147,.35)}
+.bola span{position:relative;font-family:var(--d);font-size:1.6rem;color:var(--musgo)}
+.respiro .btn{margin-top:26px}
+@media(max-width:880px){.respiro .wrap{grid-template-columns:1fr}}
+
+/* faq */
+.faq{max-width:820px}
+.faq details{border-top:1px solid var(--linha);padding:18px 0}
+.faq details:last-child{border-bottom:1px solid var(--linha)}
+.faq summary{cursor:pointer;list-style:none;font-family:var(--d);font-size:1.3rem;display:flex;justify-content:space-between;gap:16px}
+.faq summary::-webkit-details-marker{display:none}
+.faq summary::after{content:"+";font-family:var(--b);font-size:1.5rem;line-height:1;color:var(--eucalipto)}
+.faq details[open] summary::after{content:"−"}
+.faq p{margin-top:10px;color:var(--texto2);max-width:64ch}
+
+/* local */
+.local .wrap{display:grid;grid-template-columns:1fr 1fr;border-radius:24px;overflow:hidden;background:#f3f5f1;border:1px solid var(--linha)}
+.info{padding:clamp(28px,4vw,56px)}
+.info dl{margin:26px 0 30px;display:grid;gap:18px}
+.info dt{font-size:.9rem;color:var(--lavanda);font-weight:600}
+.info dd{font-size:1.1rem}
+.map{position:relative;min-height:420px;background:var(--salvia2)}
+.map iframe{position:absolute;inset:0;width:100%;height:100%;border:0;filter:saturate(.6)}
+.mf{position:absolute;inset:0;display:grid;place-content:center;text-align:center;gap:6px;padding:24px}
+.mf b{font-family:var(--d);font-weight:400;font-size:1.7rem}
+.mf span{color:var(--texto2)}
+@media(max-width:880px){.local .wrap{grid-template-columns:1fr}.map{min-height:280px}}
+
+.fim{text-align:center}
+.fim h2{font-size:clamp(2.5rem,5.5vw,4.4rem);max-width:16ch;margin-inline:auto}
+.fim .lede{margin:20px auto 30px}
+.fim .cta{justify-content:center}
+footer{border-top:1px solid var(--linha);padding:28px 0;font-size:.9rem;color:var(--texto2)}
+footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
+footer a{color:var(--eucalipto)}
+.zap{position:fixed;right:18px;bottom:18px;z-index:30;width:58px;height:58px;border-radius:50%;background:#25d366;display:grid;place-items:center;box-shadow:0 10px 30px rgba(0,0,0,.25)}
+.zap svg{width:30px;height:30px;fill:#fff}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="wa" viewBox="0 0 24 24"><path fill="currentColor" d="M12.04 2a9.9 9.9 0 0 0-8.5 14.98L2 22l5.17-1.5A9.93 9.93 0 1 0 12.04 2Zm0 18.1a8.2 8.2 0 0 1-4.18-1.15l-.3-.18-3.07.9.92-2.99-.2-.31a8.18 8.18 0 1 1 6.83 3.73Zm4.5-6.12c-.25-.12-1.46-.72-1.69-.8-.22-.08-.39-.12-.55.12-.16.25-.63.8-.77.96-.14.17-.28.19-.53.06a6.7 6.7 0 0 1-1.97-1.22 7.4 7.4 0 0 1-1.37-1.7c-.14-.25 0-.38.11-.5.11-.11.25-.29.37-.43.13-.15.17-.25.25-.42.08-.16.04-.31-.02-.43-.06-.13-.55-1.33-.76-1.82-.2-.48-.4-.41-.55-.42h-.47a.9.9 0 0 0-.66.31 2.77 2.77 0 0 0-.86 2.06 4.8 4.8 0 0 0 1 2.55 11 11 0 0 0 4.2 3.7c.59.26 1.05.41 1.4.52.6.19 1.13.16 1.56.1.48-.07 1.46-.6 1.67-1.17.2-.58.2-1.07.14-1.17-.06-.1-.22-.17-.47-.29Z"/></symbol>
+  <symbol id="pin" viewBox="0 0 24 24"><path fill="none" stroke="currentColor" stroke-width="1.8" d="M12 21s-7-6.1-7-11.5a7 7 0 0 1 14 0C19 14.9 12 21 12 21Z"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="1.8"/></symbol>
+</svg>
+
+<header class="top">
+  <div class="wrap">
+    <a class="logo" href="#inicio"><b>Márcia Lisboa</b><span>Massoterapeuta em Barueri</span></a>
+    <nav aria-label="Seções">
+      <a href="#corpo">Onde dói</a>
+      <a href="#tecnicas">Massagens</a>
+      <a href="#sessao">A sessão</a>
+      <a href="#local">Como chegar</a>
+    </nav>
+    <a class="btn p js-zap" href="#"><svg><use href="#wa"/></svg>Marcar sessão</a>
+  </div>
+</header>
+
+<main id="inicio">
+<section class="hero" aria-label="Apresentação">
+  <div class="wrap">
+    <div>
+      <h1>Massagem para o corpo que carrega o dia inteiro.</h1>
+      <p class="lede">Sou a Márcia Lisboa, massoterapeuta aqui no Conde, em Barueri. Atendo com calma, sem pressa de relógio, para soltar o que está travado e devolver o seu fôlego.</p>
+      <div class="cta">
+        <a class="btn p js-zap" href="#"><svg><use href="#wa"/></svg>Marcar pelo WhatsApp</a>
+        <a class="btn s" href="#corpo">Me mostra onde dói</a>
+      </div>
+      <div class="meta">
+        <span><span class="st" aria-hidden="true">★★★★★</span> <b>5,0</b> no Google</span>
+        <span>Av. Sagitário, 138, <b>Conde 2</b></span>
+      </div>
+    </div>
+    <div class="foto">
+      <img src="/previa/marcialisboa/a/maos.webp" alt="Mãos de massoterapeuta fazendo massagem nas costas com óleo" width="1400" height="933" fetchpriority="high">
+      <div class="selo"><b>Nota 5,0</b><span>de quem já deitou na maca da Márcia</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="corpo" class="corpo" aria-labelledby="t-corpo">
+  <div class="wrap mapa">
+    <div>
+      <svg id="fig" class="fig" viewBox="0 0 240 540" role="img" aria-labelledby="t-fig">
+        <title id="t-fig">Figura de costas com os pontos do corpo para escolher</title>
+        <g class="sil">
+          <ellipse cx="120" cy="50" rx="27" ry="32"/>
+          <path d="M108 78h24l3 22h-30z"/>
+          <path d="M120 96c-22 0-46 3-58 12-10 8-12 22-12 36l4 70c2 18 8 30 12 40l2 34c-2 14 4 22 10 26h84c6-4 12-12 10-26l2-34c4-10 10-22 12-40l4-70c0-14-2-28-12-36-12-9-36-12-58-12z"/>
+          <path d="M60 112c-14 6-20 18-22 34l-8 92c-2 16 0 34 4 52 2 8 12 8 12-2l4-48c2-14 6-28 8-40z"/>
+          <path d="M180 112c14 6 20 18 22 34l8 92c2 16 0 34-4 52-2 8-12 8-12-2l-4-48c-2-14-6-28-8-40z"/>
+          <path d="M78 306c-6 44-4 92 2 132 3 22 4 44 6 62 0 8-8 12-8 18 0 4 4 6 10 6h20c6 0 8-4 8-10l-2-12 4-74 4-96c0-14-8-26-22-26z"/>
+          <path d="M162 306c6 44 4 92-2 132-3 22-4 44-6 62 0 8 8 12 8 18 0 4-4 6-10 6h-20c-6 0-8-4-8-10l2-12-4-74-4-96c0-14 8-26 22-26z"/>
+        </g>
+        <path d="M120 104v196" stroke="#3a5245" stroke-width="1.5" stroke-dasharray="3 6" fill="none"/>
+        <g class="z" data-z="cabeca" tabindex="0" role="button" aria-label="Cabeça"><circle class="halo" cx="120" cy="46" r="26"/><circle class="anel" cx="120" cy="46" r="9"/><circle class="pt" cx="120" cy="46" r="9"/></g>
+        <g class="z on" data-z="pescoco" tabindex="0" role="button" aria-label="Pescoço e ombros"><circle class="halo" cx="120" cy="112" r="26"/><circle class="anel" cx="120" cy="112" r="9"/><circle class="pt" cx="120" cy="112" r="9"/></g>
+        <g class="z" data-z="costas" tabindex="0" role="button" aria-label="Meio das costas"><circle class="halo" cx="120" cy="180" r="26"/><circle class="anel" cx="120" cy="180" r="9"/><circle class="pt" cx="120" cy="180" r="9"/></g>
+        <g class="z" data-z="lombar" tabindex="0" role="button" aria-label="Lombar"><circle class="halo" cx="120" cy="262" r="26"/><circle class="anel" cx="120" cy="262" r="9"/><circle class="pt" cx="120" cy="262" r="9"/></g>
+        <g class="z" data-z="pernas" tabindex="0" role="button" aria-label="Pernas"><circle class="halo" cx="96" cy="420" r="26"/><circle class="anel" cx="96" cy="420" r="9"/><circle class="pt" cx="96" cy="420" r="9"/></g>
+        <g class="z" data-z="pes" tabindex="0" role="button" aria-label="Pés"><circle class="halo" cx="144" cy="508" r="26"/><circle class="anel" cx="144" cy="508" r="9"/><circle class="pt" cx="144" cy="508" r="9"/></g>
+      </svg>
+      <p class="leg">Toque no ponto que incomoda</p>
+    </div>
+    <div>
+      <h2 id="t-corpo">Onde você sente?</h2>
+      <p class="lede" style="margin-top:16px">Escolha a região e veja qual massagem costuma ajudar mais. Depois é só mandar para a Márcia pelo WhatsApp.</p>
+      <div class="zonas" id="zonas" role="group" aria-label="Regiões do corpo">
+        <button type="button" class="zb" data-z="cabeca" aria-pressed="false">Cabeça</button>
+        <button type="button" class="zb" data-z="pescoco" aria-pressed="true">Pescoço e ombros</button>
+        <button type="button" class="zb" data-z="costas" aria-pressed="false">Meio das costas</button>
+        <button type="button" class="zb" data-z="lombar" aria-pressed="false">Lombar</button>
+        <button type="button" class="zb" data-z="pernas" aria-pressed="false">Pernas</button>
+        <button type="button" class="zb" data-z="pes" aria-pressed="false">Pés</button>
+      </div>
+      <div class="res" aria-live="polite">
+        <img id="rImg" src="/previa/marcialisboa/a/pescoco.webp" alt="" loading="lazy">
+        <div class="tx">
+          <small id="rSent">Tensão de tela e de travesseiro</small>
+          <h3 id="rTec">Massagem terapêutica</h3>
+          <p id="rTxt">Manobras firmes nos trapézios e na base do crânio para soltar o pescoço duro de quem passa o dia no computador ou no celular.</p>
+          <div class="chips"><span id="rDur">60 min</span><span id="rExtra">pode incluir ventosa</span></div>
+          <a class="btn" id="rBtn" href="#"><svg><use href="#wa"/></svg>Quero essa sessão</a>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="tecnicas" aria-labelledby="t-tec">
+  <div class="wrap">
+    <div class="head">
+      <h2 id="t-tec">Massagens</h2>
+      <p class="lede">Cada sessão começa com uma conversa rápida. A Márcia ajusta a pressão e a técnica ao que o seu corpo pede naquele dia.</p>
+    </div>
+    <div class="tec">
+      <article class="card"><img src="/previa/marcialisboa/a/costas.webp" alt="Massagem relaxante nas costas" loading="lazy"><div class="tx"><span class="du">60 min</span><h3>Relaxante</h3><p>Movimentos longos e lentos, com óleo morno. Para desligar a cabeça e dormir melhor à noite.</p><a class="js-zap" data-t="Massagem relaxante" href="#">Marcar relaxante</a></div></article>
+      <article class="card"><img src="/previa/marcialisboa/a/lombar.webp" alt="Massagem terapêutica na região lombar" loading="lazy"><div class="tx"><span class="du">60 min</span><h3>Terapêutica</h3><p>Pressão mais firme e trabalho nos pontos de tensão. Para quem chega com as costas travadas.</p><a class="js-zap" data-t="Massagem terapêutica" href="#">Marcar terapêutica</a></div></article>
+      <article class="card"><img src="/previa/marcialisboa/a/pedras.webp" alt="Pedras quentes posicionadas nas costas" loading="lazy"><div class="tx"><span class="du">75 min</span><h3>Pedras quentes</h3><p>Pedras de basalto aquecidas que deslizam pela musculatura. O calor chega fundo e o corpo solta sozinho.</p><a class="js-zap" data-t="Massagem com pedras quentes" href="#">Marcar pedras quentes</a></div></article>
+      <div class="mini">
+        <article class="card"><div class="tx"><span class="du">60 min</span><h3>Drenagem linfática</h3><p>Toques leves e ritmados para a sensação de pernas pesadas e inchaço.</p><a class="js-zap" data-t="Drenagem linfática" href="#">Marcar drenagem</a></div></article>
+        <article class="card"><div class="tx"><span class="du">40 min</span><h3>Reflexologia nos pés</h3><p>Pressão em pontos da sola. Ótima depois de um dia inteiro em pé.</p><a class="js-zap" data-t="Reflexologia nos pés" href="#">Marcar reflexologia</a></div></article>
+        <article class="card"><div class="tx"><span class="du">30 min, como complemento</span><h3>Ventosaterapia</h3><p>Copos de sucção nas costas para aliviar a sensação de nó nos músculos.</p><a class="js-zap" data-t="Ventosaterapia" href="#">Perguntar sobre ventosa</a></div></article>
+      </div>
+    </div>
+    <p class="aviso">Durações aproximadas. A lista final de técnicas e valores é a da Márcia, combinada pelo WhatsApp.</p>
+  </div>
+</section>
+
+<section id="sessao" class="sessao" aria-labelledby="t-ses">
+  <div class="wrap ses">
+    <div class="ses-img"><img src="/previa/marcialisboa/a/sala.webp" alt="Sala de massagem com maca, velas e plantas" loading="lazy"></div>
+    <div>
+      <h2 id="t-ses">Como é a sessão</h2>
+      <p class="lede" style="margin-top:16px">Do primeiro oi no WhatsApp até sair leve, são quatro momentos.</p>
+      <ol class="passos">
+        <li><h3>Conversa rápida</h3><p>Você conta onde incomoda, como anda o sono e se tem alguma condição de saúde.</p></li>
+        <li><h3>Ambiente preparado</h3><p>Maca aquecida, toalhas limpas, luz baixa e música calma. Você fica à vontade.</p></li>
+        <li><h3>A massagem</h3><p>A pressão é sempre combinada. Se quiser mais forte ou mais leve, é só falar.</p></li>
+        <li><h3>Orientação para casa</h3><p>Um alongamento simples e dicas para o alívio durar mais até a próxima vez.</p></li>
+      </ol>
+    </div>
+  </div>
+</section>
+
+<section class="respiro" aria-labelledby="t-resp">
+  <div class="wrap">
+    <div>
+      <h2 id="t-resp">Enquanto não chega o dia, respira comigo.</h2>
+      <p class="lede" style="margin-top:16px">Um minuto de respiração lenta já baixa o ombro de lugar. Inspire quando a bolha crescer, solte o ar quando ela diminuir.</p>
+      <button type="button" class="btn s" id="bRes">Começar 1 minuto</button>
+    </div>
+    <div class="bola" aria-hidden="true"><div class="r"></div><div class="c" id="bC"></div><span id="bTx">pronta?</span></div>
+  </div>
+</section>
+
+<section aria-labelledby="t-faq" style="padding-top:0">
+  <div class="wrap">
+    <h2 id="t-faq" style="margin-bottom:32px">Perguntas comuns</h2>
+    <div class="faq">
+      <details><summary>Preciso levar alguma coisa?</summary><p>Não. Toalhas, óleos e tudo o que for usado ficam por conta da Márcia. Só venha com roupa confortável.</p></details>
+      <details><summary>A massagem dói?</summary><p>A terapêutica pode ser mais firme, mas a pressão é combinada com você o tempo todo. A relaxante é suave do começo ao fim.</p></details>
+      <details><summary>Gestantes podem fazer?</summary><p>Converse antes com a Márcia pelo WhatsApp. Ela explica o que dá para fazer em cada fase e com a liberação do seu médico.</p></details>
+      <details><summary>Massagem substitui tratamento médico?</summary><p>Não. A massagem ajuda no bem-estar e no alívio da tensão, mas dor forte ou persistente precisa de avaliação médica.</p></details>
+      <details><summary>Dá para dar de presente?</summary><p>Dá sim. Chame a Márcia no WhatsApp e combine uma sessão para presentear alguém.</p></details>
+    </div>
+  </div>
+</section>
+
+<section id="local" class="local" aria-labelledby="t-local" style="padding-top:0">
+  <div class="wrap">
+    <div class="info">
+      <h2 id="t-local">Como chegar</h2>
+      <dl>
+        <div><dt>Endereço</dt><dd>Av. Sagitário, 138<br>Conde 2, Barueri</dd></div>
+        <div><dt>Horários</dt><dd>Com hora marcada, combine pelo WhatsApp</dd></div>
+        <div><dt>WhatsApp</dt><dd>(11) 98521-7704</dd></div>
+      </dl>
+      <div class="cta">
+        <a class="btn p js-zap" href="#"><svg><use href="#wa"/></svg>Chamar no WhatsApp</a>
+        <a class="btn s" href="https://www.google.com/maps/dir/?api=1&destination=Av.+Sagit%C3%A1rio,+138,+Barueri" target="_blank" rel="noopener"><svg><use href="#pin"/></svg>Abrir rota</a>
+      </div>
+    </div>
+    <div class="map">
+      <div class="mf" aria-hidden="true"><b>Av. Sagitário, 138</b><span>Conde 2, Barueri</span></div>
+      <iframe title="Mapa com a localização da Márcia Lisboa Massoterapeuta" loading="lazy" referrerpolicy="no-referrer-when-downgrade" src="https://www.google.com/maps?q=Av.+Sagit%C3%A1rio,+138,+Barueri+SP&output=embed"></iframe>
+    </div>
+  </div>
+</section>
+
+<section class="fim" aria-labelledby="t-fim">
+  <div class="wrap">
+    <h2 id="t-fim">Seu corpo pediu uma pausa.</h2>
+    <p class="lede">Mande um oi para a Márcia e escolha o melhor dia para você.</p>
+    <div class="cta"><a class="btn p js-zap" href="#"><svg><use href="#wa"/></svg>Marcar minha sessão</a></div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <span>Márcia Lisboa Massoterapeuta, Av. Sagitário, 138, Conde 2, Barueri. Fotos ilustrativas.</span>
+    <span>Site criado por <a href="https://fluxdeck.com.br" target="_blank" rel="noopener">Flux Deck</a></span>
+  </div>
+</footer>
+<a class="zap js-zap" href="#" aria-label="Chamar no WhatsApp"><svg><use href="#wa"/></svg></a>
+
+<script>
+const ZAP='5511985217704';
+const wa=t=>'https://wa.me/'+ZAP+'?text='+encodeURIComponent(t);
+document.querySelectorAll('.js-zap').forEach(a=>{
+  const t=a.dataset.t?'Olá, Márcia! Vi o site e queria marcar uma sessão de '+a.dataset.t.toLowerCase()+'.':'Olá, Márcia! Vi o site e queria marcar uma massagem.';
+  a.href=wa(t);a.target='_blank';a.rel='noopener';
+});
+
+const Z={
+  cabeca:{s:'Dor de cabeça de tensão',t:'Relaxante com foco na cabeça',x:'Pressão suave no couro cabeludo, nas têmporas e na nuca. A testa desfranze e o sono melhora.',d:'60 min',e:'com óleo morno',img:'/previa/marcialisboa/a/pescoco.webp',l:'cabeça'},
+  pescoco:{s:'Tensão de tela e de travesseiro',t:'Massagem terapêutica',x:'Manobras firmes nos trapézios e na base do crânio para soltar o pescoço duro de quem passa o dia no computador ou no celular.',d:'60 min',e:'pode incluir ventosa',img:'/previa/marcialisboa/a/pescoco.webp',l:'pescoço e ombros'},
+  costas:{s:'Aquele nó entre as escápulas',t:'Pedras quentes',x:'O calor das pedras de basalto amacia a musculatura e as mãos chegam onde a tensão mora.',d:'75 min',e:'calor profundo',img:'/previa/marcialisboa/a/pedras.webp',l:'meio das costas'},
+  lombar:{s:'Muito tempo sentado ou carregando peso',t:'Massagem terapêutica',x:'Trabalho na lombar e nos glúteos, que costumam puxar a região. A coluna agradece.',d:'60 min',e:'pressão combinada',img:'/previa/marcialisboa/a/lombar.webp',l:'lombar'},
+  pernas:{s:'Pernas pesadas no fim do dia',t:'Drenagem linfática',x:'Toques leves e ritmados, dos pés em direção ao quadril, para a sensação de leveza voltar.',d:'60 min',e:'toque suave',img:'/previa/marcialisboa/a/costas.webp',l:'pernas'},
+  pes:{s:'O dia inteiro em pé',t:'Reflexologia nos pés',x:'Pressão em pontos da sola e massagem nos tornozelos. Dá para fazer sozinha ou no fim de outra sessão.',d:'40 min',e:'ou como complemento',img:'/previa/marcialisboa/a/pes.webp',l:'pés'}
+};
+const rImg=document.getElementById('rImg'),rBtn=document.getElementById('rBtn');
+function sel(k){
+  const z=Z[k];
+  document.querySelectorAll('#fig .z').forEach(g=>g.classList.toggle('on',g.dataset.z===k));
+  document.querySelectorAll('#zonas .zb').forEach(b=>b.setAttribute('aria-pressed',b.dataset.z===k));
+  rImg.style.opacity=0;setTimeout(()=>{rImg.src=z.img;rImg.style.opacity=1},150);
+  document.getElementById('rSent').textContent=z.s;
+  document.getElementById('rTec').textContent=z.t;
+  document.getElementById('rTxt').textContent=z.x;
+  document.getElementById('rDur').textContent=z.d;
+  document.getElementById('rExtra').textContent=z.e;
+  rBtn.href=wa('Olá, Márcia! Vi o site. Estou sentindo incômodo na região: '+z.l+'. Queria marcar uma sessão de '+z.t.toLowerCase()+'.');
+  rBtn.target='_blank';rBtn.rel='noopener';
+}
+document.querySelectorAll('#fig .z').forEach(g=>{g.addEventListener('click',()=>sel(g.dataset.z));g.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();sel(g.dataset.z)}})});
+document.querySelectorAll('#zonas .zb').forEach(b=>b.addEventListener('click',()=>sel(b.dataset.z)));
+sel('pescoco');
+
+// respiração 4s inspira, 4s solta, 60s
+const bC=document.getElementById('bC'),bTx=document.getElementById('bTx'),bRes=document.getElementById('bRes');let tm=null;
+bRes.addEventListener('click',()=>{
+  if(tm){clearInterval(tm);tm=null;bC.classList.remove('in');bTx.textContent='pronta?';bRes.textContent='Começar 1 minuto';return}
+  let t=0;bRes.textContent='Parar';
+  const step=()=>{const inn=(Math.floor(t/4)%2)===0;bC.classList.toggle('in',inn);bTx.textContent=inn?'inspire':'solte';t+=4;if(t>60){clearInterval(tm);tm=null;bC.classList.remove('in');bTx.textContent='melhor?';bRes.textContent='De novo'}};
+  step();tm=setInterval(step,4000);
+});
+</script>
+</body>
+</html>
